@@ -2768,6 +2768,77 @@ components:
       example: 5
       title: DTE
       type: integer
+    Daily ETF Tide:
+      description: |
+        `open`, `high`, `low` and `close` are null for a minute in which the ETF did not trade, and for CBOE indexes.
+      example:
+        data:
+          - close: '449.12'
+            date: 2023-09-08
+            high: '449.31'
+            low: '448.97'
+            net_call_premium: '660338.0000'
+            net_put_premium: '-547564.0000'
+            net_volume: 23558
+            open: '449.05'
+            timestamp: 2023-09-08T09:30:00-04:00
+            underlying_price: '449.12'
+          - close: '449.30'
+            date: 2023-09-08
+            high: '449.40'
+            low: '449.08'
+            net_call_premium: '4907138.0000'
+            net_put_premium: '-1709539.0000'
+            net_volume: 64312
+            open: '449.12'
+            timestamp: 2023-09-08T09:31:00-04:00
+            underlying_price: '449.30'
+          - close: '449.27'
+            date: 2023-09-08
+            high: '449.35'
+            low: '449.20'
+            net_call_premium: '4839265.0000'
+            net_put_premium: '-2731793.0000'
+            net_volume: 80029
+            open: '449.30'
+            timestamp: 2023-09-08T09:32:00-04:00
+            underlying_price: '449.27'
+      properties:
+        close:
+          description: Close price of the ETF's 1 minute candle that starts at `timestamp`.
+          example: '449.12'
+          nullable: true
+          type: string
+        high:
+          description: High price of the ETF's 1 minute candle that starts at `timestamp`.
+          example: '449.31'
+          nullable: true
+          type: string
+        low:
+          description: Low price of the ETF's 1 minute candle that starts at `timestamp`.
+          example: '448.97'
+          nullable: true
+          type: string
+        net_call_premium:
+          $ref: '#/components/schemas/Market General Net Call Premium'
+        net_put_premium:
+          $ref: '#/components/schemas/Market General Net Put Premium'
+        net_volume:
+          $ref: '#/components/schemas/Market General Net Volume'
+        open:
+          description: Open price of the ETF's 1 minute candle that starts at `timestamp`.
+          example: '449.05'
+          nullable: true
+          type: string
+        timestamp:
+          $ref: '#/components/schemas/General Tick time'
+        underlying_price:
+          description: The same value as `close`.
+          example: '449.12'
+          nullable: true
+          type: string
+      title: Daily ETF Tide
+      type: object
     Daily Market Report:
       description: |
         A curated daily market report: the biggest up-moves in volatility and biggest moves in skew over
@@ -2842,23 +2913,48 @@ components:
       title: Daily Market Report
       type: object
     Daily Market Tide:
-      description: ''
+      description: |
+        The SPY and QQQ prices are null for a candle in which the ETF did not trade.
       example:
         data:
           - date: 2023-09-08
             net_call_premium: '660338.0000'
             net_put_premium: '-547564.0000'
             net_volume: 23558
+            qqq_close: '373.45'
+            qqq_high: '373.64'
+            qqq_low: '373.30'
+            qqq_open: '373.38'
+            spy_close: '449.12'
+            spy_high: '449.31'
+            spy_low: '448.97'
+            spy_open: '449.05'
             timestamp: 2023-09-08T09:30:00-04:00
           - date: 2023-09-08
             net_call_premium: '4907138.0000'
             net_put_premium: '-1709539.0000'
             net_volume: 64312
+            qqq_close: '373.63'
+            qqq_high: '373.73'
+            qqq_low: '373.41'
+            qqq_open: '373.45'
+            spy_close: '449.30'
+            spy_high: '449.40'
+            spy_low: '449.08'
+            spy_open: '449.12'
             timestamp: 2023-09-08T09:31:00-04:00
           - date: 2023-09-08
             net_call_premium: '4839265.0000'
             net_put_premium: '-2731793.0000'
             net_volume: 80029
+            qqq_close: '373.60'
+            qqq_high: '373.68'
+            qqq_low: '373.53'
+            qqq_open: '373.63'
+            spy_close: '449.27'
+            spy_high: '449.35'
+            spy_low: '449.20'
+            spy_open: '449.30'
             timestamp: 2023-09-08T09:32:00-04:00
       properties:
         net_call_premium:
@@ -2867,9 +2963,112 @@ components:
           $ref: '#/components/schemas/Market General Net Put Premium'
         net_volume:
           $ref: '#/components/schemas/Market General Net Volume'
+        qqq_close:
+          description: Close price of the QQQ candle, 1 minute long or 5 minutes long with `interval_5m`, that starts at `timestamp`.
+          example: '449.12'
+          nullable: true
+          type: string
+        qqq_high:
+          description: High price of the QQQ candle, 1 minute long or 5 minutes long with `interval_5m`, that starts at `timestamp`.
+          example: '449.31'
+          nullable: true
+          type: string
+        qqq_low:
+          description: Low price of the QQQ candle, 1 minute long or 5 minutes long with `interval_5m`, that starts at `timestamp`.
+          example: '448.97'
+          nullable: true
+          type: string
+        qqq_open:
+          description: Open price of the QQQ candle, 1 minute long or 5 minutes long with `interval_5m`, that starts at `timestamp`.
+          example: '449.05'
+          nullable: true
+          type: string
+        spy_close:
+          description: Close price of the SPY candle, 1 minute long or 5 minutes long with `interval_5m`, that starts at `timestamp`.
+          example: '449.12'
+          nullable: true
+          type: string
+        spy_high:
+          description: High price of the SPY candle, 1 minute long or 5 minutes long with `interval_5m`, that starts at `timestamp`.
+          example: '449.31'
+          nullable: true
+          type: string
+        spy_low:
+          description: Low price of the SPY candle, 1 minute long or 5 minutes long with `interval_5m`, that starts at `timestamp`.
+          example: '448.97'
+          nullable: true
+          type: string
+        spy_open:
+          description: Open price of the SPY candle, 1 minute long or 5 minutes long with `interval_5m`, that starts at `timestamp`.
+          example: '449.05'
+          nullable: true
+          type: string
         timestamp:
           $ref: '#/components/schemas/General Tick time'
       title: Daily Market Tide
+      type: object
+    Daily Sector Tide:
+      description: |
+        `open`, `high`, `low` and `close` are the prices of the sector's SPDR ETF: XLB for Basic Materials, XLC for Communication Services, XLY for Consumer Cyclical, XLP for Consumer Defensive, XLE for Energy, XLF for Financial Services, XLV for Healthcare, XLI for Industrials, XLRE for Real Estate, XLK for Technology and XLU for Utilities. They are null for a minute in which the ETF did not trade, and for groups that are not one of these sectors.
+      example:
+        data:
+          - close: '449.12'
+            date: 2023-09-08
+            high: '449.31'
+            low: '448.97'
+            net_call_premium: '660338.0000'
+            net_put_premium: '-547564.0000'
+            net_volume: 23558
+            open: '449.05'
+            timestamp: 2023-09-08T09:30:00-04:00
+          - close: '449.30'
+            date: 2023-09-08
+            high: '449.40'
+            low: '449.08'
+            net_call_premium: '4907138.0000'
+            net_put_premium: '-1709539.0000'
+            net_volume: 64312
+            open: '449.12'
+            timestamp: 2023-09-08T09:31:00-04:00
+          - close: '449.27'
+            date: 2023-09-08
+            high: '449.35'
+            low: '449.20'
+            net_call_premium: '4839265.0000'
+            net_put_premium: '-2731793.0000'
+            net_volume: 80029
+            open: '449.30'
+            timestamp: 2023-09-08T09:32:00-04:00
+      properties:
+        close:
+          description: Close price of the sector ETF's 1 minute candle that starts at `timestamp`.
+          example: '449.12'
+          nullable: true
+          type: string
+        high:
+          description: High price of the sector ETF's 1 minute candle that starts at `timestamp`.
+          example: '449.31'
+          nullable: true
+          type: string
+        low:
+          description: Low price of the sector ETF's 1 minute candle that starts at `timestamp`.
+          example: '448.97'
+          nullable: true
+          type: string
+        net_call_premium:
+          $ref: '#/components/schemas/Market General Net Call Premium'
+        net_put_premium:
+          $ref: '#/components/schemas/Market General Net Put Premium'
+        net_volume:
+          $ref: '#/components/schemas/Market General Net Volume'
+        open:
+          description: Open price of the sector ETF's 1 minute candle that starts at `timestamp`.
+          example: '449.05'
+          nullable: true
+          type: string
+        timestamp:
+          $ref: '#/components/schemas/General Tick time'
+      title: Daily Sector Tide
       type: object
     Darkpool Price Level:
       properties:
@@ -9672,18 +9871,22 @@ components:
       title: Net Flow Data Point
       type: object
     Net Prem Tick response.:
-      description: The net premium for each trading minute.
+      description: The net premium for each trading minute, with the ticker's prices in that minute. `open`, `high`, `low` and `close` are null for a minute in which the ticker did not trade, and for CBOE indexes such as SPX without CBOE index access.
       example:
         data:
           - call_volume: 1145
             call_volume_ask_side: 822
             call_volume_bid_side: 182
+            close: '565.12'
             date: 2025-03-21
+            high: '565.31'
+            low: '564.97'
             net_call_premium: '2234.00'
             net_call_volume: 640
             net_delta: '26294.85817964231814400'
             net_put_premium: '-11106.00'
             net_put_volume: -137
+            open: '565.05'
             put_volume: 241
             put_volume_ask_side: 49
             put_volume_bid_side: 186
@@ -9691,12 +9894,16 @@ components:
           - call_volume: 1255
             call_volume_ask_side: 912
             call_volume_bid_side: 192
+            close: '565.30'
             date: 2025-03-21
+            high: '565.40'
+            low: '565.08'
             net_call_premium: '3234.00'
             net_call_volume: 720
             net_delta: '28294.85817964231814400'
             net_put_premium: '-9106.00'
             net_put_volume: -127
+            open: '565.12'
             put_volume: 231
             put_volume_ask_side: 59
             put_volume_bid_side: 166
@@ -9708,8 +9915,23 @@ components:
           $ref: '#/components/schemas/Market General Call Volume Ask Side'
         call_volume_bid_side:
           $ref: '#/components/schemas/Market General Call Volume Bid Side'
+        close:
+          description: Close price of the ticker's 1 minute candle that starts at `tape_time`.
+          example: '565.12'
+          nullable: true
+          type: string
         date:
           $ref: '#/components/schemas/Market General Trading day'
+        high:
+          description: High price of the ticker's 1 minute candle that starts at `tape_time`.
+          example: '565.31'
+          nullable: true
+          type: string
+        low:
+          description: Low price of the ticker's 1 minute candle that starts at `tape_time`.
+          example: '564.97'
+          nullable: true
+          type: string
         net_call_premium:
           $ref: '#/components/schemas/Market General Net Call Premium'
         net_call_volume:
@@ -9722,6 +9944,11 @@ components:
           $ref: '#/components/schemas/Market General Net Put Premium'
         net_put_volume:
           $ref: '#/components/schemas/Market General Net Put Volume'
+        open:
+          description: Open price of the ticker's 1 minute candle that starts at `tape_time`.
+          example: '565.05'
+          nullable: true
+          type: string
         put_volume:
           $ref: '#/components/schemas/Market General Put Volume'
         put_volume_ask_side:
@@ -19042,6 +19269,17 @@ info:
     
     ## Changelog
     
+    # 2026.12.01
+    - [`/crypto/{pair}/ohlc/{candle_size}`](https://api.unusualwhales.com/docs/operations/PublicApi.CryptoController.ohlc) returns candles of every size for `TRX-USD`. Before, it returned only `1d` and `1w` candles for it.
+    - [`/crypto/{pair}/ohlc/{candle_size}`](https://api.unusualwhales.com/docs/operations/PublicApi.CryptoController.ohlc) returns `volume` of `1d` and `1w` candles in USDT, like the other candle sizes, instead of in units of the coin. This applies to `BTC-USD`, `ETH-USD`, `XRP-USD`, `BNB-USD`, `SOL-USD`, `TRX-USD`, `DOGE-USD` and `ADA-USD`. Candles that started before 2026.12.01 keep their volume in units of the coin.
+    
+    # 2026.11.29
+    - Each row of these endpoints adds `open`, `high`, `low` and `close` of a ticker's candle that starts at the row's time. They are `null` when the ticker did not trade in that candle.
+      - [`/market/market-tide`](https://api.unusualwhales.com/docs/operations/PublicApi.MarketController.market_tide) adds them for SPY and QQQ as `spy_open`, `spy_high`, `spy_low`, `spy_close`, `qqq_open`, `qqq_high`, `qqq_low` and `qqq_close`, from 5 minute candles with `interval_5m` and from 1 minute candles otherwise.
+      - [`/market/{sector}/sector-tide`](https://api.unusualwhales.com/docs/operations/PublicApi.MarketController.sec_indst) adds them for the sector's SPDR ETF, such as XLK for Technology.
+      - [`/market/{ticker}/etf-tide`](https://api.unusualwhales.com/docs/operations/PublicApi.MarketController.etf_tide) adds them for the ETF. `underlying_price` stays and has the same value as `close`.
+      - [`/stock/{ticker}/net-prem-ticks`](https://api.unusualwhales.com/docs/operations/PublicApi.TickerController.net_prem_ticks) adds them for the ticker.
+    
     # 2026.11.28
     - Added endpoints for live prices and greeks of multi leg option structures on the current trading day:
       - [`/option-structures/price`](https://api.unusualwhales.com/docs/operations/PublicApi.OptionStructureController.price) prices up to 8 given option contracts with ratios, for example `legs=SPY261218C00715000:1,SPY261218C00730000:-1`.
@@ -26487,7 +26725,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Daily Market Tide'
+                $ref: '#/components/schemas/Daily Sector Tide'
           description: ''
         '401':
           content:
@@ -26547,7 +26785,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Daily Market Tide'
+                $ref: '#/components/schemas/Daily ETF Tide'
           description: ''
         '401':
           content:
