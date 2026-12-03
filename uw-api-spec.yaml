@@ -16295,10 +16295,11 @@ components:
       title: Stock Quote Level
       type: object
     Stock Quote Market Time:
-      description: Current US equity market session.
+      description: Current US equity market session. The overnight session runs from 20:00 to 4:00 New York time and belongs to the next trading date. While the market is closed, this is the last session of the last trading date.
       enum:
-        - regular
+        - overnight
         - premarket
+        - regular
         - postmarket
       example: regular
       title: Stock Quote Market Time
@@ -16320,6 +16321,13 @@ components:
               size: 80
             time: 1786636351248
           quote_statistics:
+            overnight:
+              midpoint_changes: 3210
+              quote_changes: 18455
+              size_only_changes: 15245
+              spread_tightened: 1590
+              spread_unchanged: 15245
+              spread_widened: 1620
             postmarket:
               midpoint_changes: 0
               quote_changes: 0
@@ -16398,8 +16406,10 @@ components:
       title: Stock Quote Session Statistics
       type: object
     Stock Quote Statistics:
-      description: Quote change statistics grouped by US equity market session.
+      description: Quote change statistics of the current trading date grouped by US equity market session. They reset when the overnight session of the next trading date starts at 20:00 New York time.
       properties:
+        overnight:
+          $ref: '#/components/schemas/Stock Quote Session Statistics'
         postmarket:
           $ref: '#/components/schemas/Stock Quote Session Statistics'
         premarket:
@@ -16407,6 +16417,7 @@ components:
         regular:
           $ref: '#/components/schemas/Stock Quote Session Statistics'
       required:
+        - overnight
         - premarket
         - regular
         - postmarket
@@ -19262,12 +19273,39 @@ info:
     Need Kafka streaming? Our Startup + Kafka tier at $3,000/mo adds real-time Kafka cluster access. Annual plan available at $30,000/yr (2 months free) with the same 10 concurrent requests. [Start building →](https://unusualwhales.com/checkout?plan=enterprise_startup_kafka&interval=monthly)
     
     ## CBOE Index Prices
-    For CBOE index tickers such as SPX or VIX the index price is returned as `null` and the row is marked `missing_periscope`. If the request filters with `min_underlying_price`, `max_underlying_price`, `min_stock_price`, `max_stock_price`, `min_diff`, `max_diff`, `min_implied_move`, `max_implied_move`, `min_return_on_capital`, `max_return_on_capital`, `min_return_on_capital_perc` or `max_return_on_capital_perc`, rows for these index tickers are left out of the response. CBOE index prices require provisioned access and CBOE approval. Contact oskar@unusualwhales.com, enterprise@unusualwhales.com or nastja.petrovic@unusualwhales.com to request access. This applies to every REST endpoint that can return an index price, not only the ones whose description repeats it.
+    For CBOE index tickers such as SPX or VIX the index price is returned as `null` and the row is marked `missing_periscope`. If the request filters with `min_underlying_price`, `max_underlying_price`, `min_stock_price`, `max_stock_price`, `min_diff`, `max_diff`, `min_implied_move`, `max_implied_move`, `min_return_on_capital`, `max_return_on_capital`, `min_return_on_capital_perc` or `max_return_on_capital_perc`, rows for these index tickers are left out of the response. CBOE index prices require provisioned access and CBOE approval. Contact oskar@unusualwhales.com, enterprise@unusualwhales.com and nastja.petrovic@unusualwhales.com to request access. This applies to every REST endpoint that can return an index price, not only the ones whose description repeats it.
     
     ## Enterprise/Professional Subscribers
-    For custom enterprise pricing, redistribution licenses, or bespoke solutions, email [oskar@unusualwhales.com, enterprise@unusualwhales.com or nastja.petrovic@unusualwhales.com](mailto:oskar@unusualwhales.com?cc=enterprise@unusualwhales.com,nastja.petrovic@unusualwhales.com).
+    For custom enterprise pricing, redistribution licenses, or bespoke solutions, email [oskar@unusualwhales.com, enterprise@unusualwhales.com and nastja.petrovic@unusualwhales.com](mailto:oskar@unusualwhales.com?cc=enterprise@unusualwhales.com,nastja.petrovic@unusualwhales.com).
     
     ## Changelog
+    
+    # 2026.12.02
+    - Added MCP tools for the calling user's paper trading accounts on [unusualwhales.com/trade](https://unusualwhales.com/trade):
+      - `get_my_paper_accounts`, `get_my_paper_positions`, `get_my_paper_performance` and `get_my_paper_history` return the accounts, their open and closed positions, win rate and daily history.
+      - `create_my_paper_account` creates an account with simulated cash.
+      - `open_my_paper_position` and `close_my_paper_position` open and close stock positions and option positions with up to 4 legs. Positions fill at the current price: the latest price for stocks, which includes pre-market and after-hours trading, and the mid of bid and ask for each option leg. A user can open at most 200 positions in 24 hours.
+    - [`/stock/{ticker}/quote`](https://api.unusualwhales.com/docs/operations/PublicApi.StockQuoteController.show) adds `overnight` to `quote_statistics`, with the quote statistics of the overnight session from 20:00 to 4:00 New York time, and returns `overnight` as `market_time` during that session. Nasdaq trades overnight from 2026.12.06 on. `quote`, `last_trade` and `quote_statistics` start over when a trading date's overnight session starts at 20:00 New York time on the evening before, instead of at 4:00.
+    - Overnight stock trading on [NASDAQ](https://www.nasdaq.com/23-5-trading) and [NYSE](https://www.nyse.com/trade/equities/extended-hours-trading) begins Sunday `2026-12-06` at 9:00 PM Eastern. Two `market_time` fields add the overnight session. Full guide: [Overnight Stock Trading in the Unusual Whales API](https://unusualwhales.com/information/overnight-stock-trading-in-the-unusual-whales-api-session-hours-ohlc-and-kafka-changes).
+      - [`/stock/{ticker}/ohlc/{candle_size}`](https://api.unusualwhales.com/docs/operations/PublicApi.TickerController.ohlc) (`GET /api/stock/{ticker}/ohlc/{candle_size}`): `market_time` adds `ov` for overnight candles across intraday, `1d`, and `1w` candles.
+      - Kafka [`ticker-stock-states`](https://api.unusualwhales.com/docs/kafka/topics/ticker-stock-states) topic ([`TickerStockState`](https://api.unusualwhales.com/docs/kafka/types/TickerStockState) / [`MarketTime`](https://api.unusualwhales.com/docs/kafka/types/MarketTime)): `market_time` adds enum value `4` (`OVERNIGHT`).
+    - Session rollover and exchange trading hours use two distinct clocks:
+      - API and Kafka session rollover (8:00 PM Eastern / `20:00`): trading date `T` runs 24 hours from 8:00 PM Eastern on the evening before `T` until 8:00 PM Eastern on `T`. Any timestamp from `20:00:00` Eastern to `03:59:59` Eastern is tagged `ov` (REST) or `4` (`OVERNIGHT`, Kafka) and assigned to the next open trading date `T`.
+      - Exchange overnight trading hours (starts 9:00 PM Eastern): markets are closed 8:00 PM to 9:00 PM Eastern for exchange maintenance. Live overnight trading runs 9:00 PM to 3:55 AM Eastern on NASDAQ and 9:00 PM to 4:00 AM Eastern on NYSE. Premarket (`pr` / `0`) begins at 4:00 AM Eastern.
+    - Session boundaries for both OHLC REST and Kafka `ticker-stock-states`, where `T` is the trading date:
+    
+    | `market_time` (REST) | `market_time` (Kafka) | Session | API window (New York time) | UTC, winter (EST) | UTC, summer (EDT) | Trading date |
+    | --- | --- | --- | --- | --- | --- | --- |
+    | `ov` | `4` (`OVERNIGHT`) | overnight | 8:00 PM before `T` to 4:00 AM on `T` (trading starts 9:00 PM) | `01:00` to `09:00` on `T` | `00:00` to `08:00` on `T` | `T` |
+    | `pr` | `0` (`PREMARKET`) | premarket | 4:00 AM to 9:30 AM on `T` | `09:00` to `14:30` on `T` | `08:00` to `13:30` on `T` | `T` |
+    | `r` | `2` (`REGULAR`) | regular | 9:30 AM to 4:00 PM on `T` | `14:30` to `21:00` on `T` | `13:30` to `20:00` on `T` | `T` |
+    | `po` | `1` (`POSTMARKET`) | postmarket | 4:00 PM to 8:00 PM on `T` | `21:00` on `T` to `01:00` on `T+1` | `20:00` on `T` to `00:00` on `T+1` | `T` |
+    
+    - Date rollover, cumulative volume, and calendar edge cases:
+      - Overnight is the first session of trading date `T`, so cumulative daily volume (`total_volume`) starts accumulating in `ov` / `OVERNIGHT` rather than `pr` / `PREMARKET`.
+      - Evening trades belong to the next open trading date `T`, not calendar day + 1. For example, 9:30 PM Eastern on Sunday `2026-12-06` has UTC timestamp `2026-12-07T02:30:00Z` and trading date `2026-12-07` (Monday), and an evening print before a Monday market holiday rolls to Tuesday.
+      - Kafka `TickerStockState` returns both `date` (`YYYY-MM-DD`, trading date `T`) and `tape_time` (Unix ms UTC), with `open`, `high`, `low`, `close`, and `volume` scoped to the current session and `total_volume` cumulative across sessions.
+      - Early-close days move the `r` to `po` boundary from 4:00 PM to 1:00 PM Eastern.
     
     # 2026.12.01
     - [`/crypto/{pair}/ohlc/{candle_size}`](https://api.unusualwhales.com/docs/operations/PublicApi.CryptoController.ohlc) returns candles of every size for `TRX-USD`. Before, it returned only `1d` and `1w` candles for it.
@@ -23734,7 +23772,7 @@ paths:
       callbacks: {}
       description: |
         Active CME futures contracts with trading activity over the last `days` CME sessions (default 3, max 30),
-        most active first. Available on the Advanced API tier, or with the `futures` add-on — contact oskar@unusualwhales.com, enterprise@unusualwhales.com or nastja.petrovic@unusualwhales.com for access.
+        most active first. Available on the Advanced API tier, or with the `futures` add-on — contact oskar@unusualwhales.com, enterprise@unusualwhales.com and nastja.petrovic@unusualwhales.com for access.
       operationId: PublicApi.FuturesController.contracts
       parameters:
         - description: Lookback in CME sessions, skipping weekends and holidays (default 3, max 30).
@@ -23796,7 +23834,7 @@ paths:
         CME per-instrument display factors, used to convert raw integer prices to their displayed decimal values.
         Returns the current definition of each `security_id`. CME reuses a `security_id` for a new contract once the previous one expires, so one `security_id` can have several definitions over time. Pass `history=true` to include closed definitions, which have `valid_to` set.
         Filter by `asset` (e.g. HO, ES, CL) or `subtype`. Paginate with `after_id` + `limit` across the full ~158k contract table. With `history=true` a page can end inside one `security_id`, so also pass the last row's `symbol` as `after_symbol`.
-        Available on the Advanced API tier, or with the `futures` add-on — contact oskar@unusualwhales.com, enterprise@unusualwhales.com or nastja.petrovic@unusualwhales.com for access.
+        Available on the Advanced API tier, or with the `futures` add-on — contact oskar@unusualwhales.com, enterprise@unusualwhales.com and nastja.petrovic@unusualwhales.com for access.
       operationId: PublicApi.FuturesController.display_factors
       parameters:
         - description: CME asset code to filter by, e.g. HO, ES, CL.
@@ -23881,7 +23919,7 @@ paths:
       description: |
         Display factor for a single CME contract identified by its numeric `security_id`.
         Returns the current definition of the `security_id`. Pass `symbol` to get the definition for that contract symbol, including one the `security_id` no longer carries.
-        Available on the Advanced API tier, or with the `futures` add-on — contact oskar@unusualwhales.com, enterprise@unusualwhales.com or nastja.petrovic@unusualwhales.com for access.
+        Available on the Advanced API tier, or with the `futures` add-on — contact oskar@unusualwhales.com, enterprise@unusualwhales.com and nastja.petrovic@unusualwhales.com for access.
       operationId: PublicApi.FuturesController.display_factor
       parameters:
         - description: CME numeric security ID.
@@ -23941,7 +23979,7 @@ paths:
       callbacks: {}
       description: |
         Every definition a `security_id` has carried, oldest first. `valid_to` is null on the current definition.
-        Available on the Advanced API tier, or with the `futures` add-on — contact oskar@unusualwhales.com, enterprise@unusualwhales.com or nastja.petrovic@unusualwhales.com for access.
+        Available on the Advanced API tier, or with the `futures` add-on — contact oskar@unusualwhales.com, enterprise@unusualwhales.com and nastja.petrovic@unusualwhales.com for access.
       operationId: PublicApi.FuturesController.display_factor_history
       parameters:
         - description: CME numeric security ID.
@@ -23998,7 +24036,7 @@ paths:
         Each row carries `is_block` and `is_spread`. Optional server-side filters narrow the feed.
         A print carries `event_ts_ns`, `event_levels` and `event_size` once its CME match event is complete. Prints that share `event_ts_ns` with the symbol and side were filled in one match event.
         For real time streaming of block trades, subscribe to the `futures_blocks` websocket channel, see [https://api.unusualwhales.com/docs/websocket/futures-block-trades](https://api.unusualwhales.com/docs/websocket/futures-block-trades).
-        Available on the Advanced API tier, or with the `futures` add-on — contact oskar@unusualwhales.com, enterprise@unusualwhales.com or nastja.petrovic@unusualwhales.com for access.
+        Available on the Advanced API tier, or with the `futures` add-on — contact oskar@unusualwhales.com, enterprise@unusualwhales.com and nastja.petrovic@unusualwhales.com for access.
       operationId: PublicApi.FuturesController.flow
       parameters:
         - description: Max rows (default 100, max 500).
@@ -24132,7 +24170,7 @@ paths:
     get:
       callbacks: {}
       description: |
-        OHLCV candles for a contract. Available on the Advanced API tier, or with the `futures` add-on — contact oskar@unusualwhales.com, enterprise@unusualwhales.com or nastja.petrovic@unusualwhales.com for access.
+        OHLCV candles for a contract. Available on the Advanced API tier, or with the `futures` add-on — contact oskar@unusualwhales.com, enterprise@unusualwhales.com and nastja.petrovic@unusualwhales.com for access.
       operationId: PublicApi.FuturesController.candles
       parameters:
         - description: Dated CME contract symbol, e.g. ESU6.
@@ -24215,7 +24253,7 @@ paths:
       callbacks: {}
       description: |
         Latest session statistics for a contract: official settlement (day-change reference),
-        settlement date, open interest and session volume. Available on the Advanced API tier, or with the `futures` add-on — contact oskar@unusualwhales.com, enterprise@unusualwhales.com or nastja.petrovic@unusualwhales.com for access.
+        settlement date, open interest and session volume. Available on the Advanced API tier, or with the `futures` add-on — contact oskar@unusualwhales.com, enterprise@unusualwhales.com and nastja.petrovic@unusualwhales.com for access.
       operationId: PublicApi.FuturesController.stats
       parameters:
         - description: Dated CME contract symbol, e.g. ESU6.
@@ -24274,7 +24312,7 @@ paths:
         Pass `blocks_only=true` to return only block trades.
         Pass `skip_blocks=true` to exclude block trades and return only regular prints.
         For real time streaming of block trades, subscribe to the `futures_blocks` websocket channel, see [https://api.unusualwhales.com/docs/websocket/futures-block-trades](https://api.unusualwhales.com/docs/websocket/futures-block-trades).
-        Available on the Advanced API tier, or with the `futures` add-on — contact oskar@unusualwhales.com, enterprise@unusualwhales.com or nastja.petrovic@unusualwhales.com for access.
+        Available on the Advanced API tier, or with the `futures` add-on — contact oskar@unusualwhales.com, enterprise@unusualwhales.com and nastja.petrovic@unusualwhales.com for access.
       operationId: PublicApi.FuturesController.trades
       parameters:
         - description: Dated CME contract symbol, e.g. ESU6.
@@ -27152,7 +27190,7 @@ paths:
         Returns the last 50 option trades for the given option chain. Optionally a min premium and a side can be supplied in the query for further filtering.
         If no date is specified data for the last trading day is being returned.
         
-        For CBOE index tickers such as SPX or VIX the index price is returned as `null` and the row is marked `missing_periscope`. If the request filters with `min_underlying_price`, `max_underlying_price`, `min_stock_price`, `max_stock_price`, `min_diff`, `max_diff`, `min_implied_move`, `max_implied_move`, `min_return_on_capital`, `max_return_on_capital`, `min_return_on_capital_perc` or `max_return_on_capital_perc`, rows for these index tickers are left out of the response. CBOE index prices require provisioned access and CBOE approval. Contact oskar@unusualwhales.com, enterprise@unusualwhales.com or nastja.petrovic@unusualwhales.com to request access.
+        For CBOE index tickers such as SPX or VIX the index price is returned as `null` and the row is marked `missing_periscope`. If the request filters with `min_underlying_price`, `max_underlying_price`, `min_stock_price`, `max_stock_price`, `min_diff`, `max_diff`, `min_implied_move`, `max_implied_move`, `min_return_on_capital`, `max_return_on_capital`, `min_return_on_capital_perc` or `max_return_on_capital_perc`, rows for these index tickers are left out of the response. CBOE index prices require provisioned access and CBOE approval. Contact oskar@unusualwhales.com, enterprise@unusualwhales.com and nastja.petrovic@unusualwhales.com to request access.
       operationId: PublicApi.OptionContractController.flow
       parameters:
         - description: ''
@@ -27511,7 +27549,7 @@ paths:
         On this REST endpoint, `executed_at`, `nbbo_bid_time` and `nbbo_ask_time` are ISO 8601 timestamps in UTC.
         On the WebSocket [`option_trades`](https://api.unusualwhales.com/docs/websocket/option-trades) channel, the same fields are Unix epoch timestamps in milliseconds.
         
-        For CBOE index tickers such as SPX or VIX the index price is returned as `null` and the row is marked `missing_periscope`. If the request filters with `min_underlying_price`, `max_underlying_price`, `min_stock_price`, `max_stock_price`, `min_diff`, `max_diff`, `min_implied_move`, `max_implied_move`, `min_return_on_capital`, `max_return_on_capital`, `min_return_on_capital_perc` or `max_return_on_capital_perc`, rows for these index tickers are left out of the response. CBOE index prices require provisioned access and CBOE approval. Contact oskar@unusualwhales.com, enterprise@unusualwhales.com or nastja.petrovic@unusualwhales.com to request access.
+        For CBOE index tickers such as SPX or VIX the index price is returned as `null` and the row is marked `missing_periscope`. If the request filters with `min_underlying_price`, `max_underlying_price`, `min_stock_price`, `max_stock_price`, `min_diff`, `max_diff`, `min_implied_move`, `max_implied_move`, `min_return_on_capital`, `max_return_on_capital`, `min_return_on_capital_perc` or `max_return_on_capital_perc`, rows for these index tickers are left out of the response. CBOE index prices require provisioned access and CBOE approval. Contact oskar@unusualwhales.com, enterprise@unusualwhales.com and nastja.petrovic@unusualwhales.com to request access.
       operationId: PublicApi.OptionTradeController.index
       parameters:
         - description: ''
@@ -28512,7 +28550,7 @@ paths:
         The full current options tape including trades that do not form a RepeatedHits alert can be accessed through the
         [Option Trades endpoint](https://api.unusualwhales.com/docs/operations/PublicApi.OptionTradeController.index).
         
-        For CBOE index tickers such as SPX or VIX the index price is returned as `null` and the row is marked `missing_periscope`. If the request filters with `min_underlying_price`, `max_underlying_price`, `min_stock_price`, `max_stock_price`, `min_diff`, `max_diff`, `min_implied_move`, `max_implied_move`, `min_return_on_capital`, `max_return_on_capital`, `min_return_on_capital_perc` or `max_return_on_capital_perc`, rows for these index tickers are left out of the response. CBOE index prices require provisioned access and CBOE approval. Contact oskar@unusualwhales.com, enterprise@unusualwhales.com or nastja.petrovic@unusualwhales.com to request access.
+        For CBOE index tickers such as SPX or VIX the index price is returned as `null` and the row is marked `missing_periscope`. If the request filters with `min_underlying_price`, `max_underlying_price`, `min_stock_price`, `max_stock_price`, `min_diff`, `max_diff`, `min_implied_move`, `max_implied_move`, `min_return_on_capital`, `max_return_on_capital`, `min_return_on_capital_perc` or `max_return_on_capital_perc`, rows for these index tickers are left out of the response. CBOE index prices require provisioned access and CBOE approval. Contact oskar@unusualwhales.com, enterprise@unusualwhales.com and nastja.petrovic@unusualwhales.com to request access.
         
         The difference between the 3 repeated hits alerts are:
         - DescendingFill: Each transaction that comes after another in chronological order has either the same fill price as or a lower fill price than the previous transaction. The last transaction must be lower than the first transaction.
@@ -29102,7 +29140,7 @@ paths:
         return all the related multi leg trades.
         For alerts such as RepeatedHits it will return all the transactions that made up that alert.
         
-        For CBOE index tickers such as SPX or VIX the index price is returned as `null` and the row is marked `missing_periscope`. If the request filters with `min_underlying_price`, `max_underlying_price`, `min_stock_price`, `max_stock_price`, `min_diff`, `max_diff`, `min_implied_move`, `max_implied_move`, `min_return_on_capital`, `max_return_on_capital`, `min_return_on_capital_perc` or `max_return_on_capital_perc`, rows for these index tickers are left out of the response. CBOE index prices require provisioned access and CBOE approval. Contact oskar@unusualwhales.com, enterprise@unusualwhales.com or nastja.petrovic@unusualwhales.com to request access.
+        For CBOE index tickers such as SPX or VIX the index price is returned as `null` and the row is marked `missing_periscope`. If the request filters with `min_underlying_price`, `max_underlying_price`, `min_stock_price`, `max_stock_price`, `min_diff`, `max_diff`, `min_implied_move`, `max_implied_move`, `min_return_on_capital`, `max_return_on_capital`, `min_return_on_capital_perc` or `max_return_on_capital_perc`, rows for these index tickers are left out of the response. CBOE index prices require provisioned access and CBOE approval. Contact oskar@unusualwhales.com, enterprise@unusualwhales.com and nastja.petrovic@unusualwhales.com to request access.
       operationId: PublicApi.OptionTradeController.flow_alert
       parameters:
         - description: The UUID of the flow alert
@@ -35994,7 +36032,7 @@ paths:
         Deprecated. Use `/api/option-trades/flow-alerts`, which supports the full filter set:
         [https://api.unusualwhales.com/docs#/operations/PublicApi.OptionTradeController.flow_alerts](https://api.unusualwhales.com/docs#/operations/PublicApi.OptionTradeController.flow_alerts)
         
-        For CBOE index tickers such as SPX or VIX the index price is returned as `null` and the row is marked `missing_periscope`. If the request filters with `min_underlying_price`, `max_underlying_price`, `min_stock_price`, `max_stock_price`, `min_diff`, `max_diff`, `min_implied_move`, `max_implied_move`, `min_return_on_capital`, `max_return_on_capital`, `min_return_on_capital_perc` or `max_return_on_capital_perc`, rows for these index tickers are left out of the response. CBOE index prices require provisioned access and CBOE approval. Contact oskar@unusualwhales.com, enterprise@unusualwhales.com or nastja.petrovic@unusualwhales.com to request access.
+        For CBOE index tickers such as SPX or VIX the index price is returned as `null` and the row is marked `missing_periscope`. If the request filters with `min_underlying_price`, `max_underlying_price`, `min_stock_price`, `max_stock_price`, `min_diff`, `max_diff`, `min_implied_move`, `max_implied_move`, `min_return_on_capital`, `max_return_on_capital`, `min_return_on_capital_perc` or `max_return_on_capital_perc`, rows for these index tickers are left out of the response. CBOE index prices require provisioned access and CBOE approval. Contact oskar@unusualwhales.com, enterprise@unusualwhales.com and nastja.petrovic@unusualwhales.com to request access.
       operationId: PublicApi.TickerController.flow_alerts
       parameters:
         - description: ''
@@ -36240,7 +36278,7 @@ paths:
         
         For real time streaming of option trades for a ticker, subscribe to the `option_trades:<TICKER>` websocket channel, see [https://api.unusualwhales.com/docs/websocket/option-trades](https://api.unusualwhales.com/docs/websocket/option-trades).
         
-        For CBOE index tickers such as SPX or VIX the index price is returned as `null` and the row is marked `missing_periscope`. If the request filters with `min_underlying_price`, `max_underlying_price`, `min_stock_price`, `max_stock_price`, `min_diff`, `max_diff`, `min_implied_move`, `max_implied_move`, `min_return_on_capital`, `max_return_on_capital`, `min_return_on_capital_perc` or `max_return_on_capital_perc`, rows for these index tickers are left out of the response. CBOE index prices require provisioned access and CBOE approval. Contact oskar@unusualwhales.com, enterprise@unusualwhales.com or nastja.petrovic@unusualwhales.com to request access.
+        For CBOE index tickers such as SPX or VIX the index price is returned as `null` and the row is marked `missing_periscope`. If the request filters with `min_underlying_price`, `max_underlying_price`, `min_stock_price`, `max_stock_price`, `min_diff`, `max_diff`, `min_implied_move`, `max_implied_move`, `min_return_on_capital`, `max_return_on_capital`, `min_return_on_capital_perc` or `max_return_on_capital_perc`, rows for these index tickers are left out of the response. CBOE index prices require provisioned access and CBOE approval. Contact oskar@unusualwhales.com, enterprise@unusualwhales.com and nastja.petrovic@unusualwhales.com to request access.
       operationId: PublicApi.TickerController.flow_recent
       parameters:
         - description: ''
@@ -37366,7 +37404,7 @@ paths:
       description: |
         Returns the max pain for all expirations for the given ticker for the last 120 days
         
-        For CBOE index tickers such as SPX or VIX the index price is returned as `null` and the row is marked `missing_periscope`. If the request filters with `min_underlying_price`, `max_underlying_price`, `min_stock_price`, `max_stock_price`, `min_diff`, `max_diff`, `min_implied_move`, `max_implied_move`, `min_return_on_capital`, `max_return_on_capital`, `min_return_on_capital_perc` or `max_return_on_capital_perc`, rows for these index tickers are left out of the response. CBOE index prices require provisioned access and CBOE approval. Contact oskar@unusualwhales.com, enterprise@unusualwhales.com or nastja.petrovic@unusualwhales.com to request access.
+        For CBOE index tickers such as SPX or VIX the index price is returned as `null` and the row is marked `missing_periscope`. If the request filters with `min_underlying_price`, `max_underlying_price`, `min_stock_price`, `max_stock_price`, `min_diff`, `max_diff`, `min_implied_move`, `max_implied_move`, `min_return_on_capital`, `max_return_on_capital`, `min_return_on_capital_perc` or `max_return_on_capital_perc`, rows for these index tickers are left out of the response. CBOE index prices require provisioned access and CBOE approval. Contact oskar@unusualwhales.com, enterprise@unusualwhales.com and nastja.petrovic@unusualwhales.com to request access.
       operationId: PublicApi.TickerController.max_pain
       parameters:
         - description: ''
@@ -39812,7 +39850,7 @@ paths:
         A row's `date` is the implied volatility observation date. `unshifted_rv_date` is the date when the
         realized volatility window ends. Recent rows can have a `null` realized value until that window ends.
         
-        For CBOE index tickers such as SPX or VIX the index price is returned as `null` and the row is marked `missing_periscope`. If the request filters with `min_underlying_price`, `max_underlying_price`, `min_stock_price`, `max_stock_price`, `min_diff`, `max_diff`, `min_implied_move`, `max_implied_move`, `min_return_on_capital`, `max_return_on_capital`, `min_return_on_capital_perc` or `max_return_on_capital_perc`, rows for these index tickers are left out of the response. CBOE index prices require provisioned access and CBOE approval. Contact oskar@unusualwhales.com, enterprise@unusualwhales.com or nastja.petrovic@unusualwhales.com to request access.
+        For CBOE index tickers such as SPX or VIX the index price is returned as `null` and the row is marked `missing_periscope`. If the request filters with `min_underlying_price`, `max_underlying_price`, `min_stock_price`, `max_stock_price`, `min_diff`, `max_diff`, `min_implied_move`, `max_implied_move`, `min_return_on_capital`, `max_return_on_capital`, `min_return_on_capital_perc` or `max_return_on_capital_perc`, rows for these index tickers are left out of the response. CBOE index prices require provisioned access and CBOE approval. Contact oskar@unusualwhales.com, enterprise@unusualwhales.com and nastja.petrovic@unusualwhales.com to request access.
       operationId: PublicApi.TickerController.realized_volatility
       parameters:
         - description: ''
