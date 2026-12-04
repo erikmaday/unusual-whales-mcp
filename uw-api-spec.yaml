@@ -2100,6 +2100,65 @@ components:
         - data
       title: Created alert config
       type: object
+    Crypto API Active Pool:
+      properties:
+        last_trade:
+          description: Time of the pool's latest swap in the window.
+          example: 2026-12-03T14:04:51Z
+          format: date-time
+          type: string
+        pool_id:
+          description: Id of the liquidity pool.
+          example: 5nDXsFEYKTunuujq5Tmjs25PTyhuzJzxU6ZubvJpdvvd
+          type: string
+        source:
+          description: Exchange the pool belongs to.
+          example: meteora_dlmm
+          type: string
+        swaps:
+          description: Swaps in the pool. A transaction can swap in the same pool more than once.
+          example: 21005
+          type: integer
+        tokens:
+          description: Tokens swapped in the pool.
+          items:
+            $ref: '#/components/schemas/Crypto API Pool Token'
+          type: array
+        trades:
+          description: Transactions with at least one swap in the pool.
+          example: 20311
+          type: integer
+        volume_usd:
+          description: USD volume of the swaps.
+          example: '8203112.40'
+          type: string
+      title: Crypto API Active Pool
+      type: object
+    Crypto API Active Wallet:
+      properties:
+        last_trade:
+          description: Time of the wallet's latest swap in the window.
+          example: 2026-12-03T14:04:51Z
+          format: date-time
+          type: string
+        swaps:
+          description: Swaps in those transactions. A multi hop trade has one swap per hop.
+          example: 15342
+          type: integer
+        trades:
+          description: Transactions with at least one swap.
+          example: 8120
+          type: integer
+        volume_usd:
+          description: USD volume of the swaps. A multi hop trade counts each hop.
+          example: '1520340.11'
+          type: string
+        wallet:
+          description: Address of the wallet.
+          example: 5sENFdd4BUfxKF3MLYCzVNxK83n7DTwogVJxzkzuL53F
+          type: string
+      title: Crypto API Active Wallet
+      type: object
     Crypto API OHLC Candle:
       description: A single OHLC candle for a crypto pair. Prices and volume are numeric strings.
       properties:
@@ -2137,6 +2196,143 @@ components:
           example: QEREAFDFEEE=
           type: string
       title: Crypto API OHLC Response
+      type: object
+    Crypto API Pool Stats:
+      properties:
+        adds:
+          description: Transactions that added liquidity.
+          example: 35
+          type: integer
+        from:
+          description: Start of the window.
+          example: 2026-12-02T14:00:00Z
+          format: date-time
+          type: string
+        last_trade:
+          description: Time of the pool's latest trade in the window, including liquidity adds and removes. Null when it has none.
+          example: 2026-12-03T14:04:51Z
+          format: date-time
+          nullable: true
+          type: string
+        pool_id:
+          description: Id of the liquidity pool.
+          example: 5nDXsFEYKTunuujq5Tmjs25PTyhuzJzxU6ZubvJpdvvd
+          type: string
+        removes:
+          description: Transactions that removed liquidity.
+          example: 28
+          type: integer
+        source:
+          description: Exchange the pool belongs to. Empty when the pool has no trades in the window.
+          example: meteora_dlmm
+          type: string
+        swaps:
+          description: Swaps in the pool.
+          example: 21005
+          type: integer
+        tokens:
+          description: Tokens swapped in the pool, by USD volume, at most 20.
+          items:
+            $ref: '#/components/schemas/Crypto API Pool Token Flow'
+          type: array
+        top_wallets:
+          description: Wallets with the most USD volume in the pool, at most 100.
+          items:
+            $ref: '#/components/schemas/Crypto API Pool Wallet'
+          type: array
+        trades:
+          description: Transactions with at least one swap in the pool.
+          example: 20311
+          type: integer
+        volume_usd:
+          description: USD volume of the swaps.
+          example: 8203112.4
+          type: number
+        wallets:
+          description: Distinct wallets that swapped in the pool.
+          example: 4120
+          type: integer
+      title: Crypto API Pool Stats
+      type: object
+    Crypto API Pool Token:
+      properties:
+        address:
+          description: Address of the token.
+          example: So11111111111111111111111111111111111111112
+          type: string
+        symbol:
+          description: Symbol of the token. Null when it isn't known.
+          example: SOL
+          nullable: true
+          type: string
+      title: Crypto API Pool Token
+      type: object
+    Crypto API Pool Token Flow:
+      description: A token's swaps in a pool. Buys took the token out of the pool and sells put it in, so in a pool of two tokens the buys of one are the sells of the other.
+      properties:
+        bought_amount:
+          description: Amount of the token swapped out of the pool.
+          example: 28120.5
+          type: number
+        bought_usd:
+          description: USD value of `bought_amount`.
+          example: 3998210.4
+          type: number
+        buys:
+          description: Swaps that took the token out of the pool.
+          example: 10230
+          type: integer
+        price:
+          description: USD price of the token in the pool's latest swap of it.
+          example: 142.18
+          type: number
+        sells:
+          description: Swaps that put the token into the pool.
+          example: 10775
+          type: integer
+        sold_amount:
+          description: Amount of the token swapped into the pool.
+          example: 29580.1
+          type: number
+        sold_usd:
+          description: USD value of `sold_amount`.
+          example: 4204902.0
+          type: number
+        symbol:
+          description: Symbol of the token. Null when it isn't known.
+          example: SOL
+          nullable: true
+          type: string
+        token:
+          description: Address of the token.
+          example: So11111111111111111111111111111111111111112
+          type: string
+      title: Crypto API Pool Token Flow
+      type: object
+    Crypto API Pool Wallet:
+      properties:
+        last_trade:
+          description: Time of the wallet's latest swap in the pool.
+          example: 2026-12-03T14:04:51Z
+          format: date-time
+          type: string
+        swaps:
+          description: Swaps in the pool.
+          example: 320
+          type: integer
+        trades:
+          description: Transactions with at least one swap in the pool.
+          example: 312
+          type: integer
+        volume_usd:
+          description: USD volume of the swaps.
+          example: 412003.2
+          type: number
+        wallet:
+          description: Address of the wallet.
+          example: 5sENFdd4BUfxKF3MLYCzVNxK83n7DTwogVJxzkzuL53F
+          type: string
+      title: Crypto API Pool Wallet
       type: object
     Crypto API Token Metadata:
       description: Metadata for a single crypto token. Prices and volume are numeric strings.
@@ -2178,6 +2374,15 @@ components:
         name:
           example: Prisma Staked SOL
           type: string
+        price:
+          description: Price of the token in USD.
+          example: '142.18'
+          type: string
+        price_change_24h:
+          description: Price change over the last 24 hours, in percent. Null when the price 24 hours ago is unknown.
+          example: '-3.25'
+          nullable: true
+          type: string
         symbol:
           example: SOLANA
           type: string
@@ -2200,11 +2405,146 @@ components:
           description: Volume in USD over the last hour, across every pool the token trades in.
           example: '15230.50'
           type: string
+        volume_24h:
+          description: Volume in USD over the last 24 hours, across every pool the token trades in.
+          example: '312004.91'
+          type: string
         volume_6h:
           description: Volume in USD over the last 6 hours, across every pool the token trades in.
           example: '84321.07'
           type: string
       title: Crypto API Token Metadata
+      type: object
+    Crypto API Token Side Stats:
+      description: Swaps of one side of a token over a window.
+      properties:
+        count:
+          description: Number of swaps.
+          example: 1520
+          type: integer
+        traders:
+          description: Unique wallets (swap owners) behind the swaps.
+          example: 611
+          type: integer
+        volume_usd:
+          description: USD value of the swaps.
+          example: '245031.20'
+          type: string
+      title: Crypto API Token Side Stats
+      type: object
+    Crypto API Token Trade Stats:
+      properties:
+        as_of:
+          description: End of every window. Each window covers the trades from its length before this time up to it.
+          example: 2026-12-03T14:05:12Z
+          format: date-time
+          type: string
+        token:
+          description: Address of the token.
+          example: So11111111111111111111111111111111111111112
+          type: string
+        windows:
+          description: Stats per trailing window.
+          properties:
+            1h:
+              $ref: '#/components/schemas/Crypto API Token Window Stats'
+            24h:
+              $ref: '#/components/schemas/Crypto API Token Window Stats'
+            5m:
+              $ref: '#/components/schemas/Crypto API Token Window Stats'
+            6h:
+              $ref: '#/components/schemas/Crypto API Token Window Stats'
+          type: object
+      title: Crypto API Token Trade Stats
+      type: object
+    Crypto API Token Trader:
+      properties:
+        bought_amount:
+          description: Amount of the token bought.
+          example: '1520.5'
+          type: string
+        bought_usd:
+          description: USD paid for the token.
+          example: '215003.10'
+          type: string
+        buys:
+          description: Transactions that bought the token.
+          example: 12
+          type: integer
+        last_trade:
+          description: Time of the wallet's latest trade of the token in the window.
+          example: 2026-12-03T14:04:51Z
+          format: date-time
+          type: string
+        net_usd:
+          description: '`bought_usd - sold_usd`.'
+          example: '15132.68'
+          type: string
+        sells:
+          description: Transactions that sold the token.
+          example: 9
+          type: integer
+        sold_amount:
+          description: Amount of the token sold.
+          example: '1400.0'
+          type: string
+        sold_usd:
+          description: USD received for the token.
+          example: '199870.42'
+          type: string
+        volume_usd:
+          description: '`bought_usd + sold_usd`.'
+          example: '414873.52'
+          type: string
+        wallet:
+          description: Address of the wallet.
+          example: 5sENFdd4BUfxKF3MLYCzVNxK83n7DTwogVJxzkzuL53F
+          type: string
+      title: Crypto API Token Trader
+      type: object
+    Crypto API Token Traders:
+      properties:
+        as_of:
+          description: 'End of the window: the time of the request.'
+          example: 2026-12-03T14:05:12Z
+          format: date-time
+          type: string
+        from:
+          description: 'Start of the window: the top of the previous hour.'
+          example: 2026-12-03T13:00:00Z
+          format: date-time
+          type: string
+        token:
+          description: Address of the token.
+          example: So11111111111111111111111111111111111111112
+          type: string
+        traders:
+          description: Wallets in ranking order.
+          items:
+            $ref: '#/components/schemas/Crypto API Token Trader'
+          type: array
+      title: Crypto API Token Traders
+      type: object
+    Crypto API Token Window Stats:
+      description: Buys and sells of a token over one trailing window.
+      properties:
+        buys:
+          allOf:
+            - $ref: '#/components/schemas/Crypto API Token Side Stats'
+          description: Swaps that received the token.
+        net_usd:
+          description: Bought minus sold, in USD.
+          example: '-1204.55'
+          type: string
+        sells:
+          allOf:
+            - $ref: '#/components/schemas/Crypto API Token Side Stats'
+          description: Swaps that sent the token.
+        traders:
+          description: Unique wallets that bought or sold. A wallet on both sides counts once.
+          example: 902
+          type: integer
+      title: Crypto API Token Window Stats
       type: object
     Crypto API Transaction:
       description: A single transaction for a crypto pair. Prices and volume are numeric strings.
@@ -2257,8 +2597,13 @@ components:
           example: 2PPNNGLt8zkrQVr8NQ4Tdo98aET5QxbmchyBmTgRkTUGuymKYmubavgWD6jhrkCgV49RA4Cnivxo2ZNhLWpNLHFy
           type: string
         tx_type:
-          example: swap
-          type: string
+          description: 1 for a swap, 2 for a liquidity add and 3 for a liquidity remove.
+          enum:
+            - 1
+            - 2
+            - 3
+          example: 1
+          type: integer
         volume:
           example: '12345.67'
           type: string
@@ -2267,6 +2612,145 @@ components:
           type: string
       title: Crypto API Transaction
       type: object
+    Crypto API Wallet Stats:
+      properties:
+        bought_usd:
+          description: USD paid for tokens.
+          example: 5.2e4
+          type: number
+        from:
+          description: Start of the window.
+          example: 2026-12-02T14:00:00Z
+          format: date-time
+          type: string
+        losses:
+          description: Tokens sold at a loss.
+          example: 4
+          type: integer
+        realized_pnl_usd:
+          description: Sum of the tokens' `realized_pnl_usd`.
+          example: 1520.8
+          type: number
+        sold_usd:
+          description: USD received for tokens.
+          example: 49870.3
+          type: number
+        tokens:
+          description: Tokens with the most USD bought and sold, at most 100. The totals count every token.
+          items:
+            $ref: '#/components/schemas/Crypto API Wallet Token PnL'
+          type: array
+        tokens_traded:
+          description: Tokens the wallet bought or sold.
+          example: 14
+          type: integer
+        unrealized_pnl_usd:
+          description: Sum of the listed tokens' `unrealized_pnl_usd`, for those with a price.
+          example: -84.2
+          type: number
+        wallet:
+          description: Address of the wallet.
+          example: 5sENFdd4BUfxKF3MLYCzVNxK83n7DTwogVJxzkzuL53F
+          type: string
+        win_rate:
+          description: '`wins / (wins + losses)`. Null when the wallet sold nothing it bought in the window.'
+          example: 0.6
+          nullable: true
+          type: number
+        wins:
+          description: Tokens sold at a profit.
+          example: 6
+          type: integer
+      title: Crypto API Wallet Stats
+      type: object
+    Crypto API Wallet Token PnL:
+      properties:
+        bought_usd:
+          description: USD paid for the token.
+          example: 5.2e3
+          type: number
+        buys:
+          description: Transactions that bought the token.
+          example: 4
+          type: integer
+        held_amount:
+          description: Amount bought in the window and not sold.
+          example: 1.25e6
+          type: number
+        last_trade:
+          description: Time of the wallet's latest trade of the token.
+          example: 2026-12-03T14:04:51Z
+          format: date-time
+          type: string
+        price:
+          description: Price of the token's latest trade in the last day. Null when it has none.
+          example: 2.31e-5
+          nullable: true
+          type: number
+        realized_pnl_usd:
+          description: Profit on the amount both bought and sold in the window, at the average buy and sell price.
+          example: 312.4
+          type: number
+        sells:
+          description: Transactions that sold the token.
+          example: 3
+          type: integer
+        sold_usd:
+          description: USD received for the token.
+          example: 4980.5
+          type: number
+        symbol:
+          description: Symbol of the token. Null when it isn't known.
+          example: Bonk
+          nullable: true
+          type: string
+        token:
+          description: Address of the token.
+          example: DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263
+          type: string
+        unrealized_pnl_usd:
+          description: Profit on `held_amount` at `price`, against the average buy price. Null without a price.
+          example: -12.6
+          nullable: true
+          type: number
+      title: Crypto API Wallet Token PnL
+      type: object
+    Crypto Active Pools Response:
+      properties:
+        data:
+          items:
+            $ref: '#/components/schemas/Crypto API Active Pool'
+          type: array
+      title: Crypto Active Pools Response
+      type: object
+    Crypto Active Wallets Response:
+      properties:
+        data:
+          items:
+            $ref: '#/components/schemas/Crypto API Active Wallet'
+          type: array
+      title: Crypto Active Wallets Response
+      type: object
+    Crypto Activity Sort:
+      default: trades
+      description: Rank by number of trades or by USD volume.
+      enum:
+        - trades
+        - volume_usd
+      example: volume_usd
+      title: Crypto Activity Sort
+      type: string
+    Crypto Activity Window:
+      default: 24h
+      description: Trailing window to count trades in. Hourly windows start at the top of the hour.
+      enum:
+        - 1h
+        - 6h
+        - 24h
+        - 7d
+      example: 24h
+      title: Crypto Activity Window
+      type: string
     Crypto Holding:
       description: A cryptocurrency holding in a portfolio
       properties:
@@ -2384,6 +2868,69 @@ components:
           type: number
       title: Crypto Option
       type: object
+    Crypto Options Chain History Point:
+      description: The call and put at one strike and expiry at one scrape. A field is null when the option had no value for it at that scrape.
+      properties:
+        call_implied_volatility:
+          description: Mark implied volatility of the call in percent.
+          example: 42.1
+          nullable: true
+          type: number
+        call_open_interest:
+          description: Open interest of the call in contracts.
+          example: 152.3
+          nullable: true
+          type: number
+        call_price:
+          description: Last trade price of the call, or its mark price when it hasn't traded. BTC and ETH options are priced in the underlying, SOL options in USDC.
+          example: 0.0215
+          nullable: true
+          type: number
+        call_volume:
+          description: 24 hour volume of the call in USD.
+          example: 125000.5
+          nullable: true
+          type: number
+        put_implied_volatility:
+          description: Mark implied volatility of the put in percent.
+          example: 43.0
+          nullable: true
+          type: number
+        put_open_interest:
+          description: Open interest of the put in contracts.
+          example: 133.1
+          nullable: true
+          type: number
+        put_price:
+          description: Last trade price of the put, or its mark price when it hasn't traded, priced like `call_price`.
+          example: 0.0183
+          nullable: true
+          type: number
+        put_volume:
+          description: 24 hour volume of the put in USD.
+          example: 9.82e4
+          nullable: true
+          type: number
+        timestamp:
+          description: Time of the scrape.
+          example: 2026-11-18T17:20:00Z
+          format: date-time
+          type: string
+        underlying_price:
+          description: Price of the future the expiry settles against, from the call.
+          example: 63214.9
+          nullable: true
+          type: number
+      title: Crypto Options Chain History Point
+      type: object
+    Crypto Options Chain History Response:
+      properties:
+        data:
+          items:
+            $ref: '#/components/schemas/Crypto Options Chain History Point'
+          type: array
+      title: Crypto Options Chain History Response
+      type: object
     Crypto Options Chain Response:
       properties:
         data:
@@ -2491,6 +3038,64 @@ components:
           type: array
       title: Crypto Options Term Structure Response
       type: object
+    Crypto Options Timeframe:
+      description: Bucket size.
+      enum:
+        - 5m
+        - 30m
+        - 1h
+        - 4h
+      example: 1h
+      title: Crypto Options Timeframe
+      type: string
+    Crypto Options Timeseries Point:
+      description: All options of an underlying over one bucket.
+      properties:
+        delta:
+          description: Average delta at the last scrape in the bucket.
+          example: 0.02
+          nullable: true
+          type: number
+        implied_volatility:
+          description: Average implied volatility in percent.
+          example: 44.2
+          nullable: true
+          type: number
+        last_price:
+          description: Average option price at the last scrape in the bucket.
+          example: 0.0412
+          nullable: true
+          type: number
+        open_interest:
+          description: Open interest of all options at the last scrape in the bucket, in contracts.
+          example: 415380.5
+          nullable: true
+          type: number
+        timestamp:
+          description: Start of the bucket.
+          example: 2026-11-18T16:00:00Z
+          format: date-time
+          type: string
+        volume:
+          description: Amount traded in the bucket, in the underlying, as Deribit counts open interest. Null until the bucket has closed and its trades were fetched.
+          example: 1520.5
+          nullable: true
+          type: number
+        volume_usd:
+          description: Premium traded in the bucket, in USD. Null until the bucket has closed and its trades were fetched.
+          example: 4812330.2
+          nullable: true
+          type: number
+      title: Crypto Options Timeseries Point
+      type: object
+    Crypto Options Timeseries Response:
+      properties:
+        data:
+          items:
+            $ref: '#/components/schemas/Crypto Options Timeseries Point'
+          type: array
+      title: Crypto Options Timeseries Response
+      type: object
     Crypto Options Volatility Surface Response:
       properties:
         data:
@@ -2552,6 +3157,12 @@ components:
             - type: 'null'
       title: Crypto Pair State Response
       type: object
+    Crypto Pool Stats Response:
+      properties:
+        data:
+          $ref: '#/components/schemas/Crypto API Pool Stats'
+      title: Crypto Pool Stats Response
+      type: object
     Crypto Recent Whales Response:
       properties:
         data:
@@ -2559,6 +3170,18 @@ components:
             $ref: '#/components/schemas/Crypto Whale Trade'
           type: array
       title: Crypto Recent Whales Response
+      type: object
+    Crypto Token Trade Stats Response:
+      properties:
+        data:
+          $ref: '#/components/schemas/Crypto API Token Trade Stats'
+      title: Crypto Token Trade Stats Response
+      type: object
+    Crypto Token Traders Response:
+      properties:
+        data:
+          $ref: '#/components/schemas/Crypto API Token Traders'
+      title: Crypto Token Traders Response
       type: object
     Crypto Tokens List Response:
       properties:
@@ -2590,13 +3213,18 @@ components:
           example: 41.9
           nullable: true
           type: number
-        dvol:
-          description: Composite of the other indexes in percent, calculated as `atm_vol * (1 + (skew - 1) * 0.3 + (term_structure - 1) * 0.2)`. This is not Deribit's DVOL index.
+        composite_iv:
+          description: Composite of the other indexes in percent, calculated as `atm_vol * (1 + (skew - 1) * 0.3 + (term_structure - 1) * 0.2)`. Until December 2026 this value was returned as `dvol`.
           example: 43.2
           nullable: true
           type: number
+        dvol:
+          description: Deribit's DVOL index, the 30 day implied volatility of the underlying in percent. Null for SOL, which has no DVOL index, and for indexes calculated before December 2026.
+          example: 46.7
+          nullable: true
+          type: number
         index_price:
-          description: Spot price of the underlying in USD from Deribit's index when the indexes were calculated. Null for indexes calculated before November 2026.
+          description: Spot price of the underlying in USD from Deribit's index when the indexes were calculated. Null for indexes calculated before December 2026.
           example: 63134.63
           nullable: true
           type: number
@@ -2626,6 +3254,12 @@ components:
             $ref: '#/components/schemas/Crypto Volatility Indexes'
           type: array
       title: Crypto Volatility Indexes Response
+      type: object
+    Crypto Wallet Stats Response:
+      properties:
+        data:
+          $ref: '#/components/schemas/Crypto API Wallet Stats'
+      title: Crypto Wallet Stats Response
       type: object
     Crypto Whale Trade:
       description: A large ('whale') crypto trade. Price, size, and total are numeric strings.
@@ -3241,6 +3875,14 @@ components:
       minimum: 1
       title: Default 100, Max 1000 Min 1
       type: integer
+    Default 1000, Max 1000 Min 1:
+      default: 1000
+      description: 'How many items to return. Default: 1000. Max: 1000. Min: 1.'
+      example: 100
+      maximum: 1000
+      minimum: 1
+      title: Default 1000, Max 1000 Min 1
+      type: integer
     Default 20 Max 100 Min 1:
       default: 20
       description: 'How many items to return. Default: 20. Max: 100. Min: 1.'
@@ -3280,6 +3922,14 @@ components:
       maximum: 500
       minimum: 1
       title: Default 500 Max 500 Min 1
+      type: integer
+    Default 500, Max 1000 Min 1:
+      default: 500
+      description: 'How many items to return. Default: 500. Max: 1000. Min: 1.'
+      example: 100
+      maximum: 1000
+      minimum: 1
+      title: Default 500, Max 1000 Min 1
       type: integer
     Delta:
       description: The delta of the option trade.
@@ -9108,13 +9758,15 @@ components:
     Market General Market Time:
       description: |
         The market time:
+        - ov = overnight, from 20:00 New York time on the evening before the trading date to 4:00
         - pr = premarket
         - r  = regular
         - po = postmarket
       enum:
+        - ov
+        - pr
         - r
         - po
-        - pr
       example: pr
       title: Market General Market Time
       type: string
@@ -9263,10 +9915,11 @@ components:
       title: Market Sector Tickers
       type: array
     Market Time:
-      description: The market time of the data
+      description: The US equity market session of the data. The overnight session runs from 20:00 to 4:00 New York time and belongs to the next trading date.
       enum:
-        - regular
+        - overnight
         - premarket
+        - regular
         - postmarket
       example: regular
       title: Market Time
@@ -19280,7 +19933,24 @@ info:
     
     ## Changelog
     
+    # 2026.12.03
+    - [`TradeReport`](https://api.unusualwhales.com/docs/kafka/types/TradeReport) on the Kafka topic [`all-trade-report`](https://api.unusualwhales.com/docs/kafka/topics/all-trade-report) adds `session_date`, the New York trading date the trade counts toward. From 20:00 New York time, and on weekends and market holidays, it is the next open trading date. For example, a trade at 21:30 on Sunday `2026-12-06` has `session_date` `2026-12-07`. Use it instead of deriving a date from `executed_at`.
+    - Added Solana token, wallet and pool endpoints:
+      - [`/crypto/token/{token}/stats`](https://api.unusualwhales.com/docs/operations/PublicApi.CryptoController.get_token_stats) returns a token's buys, sells, USD volume and unique wallets over the trailing 5 minutes, hour, 6 hours and 24 hours.
+      - [`/crypto/token/{token}/traders`](https://api.unusualwhales.com/docs/operations/PublicApi.CryptoController.list_token_traders) returns the wallets that traded a token the most since the top of the previous hour.
+      - [`/crypto/trades/large`](https://api.unusualwhales.com/docs/operations/PublicApi.CryptoController.list_large_swaps) returns swaps worth $50,000 or more across all tokens.
+      - [`/crypto/wallets/active`](https://api.unusualwhales.com/docs/operations/PublicApi.CryptoController.list_active_wallets) and [`/crypto/pools/active`](https://api.unusualwhales.com/docs/operations/PublicApi.CryptoController.list_active_pools) rank wallets and liquidity pools by trades or USD volume over a trailing window.
+      - [`/crypto/wallet/{wallet}/trades`](https://api.unusualwhales.com/docs/operations/PublicApi.CryptoController.list_wallet_trades) and [`/crypto/pool/{pool}/trades`](https://api.unusualwhales.com/docs/operations/PublicApi.CryptoController.list_pool_trades) return the trades of a wallet or a pool.
+      - [`/crypto/wallet/{wallet}/stats`](https://api.unusualwhales.com/docs/operations/PublicApi.CryptoController.get_wallet_stats) returns a wallet's realized and unrealized PnL and win rate.
+      - [`/crypto/pool/{pool}/stats`](https://api.unusualwhales.com/docs/operations/PublicApi.CryptoController.get_pool_stats) returns a pool's trades, volume, tokens and top wallets.
+    - Added crypto options endpoints:
+      - [`/crypto/options/chain/history`](https://api.unusualwhales.com/docs/operations/PublicApi.CryptoOptionsController.chain_history) returns the scraped states of the call and put at one strike and expiry.
+      - [`/crypto/options/timeseries`](https://api.unusualwhales.com/docs/operations/PublicApi.CryptoOptionsController.timeseries) returns the volume, open interest and implied volatility of an underlying's options per time bucket.
+      - [`/crypto/options/volatility/metrics`](https://api.unusualwhales.com/docs/operations/PublicApi.CryptoOptionsController.volatility_metrics) returns the volatility indexes calculated in a time range, and [`/crypto/options/volatility/today`](https://api.unusualwhales.com/docs/operations/PublicApi.CryptoOptionsController.todays_volatility_metrics) those of the last 24 hours.
+    - [`/crypto/trades`](https://api.unusualwhales.com/docs/operations/PublicApi.CryptoController.list_trades) documents the `before`, `before_tx`, `limit`, `order`, `owner`, `min_usd` and `exclude_round_trips` parameters, and rejects a `before` that isn't an RFC 3339 time with a 422. [`/crypto/list_tokens`](https://api.unusualwhales.com/docs/operations/PublicApi.CryptoController.list_tokens) documents the `min_volume_24h`, `max_volume_24h`, `symbol`, `name`, `sort`, `order` and `page` parameters and rejects a non-numeric volume filter with a 422.
+    
     # 2026.12.02
+    - [`/crypto/options/volatility/latest`](https://api.unusualwhales.com/docs/operations/PublicApi.CryptoOptionsController.latest_volatility_metrics) returns Deribit's DVOL index as `dvol` and adds `composite_iv` for the composite of the other indexes that `dvol` returned before. `dvol` is `null` for SOL, which has no DVOL index, and for indexes calculated before this change. `index_price` is now filled in.
     - Added MCP tools for the calling user's paper trading accounts on [unusualwhales.com/trade](https://unusualwhales.com/trade):
       - `get_my_paper_accounts`, `get_my_paper_positions`, `get_my_paper_performance` and `get_my_paper_history` return the accounts, their open and closed positions, win rate and daily history.
       - `create_my_paper_account` creates an account with simulated cash.
@@ -21438,10 +22108,11 @@ paths:
     get:
       callbacks: {}
       description: |
-        Returns OHLC candles for a token.
+        Returns USD price candles of a Solana token, for one trading pair or across every pair the token trades in, oldest first.
+        Pass either `next_token`, or `token1` with `from` and `to`. Each response has a `next_token` while more candles are available.
       operationId: PublicApi.CryptoController.get_candles
       parameters:
-        - description: ''
+        - description: Length of each candle.
           in: path
           name: interval
           required: true
@@ -21458,31 +22129,31 @@ paths:
               - 1week
               - 1month
             type: string
-        - description: ''
+        - description: '`next_token` of the previous page. Returns the next page of the same request. The other query parameters are ignored when it is set.'
           in: query
           name: next_token
           required: false
           schema:
             type: string
-        - description: ''
+        - description: Address of the token to return candles for. Required without `next_token`.
           in: query
           name: token1
           required: false
           schema:
             type: string
-        - description: ''
+        - description: Address of the other token of the pair. Without it, the candles cover every pair `token1` trades in.
           in: query
           name: token2
           required: false
           schema:
             type: string
-        - description: ''
+        - description: Start of the range. Required without `next_token`.
           in: query
           name: from
           required: false
           schema:
             $ref: '#/components/schemas/CryptoDateTime'
-        - description: ''
+        - description: End of the range. Required without `next_token`.
           in: query
           name: to
           required: false
@@ -21525,73 +22196,85 @@ paths:
               schema:
                 $ref: '#/components/schemas/Error Message on an internal server error.'
           description: Internal Server Error
-      summary: Get Crypto API OHLC Candles.
+      summary: Crypto Token Candles
       tags:
         - crypto
   /api/crypto/list_tokens:
     get:
       callbacks: {}
       description: |
-        Returns a list of tokens meeting specified filter criteria.
+        Returns the Solana tokens matching the filters, one page at a time. Each `min_` and `max_` filter is inclusive.
       operationId: PublicApi.CryptoController.list_tokens
       parameters:
-        - description: ''
+        - description: Return only tokens with `liquidity` at least this value.
           in: query
           name: min_liquidity
           required: false
           schema:
             $ref: '#/components/schemas/CryptoApiNumberArg'
-        - description: ''
+        - description: Return only tokens with `liquidity` at most this value.
           in: query
           name: max_liquidity
           required: false
           schema:
             $ref: '#/components/schemas/CryptoApiNumberArg'
-        - description: ''
+        - description: Return only tokens with `total_supply` at least this value.
           in: query
           name: min_total_supply
           required: false
           schema:
             $ref: '#/components/schemas/CryptoApiNumberArg'
-        - description: ''
+        - description: Return only tokens with `total_supply` at most this value.
           in: query
           name: max_total_supply
           required: false
           schema:
             $ref: '#/components/schemas/CryptoApiNumberArg'
-        - description: ''
+        - description: Return only tokens with `circulating_supply` at least this value.
           in: query
           name: min_circulating_supply
           required: false
           schema:
             $ref: '#/components/schemas/CryptoApiNumberArg'
-        - description: ''
+        - description: Return only tokens with `circulating_supply` at most this value.
           in: query
           name: max_circulating_supply
           required: false
           schema:
             $ref: '#/components/schemas/CryptoApiNumberArg'
-        - description: ''
+        - description: Return only tokens with `market_cap` at least this value.
           in: query
           name: min_market_cap
           required: false
           schema:
             $ref: '#/components/schemas/CryptoApiNumberArg'
-        - description: ''
+        - description: Return only tokens with `market_cap` at most this value.
           in: query
           name: max_market_cap
           required: false
           schema:
             $ref: '#/components/schemas/CryptoApiNumberArg'
-        - description: ''
+        - description: Return only tokens with `holder` at least this value.
           in: query
           name: min_holders
           required: false
           schema:
             $ref: '#/components/schemas/CryptoApiNumberArg'
-        - description: ''
+        - description: Return only tokens with `holder` at most this value.
           in: query
           name: max_holders
+          required: false
+          schema:
+            $ref: '#/components/schemas/CryptoApiNumberArg'
+        - description: Return only tokens with `volume_24h` at least this value.
+          in: query
+          name: min_volume_24h
+          required: false
+          schema:
+            $ref: '#/components/schemas/CryptoApiNumberArg'
+        - description: Return only tokens with `volume_24h` at most this value.
+          in: query
+          name: max_volume_24h
           required: false
           schema:
             $ref: '#/components/schemas/CryptoApiNumberArg'
@@ -21613,6 +22296,53 @@ paths:
           required: false
           schema:
             $ref: '#/components/schemas/CryptoDateTime'
+        - description: Return only tokens with exactly this symbol.
+          in: query
+          name: symbol
+          required: false
+          schema:
+            example: BONK
+            type: string
+        - description: Return only tokens whose name contains this text, ignoring case.
+          in: query
+          name: name
+          required: false
+          schema:
+            example: Bonk
+            type: string
+        - description: Field to sort the tokens by.
+          in: query
+          name: sort
+          required: false
+          schema:
+            default: market_cap
+            enum:
+              - market_cap
+              - liquidity
+              - volume_24h
+              - volume_1h
+              - volume_6h
+              - price_change_24h
+              - holder
+              - trades_1h
+              - trades_6h
+              - trades_24h
+            type: string
+        - description: ''
+          in: query
+          name: order
+          required: false
+          schema:
+            $ref: '#/components/schemas/OrderDirection'
+        - description: Page of `limit` tokens to return, starting at 0.
+          in: query
+          name: page
+          required: false
+          schema:
+            default: 0
+            example: 1
+            minimum: 0
+            type: integer
         - description: ''
           in: query
           name: limit
@@ -21656,7 +22386,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/Error Message on an internal server error.'
           description: Internal Server Error
-      summary: Get a list of tokens.
+      summary: Crypto Tokens
       tags:
         - crypto
   /api/crypto/options/chain:
@@ -21719,6 +22449,99 @@ paths:
       summary: Crypto Options Chain
       tags:
         - crypto
+  /api/crypto/options/chain/history:
+    get:
+      callbacks: {}
+      description: |
+        Returns the scraped states of the call and put at one strike and expiry of an underlying on Deribit, latest first.
+      operationId: PublicApi.CryptoOptionsController.chain_history
+      parameters:
+        - description: ''
+          in: query
+          name: symbol
+          required: true
+          schema:
+            $ref: '#/components/schemas/Crypto Options Symbol'
+        - description: Strike price in USD.
+          in: query
+          name: strike
+          required: true
+          schema:
+            example: 100000
+            type: number
+        - description: Expiry of the options, such as `2026-11-27T08:00:00Z`.
+          in: query
+          name: expiry
+          required: true
+          schema:
+            $ref: '#/components/schemas/CryptoDateTime'
+        - description: Return scrapes at or after this time. Default 30 days before `end`.
+          in: query
+          name: start
+          required: false
+          schema:
+            $ref: '#/components/schemas/CryptoDateTime'
+        - description: Return scrapes at or before this time. Default now.
+          in: query
+          name: end
+          required: false
+          schema:
+            $ref: '#/components/schemas/CryptoDateTime'
+        - description: ''
+          in: query
+          name: limit
+          required: false
+          schema:
+            $ref: '#/components/schemas/Default 1000, Max 1000 Min 1'
+        - description: Number of rows to skip, latest first.
+          in: query
+          name: offset
+          required: false
+          schema:
+            default: 0
+            example: 1000
+            minimum: 0
+            type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Crypto Options Chain History Response'
+          description: Crypto Options Chain History
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Authentication Error'
+          description: Unauthorized
+        '402':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payment Required Error'
+          description: Payment Required
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Forbidden Error'
+          description: Forbidden
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error Message'
+          description: Unprocessable Entity
+        '500':
+          content:
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/Error Message on an internal server error.'
+          description: Internal Server Error
+      summary: Crypto Options Chain History
+      tags:
+        - crypto
   /api/crypto/options/instruments:
     get:
       callbacks: {}
@@ -21761,6 +22584,93 @@ paths:
       summary: Crypto Options Instruments
       tags:
         - crypto
+  /api/crypto/options/timeseries:
+    get:
+      callbacks: {}
+      description: |
+        Returns the volume, open interest and implied volatility of all options of an underlying on Deribit per time bucket, latest bucket first.
+        Buckets start at multiples of their size since the Unix epoch, so `4h` buckets start at 00:00, 04:00 and so on in UTC.
+      operationId: PublicApi.CryptoOptionsController.timeseries
+      parameters:
+        - description: ''
+          in: query
+          name: symbol
+          required: true
+          schema:
+            $ref: '#/components/schemas/Crypto Options Symbol'
+        - description: ''
+          in: query
+          name: timeframe
+          required: true
+          schema:
+            $ref: '#/components/schemas/Crypto Options Timeframe'
+        - description: Return buckets that start at or after this time. Default 24 hours before `end`.
+          in: query
+          name: start
+          required: false
+          schema:
+            $ref: '#/components/schemas/CryptoDateTime'
+        - description: Return buckets that start at or before this time. Default now.
+          in: query
+          name: end
+          required: false
+          schema:
+            $ref: '#/components/schemas/CryptoDateTime'
+        - description: ''
+          in: query
+          name: limit
+          required: false
+          schema:
+            $ref: '#/components/schemas/Default 1000, Max 1000 Min 1'
+        - description: Number of rows to skip, latest first.
+          in: query
+          name: offset
+          required: false
+          schema:
+            default: 0
+            example: 1000
+            minimum: 0
+            type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Crypto Options Timeseries Response'
+          description: Crypto Options Timeseries
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Authentication Error'
+          description: Unauthorized
+        '402':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payment Required Error'
+          description: Payment Required
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Forbidden Error'
+          description: Forbidden
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error Message'
+          description: Unprocessable Entity
+        '500':
+          content:
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/Error Message on an internal server error.'
+          description: Internal Server Error
+      summary: Crypto Options Timeseries
+      tags:
+        - crypto
   /api/crypto/options/volatility/latest:
     get:
       callbacks: {}
@@ -21801,6 +22711,72 @@ paths:
                 $ref: '#/components/schemas/Error Message on an internal server error.'
           description: Internal Server Error
       summary: Crypto Volatility Indexes
+      tags:
+        - crypto
+  /api/crypto/options/volatility/metrics:
+    get:
+      callbacks: {}
+      description: |
+        Returns the volatility indexes calculated between `start` and `end`, latest first.
+        The indexes are recalculated from the options every few minutes.
+      operationId: PublicApi.CryptoOptionsController.volatility_metrics
+      parameters:
+        - description: Return only this underlying. Without it, every underlying.
+          in: query
+          name: symbol
+          required: false
+          schema:
+            $ref: '#/components/schemas/Crypto Options Symbol'
+        - description: Return indexes calculated at or after this time. Default 24 hours before `end`.
+          in: query
+          name: start
+          required: false
+          schema:
+            $ref: '#/components/schemas/CryptoDateTime'
+        - description: Return indexes calculated at or before this time. Default now.
+          in: query
+          name: end
+          required: false
+          schema:
+            $ref: '#/components/schemas/CryptoDateTime'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Crypto Volatility Indexes Response'
+          description: Crypto Volatility Index History
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Authentication Error'
+          description: Unauthorized
+        '402':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payment Required Error'
+          description: Payment Required
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Forbidden Error'
+          description: Forbidden
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error Message'
+          description: Unprocessable Entity
+        '500':
+          content:
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/Error Message on an internal server error.'
+          description: Internal Server Error
+      summary: Crypto Volatility Index History
       tags:
         - crypto
   /api/crypto/options/volatility/surface:
@@ -21911,26 +22887,75 @@ paths:
       summary: Crypto Options Term Structure
       tags:
         - crypto
-  /api/crypto/token/{token}:
+  /api/crypto/options/volatility/today:
     get:
       callbacks: {}
       description: |
-        Returns token metadata for a given token address.
-      operationId: PublicApi.CryptoController.get_token
-      parameters:
-        - description: ''
-          in: path
-          name: token
-          required: true
-          schema:
-            type: string
+        Returns the volatility indexes calculated in the last 24 hours, latest first.
+        When there are none, returns the latest indexes of each underlying.
+      operationId: PublicApi.CryptoOptionsController.todays_volatility_metrics
+      parameters: []
       responses:
         '200':
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Crypto Tokens List Response'
-          description: Crypto token metadata.
+                $ref: '#/components/schemas/Crypto Volatility Indexes Response'
+          description: Crypto Volatility Indexes Today
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Authentication Error'
+          description: Unauthorized
+        '402':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payment Required Error'
+          description: Payment Required
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Forbidden Error'
+          description: Forbidden
+        '500':
+          content:
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/Error Message on an internal server error.'
+          description: Internal Server Error
+      summary: Crypto Volatility Indexes Today
+      tags:
+        - crypto
+  /api/crypto/pool/{pool}/stats:
+    get:
+      callbacks: {}
+      description: |
+        Returns the swap trades, volume, tokens and top wallets of a Solana liquidity pool over a trailing window.
+      operationId: PublicApi.CryptoController.get_pool_stats
+      parameters:
+        - description: Id of the liquidity pool.
+          in: path
+          name: pool
+          required: true
+          schema:
+            example: 5nDXsFEYKTunuujq5Tmjs25PTyhuzJzxU6ZubvJpdvvd
+            type: string
+        - description: ''
+          in: query
+          name: window
+          required: false
+          schema:
+            $ref: '#/components/schemas/Crypto Activity Window'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Crypto Pool Stats Response'
+          description: Crypto Pool Stats
         '401':
           content:
             application/json:
@@ -21961,23 +22986,134 @@ paths:
               schema:
                 $ref: '#/components/schemas/Error Message on an internal server error.'
           description: Internal Server Error
-      summary: Get token metadata.
+      summary: Crypto Pool Stats
       tags:
         - crypto
-  /api/crypto/trades:
+  /api/crypto/pool/{pool}/trades:
     get:
       callbacks: {}
       description: |
-        Return a list of trades for a token pair.
-      operationId: PublicApi.CryptoController.list_trades
+        Returns the trades in a Solana liquidity pool: swaps as well as liquidity adds and removes.
+        Pass either `next_token`, or `before` with an optional `before_tx`, or both `from` and `to`. Each response has a `next_token` while more trades are available. A page holds every trade of the transaction it ends on, so it can hold more than `limit` trades.
+      operationId: PublicApi.CryptoController.list_pool_trades
       parameters:
-        - description: ''
+        - description: Id of the liquidity pool.
+          in: path
+          name: pool
+          required: true
+          schema:
+            example: 5nDXsFEYKTunuujq5Tmjs25PTyhuzJzxU6ZubvJpdvvd
+            type: string
+        - description: Return only trades with this token address on either side.
+          in: query
+          name: token
+          required: false
+          schema:
+            type: string
+        - description: "`next_token` of the previous page. Returns the next page of the same request. Can't be combined with `from`, `to`, `before` or `before_tx`."
           in: query
           name: next_token
           required: false
           schema:
             type: string
+        - description: Start of the range of trades to return. Requires `to`.
+          in: query
+          name: from
+          required: false
+          schema:
+            $ref: '#/components/schemas/CryptoDateTime'
+        - description: End of the range of trades to return. Requires `from`.
+          in: query
+          name: to
+          required: false
+          schema:
+            $ref: '#/components/schemas/CryptoDateTime'
+        - description: Return trades at or before this time, walking back from it. Use instead of `from` and `to`.
+          in: query
+          name: before
+          required: false
+          schema:
+            $ref: '#/components/schemas/CryptoDateTime'
+        - description: With `before`, start after this transaction hash, which the previous page ended on.
+          in: query
+          name: before_tx
+          required: false
+          schema:
+            example: 3d2jcrxGhasQMNfUq3NEcq2CpT32yLWXsUTc21zdFKfSWD1qa2mCQmHpx3m9bw7EgQCJEiTG9fxvbhGEmdsoaJQh
+            type: string
         - description: ''
+          in: query
+          name: limit
+          required: false
+          schema:
+            $ref: '#/components/schemas/Default 500, Max 1000 Min 1'
+        - description: Order of the trades by block time. Default `desc`, latest first.
+          in: query
+          name: order
+          required: false
+          schema:
+            $ref: '#/components/schemas/OrderDirection'
+        - description: Return only trades worth at least this many USD.
+          in: query
+          name: min_usd
+          required: false
+          schema:
+            example: 10000
+            type: number
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Crypto Transactions List Response'
+          description: Crypto Pool Trades
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Authentication Error'
+          description: Unauthorized
+        '402':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payment Required Error'
+          description: Payment Required
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Forbidden Error'
+          description: Forbidden
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error Message'
+          description: Unprocessable Entity
+        '500':
+          content:
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/Error Message on an internal server error.'
+          description: Internal Server Error
+      summary: Crypto Pool Trades
+      tags:
+        - crypto
+  /api/crypto/pools/active:
+    get:
+      callbacks: {}
+      description: |
+        Returns the Solana liquidity pools with the most swap trades or USD volume over a trailing window, overall or for pools holding one token.
+      operationId: PublicApi.CryptoController.list_active_pools
+      parameters:
+        - description: ''
+          in: query
+          name: window
+          required: false
+          schema:
+            $ref: '#/components/schemas/Crypto Activity Window'
+        - description: Rank only pools that swap this token address.
           in: query
           name: token
           required: false
@@ -21985,16 +23121,330 @@ paths:
             type: string
         - description: ''
           in: query
+          name: sort
+          required: false
+          schema:
+            $ref: '#/components/schemas/Crypto Activity Sort'
+        - description: ''
+          in: query
+          name: limit
+          required: false
+          schema:
+            $ref: '#/components/schemas/Default 100 Max 500 Min 1'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Crypto Active Pools Response'
+          description: Crypto Active Pools
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Authentication Error'
+          description: Unauthorized
+        '402':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payment Required Error'
+          description: Payment Required
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Forbidden Error'
+          description: Forbidden
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error Message'
+          description: Unprocessable Entity
+        '500':
+          content:
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/Error Message on an internal server error.'
+          description: Internal Server Error
+      summary: Crypto Active Pools
+      tags:
+        - crypto
+  /api/crypto/token/{token}:
+    get:
+      callbacks: {}
+      description: |
+        Returns the metadata, price, volume and trade counts of a Solana token.
+      operationId: PublicApi.CryptoController.get_token
+      parameters:
+        - description: Address of the token.
+          in: path
+          name: token
+          required: true
+          schema:
+            example: So11111111111111111111111111111111111111112
+            type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Crypto Tokens List Response'
+          description: Crypto token metadata.
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Authentication Error'
+          description: Unauthorized
+        '402':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payment Required Error'
+          description: Payment Required
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Forbidden Error'
+          description: Forbidden
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error Message stating that the requested element was not found causing an empty result to be generated.'
+          description: Not Found
+        '500':
+          content:
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/Error Message on an internal server error.'
+          description: Internal Server Error
+      summary: Crypto Token
+      tags:
+        - crypto
+  /api/crypto/token/{token}/stats:
+    get:
+      callbacks: {}
+      description: |
+        Returns swap counts, USD volume and unique wallets for the buys and sells of a Solana token over the trailing 5 minutes, hour, 6 hours and 24 hours.
+        A buy is a swap that received the token and a sell one that sent it. Swaps with the token on both legs, and liquidity adds and removes, are not counted.
+      operationId: PublicApi.CryptoController.get_token_stats
+      parameters:
+        - description: Address of the token.
+          in: path
+          name: token
+          required: true
+          schema:
+            example: So11111111111111111111111111111111111111112
+            type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Crypto Token Trade Stats Response'
+          description: Crypto Token Trade Stats
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Authentication Error'
+          description: Unauthorized
+        '402':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payment Required Error'
+          description: Payment Required
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Forbidden Error'
+          description: Forbidden
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error Message stating that the requested element was not found causing an empty result to be generated.'
+          description: Not Found
+        '500':
+          content:
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/Error Message on an internal server error.'
+          description: Internal Server Error
+      summary: Crypto Token Trade Stats
+      tags:
+        - crypto
+  /api/crypto/token/{token}/traders:
+    get:
+      callbacks: {}
+      description: |
+        Returns the wallets that traded a Solana token the most from the top of the previous hour up to now, with what each bought and sold.
+        A wallet is any signer or owner of a swap. Each transaction counts as a buy of the tokens the wallet received and a sell of those it paid with.
+        A transaction that both received and paid with the token, such as a round trip or a route through the token, is left out.
+      operationId: PublicApi.CryptoController.list_token_traders
+      parameters:
+        - description: Address of the token.
+          in: path
+          name: token
+          required: true
+          schema:
+            example: So11111111111111111111111111111111111111112
+            type: string
+        - description: Value to rank the wallets by. `trades` is buys plus sells.
+          in: query
+          name: sort
+          required: false
+          schema:
+            default: volume_usd
+            enum:
+              - volume_usd
+              - net_usd
+              - trades
+            type: string
+        - description: '`desc` ranks the largest values first, `asc` the smallest. Default `desc`.'
+          in: query
+          name: direction
+          required: false
+          schema:
+            $ref: '#/components/schemas/OrderDirection'
+        - description: ''
+          in: query
+          name: limit
+          required: false
+          schema:
+            $ref: '#/components/schemas/Default 100 Max 500 Min 1'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Crypto Token Traders Response'
+          description: Crypto Token Traders
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Authentication Error'
+          description: Unauthorized
+        '402':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payment Required Error'
+          description: Payment Required
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Forbidden Error'
+          description: Forbidden
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error Message stating that the requested element was not found causing an empty result to be generated.'
+          description: Not Found
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error Message'
+          description: Unprocessable Entity
+        '500':
+          content:
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/Error Message on an internal server error.'
+          description: Internal Server Error
+      summary: Crypto Token Traders
+      tags:
+        - crypto
+  /api/crypto/trades:
+    get:
+      callbacks: {}
+      description: |
+        Returns the trades of a Solana token: swaps as well as liquidity adds and removes.
+        Pass either `next_token`, or `before` with an optional `before_tx`, or both `from` and `to`. Each response has a `next_token` while more trades are available. A page holds every trade of the transaction it ends on, so it can hold more than `limit` trades.
+      operationId: PublicApi.CryptoController.list_trades
+      parameters:
+        - description: Address of the token to return trades for. Required without `next_token`.
+          in: query
+          name: token
+          required: false
+          schema:
+            example: So11111111111111111111111111111111111111112
+            type: string
+        - description: Return only trades whose tokens this wallet owns.
+          in: query
+          name: owner
+          required: false
+          schema:
+            example: 3zS5Dh31CrdE8cBraY1DkCHHe26z7rbxsVLU2PmxuagU
+            type: string
+        - description: "`next_token` of the previous page. Returns the next page of the same request. Can't be combined with `from`, `to`, `before` or `before_tx`."
+          in: query
+          name: next_token
+          required: false
+          schema:
+            type: string
+        - description: Start of the range of trades to return. Requires `to`.
+          in: query
           name: from
           required: false
           schema:
             $ref: '#/components/schemas/CryptoDateTime'
-        - description: ''
+        - description: End of the range of trades to return. Requires `from`.
           in: query
           name: to
           required: false
           schema:
             $ref: '#/components/schemas/CryptoDateTime'
+        - description: Return trades at or before this time, walking back from it. Use instead of `from` and `to`.
+          in: query
+          name: before
+          required: false
+          schema:
+            $ref: '#/components/schemas/CryptoDateTime'
+        - description: With `before`, start after this transaction hash, which the previous page ended on.
+          in: query
+          name: before_tx
+          required: false
+          schema:
+            example: 3d2jcrxGhasQMNfUq3NEcq2CpT32yLWXsUTc21zdFKfSWD1qa2mCQmHpx3m9bw7EgQCJEiTG9fxvbhGEmdsoaJQh
+            type: string
+        - description: ''
+          in: query
+          name: limit
+          required: false
+          schema:
+            $ref: '#/components/schemas/Default 500, Max 1000 Min 1'
+        - description: Order of the trades by block time. Default `desc`, latest first.
+          in: query
+          name: order
+          required: false
+          schema:
+            $ref: '#/components/schemas/OrderDirection'
+        - description: Return only trades worth at least this many USD.
+          in: query
+          name: min_usd
+          required: false
+          schema:
+            example: 10000
+            type: number
+        - description: 'With true, leave out round trips: swaps in which one wallet buys and sells the same amount of a token, within 1%, in one transaction, or in one block when the wallet signed its swaps itself, and swaps the wallet reverses within 2 minutes at an amount within 3%. A page then holds up to `limit` other trades.'
+          in: query
+          name: exclude_round_trips
+          required: false
+          schema:
+            default: false
+            example: true
+            type: boolean
       responses:
         '200':
           content:
@@ -22032,7 +23482,367 @@ paths:
               schema:
                 $ref: '#/components/schemas/Error Message on an internal server error.'
           description: Internal Server Error
-      summary: Get a list of trades.
+      summary: Crypto Trades
+      tags:
+        - crypto
+  /api/crypto/trades/large:
+    get:
+      callbacks: {}
+      description: |
+        Returns Solana swaps worth at least `min_usd` across all tokens.
+        Pass either `next_token`, or `before` with an optional `before_tx`, or both `from` and `to`. Each response has a `next_token` while more trades are available. A page holds every trade of the transaction it ends on, so it can hold more than `limit` trades.
+      operationId: PublicApi.CryptoController.list_large_swaps
+      parameters:
+        - description: "`next_token` of the previous page. Returns the next page of the same request. Can't be combined with `from`, `to`, `before` or `before_tx`."
+          in: query
+          name: next_token
+          required: false
+          schema:
+            type: string
+        - description: Start of the range of trades to return. Requires `to`.
+          in: query
+          name: from
+          required: false
+          schema:
+            $ref: '#/components/schemas/CryptoDateTime'
+        - description: End of the range of trades to return. Requires `from`.
+          in: query
+          name: to
+          required: false
+          schema:
+            $ref: '#/components/schemas/CryptoDateTime'
+        - description: Return trades at or before this time, walking back from it. Use instead of `from` and `to`.
+          in: query
+          name: before
+          required: false
+          schema:
+            $ref: '#/components/schemas/CryptoDateTime'
+        - description: With `before`, start after this transaction hash, which the previous page ended on.
+          in: query
+          name: before_tx
+          required: false
+          schema:
+            example: 3d2jcrxGhasQMNfUq3NEcq2CpT32yLWXsUTc21zdFKfSWD1qa2mCQmHpx3m9bw7EgQCJEiTG9fxvbhGEmdsoaJQh
+            type: string
+        - description: Order of the trades by block time. Default `desc`, latest first.
+          in: query
+          name: order
+          required: false
+          schema:
+            $ref: '#/components/schemas/OrderDirection'
+        - description: ''
+          in: query
+          name: limit
+          required: false
+          schema:
+            $ref: '#/components/schemas/Default 100, Max 1000 Min 1'
+        - description: Return only swaps worth at least this many USD.
+          in: query
+          name: min_usd
+          required: false
+          schema:
+            default: 50000
+            example: 100000
+            minimum: 50000
+            type: number
+        - description: 'With true, leave out round trips: swaps in which one wallet buys and sells the same amount of a token, within 1%, in one transaction, or in one block when the wallet signed its swaps itself, and swaps the wallet reverses within 2 minutes at an amount within 3%. A page then holds up to `limit` other trades.'
+          in: query
+          name: exclude_round_trips
+          required: false
+          schema:
+            default: false
+            example: true
+            type: boolean
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Crypto Transactions List Response'
+          description: Crypto Large Swaps
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Authentication Error'
+          description: Unauthorized
+        '402':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payment Required Error'
+          description: Payment Required
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Forbidden Error'
+          description: Forbidden
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error Message'
+          description: Unprocessable Entity
+        '500':
+          content:
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/Error Message on an internal server error.'
+          description: Internal Server Error
+      summary: Crypto Large Swaps
+      tags:
+        - crypto
+  /api/crypto/wallet/{wallet}/stats:
+    get:
+      callbacks: {}
+      description: |
+        Returns the realized and unrealized PnL and win rate of a Solana wallet over a trailing window, overall and per token.
+        Each transaction counts as a buy of the tokens the wallet received and a sell of those it paid with.
+        Tokens a transaction both received and paid with, such as SOL in the middle of a multi hop route, are left out, and so are SOL, USDC and USDT unless `token` is one of them.
+        Only trades in the window count, so selling a position bought before the window counts no realized PnL for it.
+      operationId: PublicApi.CryptoController.get_wallet_stats
+      parameters:
+        - description: Address of the wallet.
+          in: path
+          name: wallet
+          required: true
+          schema:
+            example: 5sENFdd4BUfxKF3MLYCzVNxK83n7DTwogVJxzkzuL53F
+            type: string
+        - description: ''
+          in: query
+          name: window
+          required: false
+          schema:
+            $ref: '#/components/schemas/Crypto Activity Window'
+        - description: Count only this token address.
+          in: query
+          name: token
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Crypto Wallet Stats Response'
+          description: Crypto Wallet PnL
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Authentication Error'
+          description: Unauthorized
+        '402':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payment Required Error'
+          description: Payment Required
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Forbidden Error'
+          description: Forbidden
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error Message'
+          description: Unprocessable Entity
+        '500':
+          content:
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/Error Message on an internal server error.'
+          description: Internal Server Error
+      summary: Crypto Wallet PnL
+      tags:
+        - crypto
+  /api/crypto/wallet/{wallet}/trades:
+    get:
+      callbacks: {}
+      description: |
+        Returns the trades of a Solana wallet: those it signed or owns the tokens of, swaps as well as liquidity adds and removes.
+        Pass either `next_token`, or `before` with an optional `before_tx`, or both `from` and `to`. Each response has a `next_token` while more trades are available. A page holds every trade of the transaction it ends on, so it can hold more than `limit` trades.
+      operationId: PublicApi.CryptoController.list_wallet_trades
+      parameters:
+        - description: Address of the wallet.
+          in: path
+          name: wallet
+          required: true
+          schema:
+            example: 5sENFdd4BUfxKF3MLYCzVNxK83n7DTwogVJxzkzuL53F
+            type: string
+        - description: Return only trades with this token address on either side.
+          in: query
+          name: token
+          required: false
+          schema:
+            type: string
+        - description: "`next_token` of the previous page. Returns the next page of the same request. Can't be combined with `from`, `to`, `before` or `before_tx`."
+          in: query
+          name: next_token
+          required: false
+          schema:
+            type: string
+        - description: Start of the range of trades to return. Requires `to`.
+          in: query
+          name: from
+          required: false
+          schema:
+            $ref: '#/components/schemas/CryptoDateTime'
+        - description: End of the range of trades to return. Requires `from`.
+          in: query
+          name: to
+          required: false
+          schema:
+            $ref: '#/components/schemas/CryptoDateTime'
+        - description: Return trades at or before this time, walking back from it. Use instead of `from` and `to`.
+          in: query
+          name: before
+          required: false
+          schema:
+            $ref: '#/components/schemas/CryptoDateTime'
+        - description: With `before`, start after this transaction hash, which the previous page ended on.
+          in: query
+          name: before_tx
+          required: false
+          schema:
+            example: 3d2jcrxGhasQMNfUq3NEcq2CpT32yLWXsUTc21zdFKfSWD1qa2mCQmHpx3m9bw7EgQCJEiTG9fxvbhGEmdsoaJQh
+            type: string
+        - description: ''
+          in: query
+          name: limit
+          required: false
+          schema:
+            $ref: '#/components/schemas/Default 500, Max 1000 Min 1'
+        - description: Order of the trades by block time. Default `desc`, latest first.
+          in: query
+          name: order
+          required: false
+          schema:
+            $ref: '#/components/schemas/OrderDirection'
+        - description: Return only trades worth at least this many USD.
+          in: query
+          name: min_usd
+          required: false
+          schema:
+            example: 10000
+            type: number
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Crypto Transactions List Response'
+          description: Crypto Wallet Trades
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Authentication Error'
+          description: Unauthorized
+        '402':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payment Required Error'
+          description: Payment Required
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Forbidden Error'
+          description: Forbidden
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error Message'
+          description: Unprocessable Entity
+        '500':
+          content:
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/Error Message on an internal server error.'
+          description: Internal Server Error
+      summary: Crypto Wallet Trades
+      tags:
+        - crypto
+  /api/crypto/wallets/active:
+    get:
+      callbacks: {}
+      description: |
+        Returns the Solana wallets with the most swap trades or USD volume over a trailing window, overall or for one token.
+        A wallet is any signer or owner of a swap.
+      operationId: PublicApi.CryptoController.list_active_wallets
+      parameters:
+        - description: ''
+          in: query
+          name: window
+          required: false
+          schema:
+            $ref: '#/components/schemas/Crypto Activity Window'
+        - description: Count only swaps with this token address on either side.
+          in: query
+          name: token
+          required: false
+          schema:
+            type: string
+        - description: ''
+          in: query
+          name: sort
+          required: false
+          schema:
+            $ref: '#/components/schemas/Crypto Activity Sort'
+        - description: ''
+          in: query
+          name: limit
+          required: false
+          schema:
+            $ref: '#/components/schemas/Default 100 Max 500 Min 1'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Crypto Active Wallets Response'
+          description: Crypto Active Wallets
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Authentication Error'
+          description: Unauthorized
+        '402':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payment Required Error'
+          description: Payment Required
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Forbidden Error'
+          description: Forbidden
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error Message'
+          description: Unprocessable Entity
+        '500':
+          content:
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/Error Message on an internal server error.'
+          description: Internal Server Error
+      summary: Crypto Active Wallets
       tags:
         - crypto
   /api/crypto/whale-transactions:
@@ -22277,6 +24087,8 @@ paths:
         Returns the latest darkpool trades.
         
         For real time streaming of darkpool trades, subscribe to the `off_lit_trades` websocket channel, see [https://api.unusualwhales.com/docs/websocket/off-lit-trades](https://api.unusualwhales.com/docs/websocket/off-lit-trades).
+        
+        Only trades whose notional value (price x size) is at least $100,000 are returned. To receive every darkpool trade with no notional floor, consume the Kafka [`all-trade-report`](https://api.unusualwhales.com/docs/kafka/topics/all-trade-report) topic and keep the trades whose `market_center` is `L` or `2`.
       operationId: PublicApi.DarkpoolController.darkpool_recent
       parameters:
         - description: ''
@@ -22393,6 +24205,8 @@ paths:
         Date must be the current or a past date. If no date is given, returns data for the current/last market day.
         
         For real time streaming of darkpool trades, subscribe to the `off_lit_trades` websocket channel, see [https://api.unusualwhales.com/docs/websocket/off-lit-trades](https://api.unusualwhales.com/docs/websocket/off-lit-trades).
+        
+        Only trades whose notional value (price x size) is at least $100,000 are returned. To receive every darkpool trade with no notional floor, consume the Kafka [`all-trade-report`](https://api.unusualwhales.com/docs/kafka/topics/all-trade-report) topic and keep the trades whose `market_center` is `L` or `2`.
         
         `executed_at` is an ISO 8601 timestamp in UTC. `trf_executed_at` is the time the trade was reported to
         the tape.
@@ -25822,6 +27636,8 @@ paths:
         Returns the latest lit exchange trades.
         
         For real time streaming of lit trades, subscribe to the `lit_trades` websocket channel, see [https://api.unusualwhales.com/docs/websocket/lit-trades](https://api.unusualwhales.com/docs/websocket/lit-trades).
+        
+        Only trades whose notional value (price x size) is at least $100,000 are returned. To receive every lit trade with no notional floor, consume the Kafka [`all-trade-report`](https://api.unusualwhales.com/docs/kafka/topics/all-trade-report) topic and keep the trades whose `market_center` is `Q`, `B` or `X`.
       operationId: PublicApi.LitFlowController.lit_flow_recent
       parameters:
         - description: ''
@@ -25919,6 +27735,8 @@ paths:
         Returns the lit exchange trades for the given ticker on a given day.
         
         For real time streaming of lit trades, subscribe to the `lit_trades` websocket channel, see [https://api.unusualwhales.com/docs/websocket/lit-trades](https://api.unusualwhales.com/docs/websocket/lit-trades).
+        
+        Only trades whose notional value (price x size) is at least $100,000 are returned. To receive every lit trade with no notional floor, consume the Kafka [`all-trade-report`](https://api.unusualwhales.com/docs/kafka/topics/all-trade-report) topic and keep the trades whose `market_center` is `Q`, `B` or `X`.
         
         Date must be the current or a past date. If no date is given, returns data for the current/last market day.
       operationId: PublicApi.LitFlowController.lit_flow_ticker
@@ -37639,7 +39457,8 @@ paths:
         
         Time fields: intraday candles have `start_time` and `end_time`, the UTC boundaries of the candle. `1d` and `1w` candles have
         `date` instead, and no `start_time` or `end_time`. For `1w`, `date` is the Monday of the ISO week. `market_time` is the session
-        of the candle (`pr` premarket, `r` regular, `po` postmarket). The response has no publication, as-of or last-updated timestamp
+        of the candle (`ov` overnight, `pr` premarket, `r` regular, `po` postmarket). The overnight session runs from 20:00 to 4:00
+        New York time and belongs to the next trading date. The response has no publication, as-of or last-updated timestamp
         beyond these candle boundaries. A candle that has just closed can still change when late or corrected data arrives, and no
         field marks a candle as final.
         
@@ -37868,6 +39687,8 @@ paths:
       callbacks: {}
       description: |
         Returns the total open interest for calls and puts for a specific strike.
+        
+        The path ticker is one OCC root. SPX and SPXW are stored separately. A request for SPX does not include SPXW contracts, and a request for SPXW does not include SPX contracts. Call each root you need. The same split applies to NDX and NDXP, RUT and RUTW, and VIX and VIXW.
       operationId: PublicApi.TickerController.oi_per_strike
       parameters:
         - description: ''
@@ -38709,6 +40530,9 @@ paths:
         Returns the options volume & premium for all trade executions
         that happened on a given trading date for the given ticker.
         
+        The path ticker is one OCC root. SPX and SPXW are stored separately. A request for SPX does not include SPXW contracts, and a request for SPXW does not include SPX contracts. Call each root you need. The same split applies to NDX and NDXP, RUT and RUTW, and VIX and VIXW.
+        
+        
         ----
         This can be used to build a ticker options overview such as:
         
@@ -38923,6 +40747,8 @@ paths:
         
         This data updates about once per minute during the cash session.
         
+        Pass the index symbol when the index also has a weekly root. For SPX, pass SPX. This minute series is stored on the SPX ticker id and includes SPXW contracts. Passing SPXW does not return that series. The same applies to NDX and NDXP, RUT and RUTW, and VIX and VIXW: pass the index symbol, not the weekly root.
+        
         For real time streaming of the same data, subscribe to the `gex:{TICKER}` websocket channel, see [https://api.unusualwhales.com/docs/websocket/gex](https://api.unusualwhales.com/docs/websocket/gex).
       operationId: PublicApi.TickerController.spot_exposures_one_minute
       parameters:
@@ -38989,6 +40815,8 @@ paths:
         Data is available since 2025-01-16. If a page returns 503, retry that same page after the `Retry-After` seconds. A 503 does not end the walk.
         
         [GEX exposures by strike documentation](https://api.unusualwhales.com/docs#/operations/PublicApi.TickerController.spot_exposures_by_strike)
+        
+        Pass the index symbol when the index also has a weekly root. SPX and SPXW both return the SPX book, which includes contracts from both roots, because a weekly root in the path is rewritten to the index symbol. The same applies to NDX and NDXP, RUT and RUTW, and VIX and VIXW.
         
         For real time streaming of the same data, subscribe to the `gex_strike_expiry:{TICKER}` websocket channel, see [https://api.unusualwhales.com/docs/websocket/gex](https://api.unusualwhales.com/docs/websocket/gex).
       operationId: PublicApi.TickerController.spot_exposures_by_strike_expiry_v2
@@ -39127,6 +40955,8 @@ paths:
         
         Each strike carries the `time` and `price` of its last recalculation. A strike is recalculated when one of its contracts gets new greeks or a new trade, or when the daily open interest loads, at most once per second per ticker. A price move alone does not recalculate a strike. Strikes within one response can differ in `time`, possibly by hours when a strike's contracts rarely trade or get new greeks. A book computed after the session, for example after a service restart or for a ticker first requested after the close, gives every strike the same `time`, no later than 15 minutes after the regular close, and the price at the moment of that computation, which can be an after-hours price. For a past date that is rebuilt from end-of-day data, every strike instead carries the regular session close as `time`, and as `price` the closing price for stocks and ETFs or, for index tickers such as SPX, the last at-the-money price estimate recorded that day.
         
+        Pass the index symbol when the index also has a weekly root. SPX and SPXW both return the SPX book, which includes contracts from both roots, because a weekly root in the path is rewritten to the index symbol. The same applies to NDX and NDXP, RUT and RUTW, and VIX and VIXW.
+        
         For real time streaming of the same data, subscribe to the `gex_strike:{TICKER}` websocket channel, see [https://api.unusualwhales.com/docs/websocket/gex](https://api.unusualwhales.com/docs/websocket/gex).
       operationId: PublicApi.TickerController.spot_exposures_by_strike
       parameters:
@@ -39217,6 +41047,8 @@ paths:
       callbacks: {}
       description: |
         This endpoint has been deprecated and will be removed, please migrate to the new [endpoint](https://api.unusualwhales.com/docs#/operations/PublicApi.TickerController.spot_exposures_by_strike_expiry_v2)
+        
+        Pass the index symbol when the index also has a weekly root. SPX and SPXW both return the SPX book, which includes contracts from both roots, because a weekly root in the path is rewritten to the index symbol. The same applies to NDX and NDXP, RUT and RUTW, and VIX and VIXW.
         
         If a request returns 503, retry it after the `Retry-After` seconds.
         
