@@ -1370,7 +1370,7 @@ components:
       title: Candle Close
       type: string
     Candle Date:
-      description: The trading date of a `1d` or `1w` candle (ISO 8601).
+      description: The trading date the candle belongs to (ISO 8601). For `1w` candles, the Monday of the ISO week. An intraday candle that starts at or after 20:00 New York time belongs to the next trading date.
       example: 2023-09-07
       format: date
       title: Candle Date
@@ -1415,6 +1415,7 @@ components:
       example:
         data:
           - close: '56.79'
+            date: 2023-09-07
             end_time: 2023-09-07T20:11:00Z
             high: '56.79'
             low: '56.79'
@@ -1424,6 +1425,7 @@ components:
             total_volume: 13774488
             volume: 29812
           - close: '56.79'
+            date: 2023-09-07
             end_time: 2023-09-07T20:07:00Z
             high: '56.79'
             low: '56.79'
@@ -10754,6 +10756,24 @@ components:
       example: 2024-01-18
       title: OHLC End Date
       type: date
+    OHLC market time:
+      description: 'A session: `ov` overnight, `pr` premarket, `r` regular or `po` postmarket.'
+      enum:
+        - ov
+        - pr
+        - r
+        - po
+      example: r
+      title: OHLC market time
+      type: string
+    OHLC market times:
+      description: 'Return only the candles of these sessions: `ov` overnight, `pr` premarket, `r` regular or `po` postmarket. For example `market_time[]=pr&market_time[]=r&market_time[]=po` returns every session except the overnight session. Every session is returned when left out.'
+      example:
+        - r
+      items:
+        $ref: '#/components/schemas/OHLC market time'
+      title: OHLC market times
+      type: array
     OI Change:
       description: |
         A list of option contracts with their OI change relative to the previous day.
@@ -19933,6 +19953,12 @@ info:
     
     ## Changelog
     
+    # 2026.12.04
+    - The MCP tool `get_ticker_close_prices` returns `prev_close` and `extra_data` with `close` only. They no longer include `time`.
+    - [`/stock/{ticker}/ohlc/{candle_size}`](https://api.unusualwhales.com/docs/operations/PublicApi.TickerController.ohlc) adds `market_time[]`, which returns only the candles of the listed sessions (`ov`, `pr`, `r` or `po`). For example `market_time[]=r` returns regular hours alone, and `market_time[]=pr&market_time[]=r&market_time[]=po` every session except the overnight session. It applies to intraday, `1d` and `1w` candles.
+    - [`/stock/{ticker}/ohlc/{candle_size}`](https://api.unusualwhales.com/docs/operations/PublicApi.TickerController.ohlc) adds `date` to intraday candles, the trading date the candle belongs to, as `1d` and `1w` candles already have. An intraday candle that starts at or after 20:00 New York time belongs to the next trading date. For example, a `1m` candle that starts at 21:30 on Sunday `2026-12-06` has `date` `2026-12-07`. Once the overnight session of the next trading date has started, the `date` and `end_date` parameters accept that date instead of refusing it as a future date.
+    - The MCP tools `get_ticker_candles_by_range`, `get_ticker_indicator_series` and `get_ticker_indicator_events` accept `overnight` for `session` and return only the candles of the overnight session from 20:00 to 4:00 New York time if the flag is set.
+    
     # 2026.12.03
     - [`TradeReport`](https://api.unusualwhales.com/docs/kafka/types/TradeReport) on the Kafka topic [`all-trade-report`](https://api.unusualwhales.com/docs/kafka/topics/all-trade-report) adds `session_date`, the New York trading date the trade counts toward. From 20:00 New York time, and on weekends and market holidays, it is the next open trading date. For example, a trade at 21:30 on Sunday `2026-12-06` has `session_date` `2026-12-07`. Use it instead of deriving a date from `executed_at`.
     - Added Solana token, wallet and pool endpoints:
@@ -21820,7 +21846,7 @@ paths:
         Supported `types` values include `committee_conflict`, `first_person_to_trade`, `low_marketcap`,
         `unusual_industry`, `unusually_large_trade`, and `fec_donation_conflict`.
         
-        This is a premium endpoint. Contact dev@unusualwhales.com to request access.
+        This is a premium endpoint. Contact oskar@unusualwhales.com, enterprise@unusualwhales.com and nastja.petrovic@unusualwhales.com to request access.
       operationId: PublicApi.UnusualTradesController.recent
       parameters:
         - description: Comma-separated list of unusual-activity tags to filter by. Returns all unusual trades when omitted.
@@ -21893,7 +21919,7 @@ paths:
         Returns congressional trades filtered by one or more tickers, with optional date range,
         transaction type, and politician name filters. Includes price-at-trade and current-price context.
         
-        This is a premium endpoint. Contact dev@unusualwhales.com to request access.
+        This is a premium endpoint. Contact oskar@unusualwhales.com, enterprise@unusualwhales.com and nastja.petrovic@unusualwhales.com to request access.
       operationId: PublicApi.UnusualTradesController.by_tickers
       parameters:
         - description: Comma-separated list of tickers to filter by.
@@ -21996,7 +22022,7 @@ paths:
         suitable for plotting congressional trade activity against the broader market.
         Defaults to the last ~4 months when no range is supplied.
         
-        This is a premium endpoint. Contact dev@unusualwhales.com to request access.
+        This is a premium endpoint. Contact oskar@unusualwhales.com, enterprise@unusualwhales.com and nastja.petrovic@unusualwhales.com to request access.
       operationId: PublicApi.UnusualTradesController.chart_data
       parameters:
         - description: Inclusive lower bound on transaction_date (ISO 8601).
@@ -22061,7 +22087,7 @@ paths:
         party/chamber breakdowns, committee and industry groupings, top tickers, biggest trades,
         and daily trade volume series with SPY benchmark.
         
-        This is a premium endpoint. Contact dev@unusualwhales.com to request access.
+        This is a premium endpoint. Contact oskar@unusualwhales.com, enterprise@unusualwhales.com and nastja.petrovic@unusualwhales.com to request access.
       operationId: PublicApi.UnusualTradesController.stats
       parameters: []
       responses:
@@ -31708,7 +31734,7 @@ paths:
         Returns all annual disclosure file records for politicians.
         Can be filtered by politician_id and/or limited to latest per politician.
         
-        This is an enterprise only endpoint. Contact dev@unusualwhales.com for details about accessing this data.
+        This is an enterprise only endpoint. Contact oskar@unusualwhales.com, enterprise@unusualwhales.com and nastja.petrovic@unusualwhales.com for details about accessing this data.
       operationId: PublicApi.PoliticianPortfoliosController.disclosures
       parameters:
         - description: Filter by politician ID
@@ -31776,7 +31802,7 @@ paths:
       description: |
         Returns all politician portfolio owner names, ID, and holdings for the specified ticker.
         
-        This is an enterprise only endpoint. Contact dev@unusualwhales.com for details about accessing this data.
+        This is an enterprise only endpoint. Contact oskar@unusualwhales.com, enterprise@unusualwhales.com and nastja.petrovic@unusualwhales.com for details about accessing this data.
       operationId: PublicApi.PoliticianPortfoliosController.holds_ticker
       parameters:
         - description: Stock ticker symbol (e.g., AAPL, TSLA)
@@ -31837,7 +31863,7 @@ paths:
       description: |
         Returns all politician names and IDs.
         
-        This is an enterprise only endpoint. Contact dev@unusualwhales.com for details about accessing this data.
+        This is an enterprise only endpoint. Contact oskar@unusualwhales.com, enterprise@unusualwhales.com and nastja.petrovic@unusualwhales.com for details about accessing this data.
       operationId: PublicApi.PoliticianPortfoliosController.people
       parameters: []
       responses:
@@ -31887,7 +31913,7 @@ paths:
         Returns the latest transacted trades by congress members.
         If a date is given, will only return reports, which's transaction date is <= the given input date.
         
-        This is an enterprise only endpoint. Contact dev@unusualwhales.com for details about accessing this data.
+        This is an enterprise only endpoint. Contact oskar@unusualwhales.com, enterprise@unusualwhales.com and nastja.petrovic@unusualwhales.com for details about accessing this data.
       operationId: PublicApi.PoliticianPortfoliosController.recent_trades
       parameters:
         - description: ''
@@ -31996,7 +32022,7 @@ paths:
       description: |
         Returns all portfolios and holdings for a politician.
         
-        This is an enterprise only endpoint. Contact dev@unusualwhales.com for details about accessing this data.
+        This is an enterprise only endpoint. Contact oskar@unusualwhales.com, enterprise@unusualwhales.com and nastja.petrovic@unusualwhales.com for details about accessing this data.
       operationId: PublicApi.PoliticianPortfoliosController.portfolios
       parameters:
         - description: ''
@@ -32060,7 +32086,7 @@ paths:
         employee-tier estimates, number of distinct companies, and basic candidate info with the
         linked politician where known.
         
-        This is an enterprise only endpoint. Contact dev@unusualwhales.com for details about accessing this data.
+        This is an enterprise only endpoint. Contact oskar@unusualwhales.com, enterprise@unusualwhales.com and nastja.petrovic@unusualwhales.com for details about accessing this data.
       operationId: PublicApi.PoliticsFecController.candidates
       parameters:
         - description: Two-year election cycle, e.g. 2026. Defaults to the current cycle.
@@ -32220,7 +32246,7 @@ paths:
         (self-filed reports), and outside income (hired-firm reports) as separate series, with the top
         issue codes per period. `include_filings=true` adds the paginated filing list.
         
-        This is an enterprise only endpoint. Contact dev@unusualwhales.com for details about accessing this data.
+        This is an enterprise only endpoint. Contact oskar@unusualwhales.com, enterprise@unusualwhales.com and nastja.petrovic@unusualwhales.com for details about accessing this data.
       operationId: PublicApi.PoliticsFecController.lobbying
       parameters:
         - description: Company ticker.
@@ -32300,7 +32326,7 @@ paths:
         The people around a public company: candidates funded by its PAC and employees (with totals),
         politicians who traded the stock, and company insiders.
         
-        This is an enterprise only endpoint. Contact dev@unusualwhales.com for details about accessing this data.
+        This is an enterprise only endpoint. Contact oskar@unusualwhales.com, enterprise@unusualwhales.com and nastja.petrovic@unusualwhales.com for details about accessing this data.
       operationId: PublicApi.PoliticsFecController.people
       parameters:
         - description: Company ticker.
@@ -32371,7 +32397,7 @@ paths:
         contributions, paginated by `cursor` (pass back `next_cursor` from the previous response);
         `tier` selects `pac` (default) or `employee`.
         
-        This is an enterprise only endpoint. Contact dev@unusualwhales.com for details about accessing this data.
+        This is an enterprise only endpoint. Contact oskar@unusualwhales.com, enterprise@unusualwhales.com and nastja.petrovic@unusualwhales.com for details about accessing this data.
       operationId: PublicApi.PoliticsFecController.contributions
       parameters:
         - description: Default true.
@@ -32507,7 +32533,7 @@ paths:
         Trades reported by members of congress, with the politician linked where known.
         If a date is given, will only return trades whose transaction date is <= the given input date.
         
-        This is an enterprise only endpoint. Contact dev@unusualwhales.com for details about accessing this data.
+        This is an enterprise only endpoint. Contact oskar@unusualwhales.com, enterprise@unusualwhales.com and nastja.petrovic@unusualwhales.com for details about accessing this data.
       operationId: PublicApi.PoliticsFecController.politician_trades
       parameters:
         - description: ''
@@ -33898,7 +33924,7 @@ paths:
       description: |
         Returns Nasdaq Private Markets companies, optionally filtered by sector or name. Sorted alphabetically.
         
-        This is a premium endpoint. Contact dev@unusualwhales.com to request access.
+        This is a premium endpoint. Contact oskar@unusualwhales.com, enterprise@unusualwhales.com and nastja.petrovic@unusualwhales.com to request access.
       operationId: PublicApi.PrivateMarketsController.companies
       parameters:
         - description: Exact-match sector filter (e.g. "Technology").
@@ -33977,7 +34003,7 @@ paths:
         Returns a profile for a single private-markets company including the latest pricing tick,
         total funding raised across known rounds, and the count of disclosed investors.
         
-        This is a premium endpoint. Contact dev@unusualwhales.com to request access.
+        This is a premium endpoint. Contact oskar@unusualwhales.com, enterprise@unusualwhales.com and nastja.petrovic@unusualwhales.com to request access.
       operationId: PublicApi.PrivateMarketsController.company_profile
       parameters:
         - description: Nasdaq Private Markets ticker (e.g. "OPENAI").
@@ -34038,7 +34064,7 @@ paths:
       description: |
         Returns the funding round history for a single private-markets company, ordered most-recent first.
         
-        This is a premium endpoint. Contact dev@unusualwhales.com to request access.
+        This is a premium endpoint. Contact oskar@unusualwhales.com, enterprise@unusualwhales.com and nastja.petrovic@unusualwhales.com to request access.
       operationId: PublicApi.PrivateMarketsController.funding
       parameters:
         - description: ''
@@ -34105,7 +34131,7 @@ paths:
       description: |
         Returns the disclosed investors for a single private-markets company, ordered alphabetically.
         
-        This is a premium endpoint. Contact dev@unusualwhales.com to request access.
+        This is a premium endpoint. Contact oskar@unusualwhales.com, enterprise@unusualwhales.com and nastja.petrovic@unusualwhales.com to request access.
       operationId: PublicApi.PrivateMarketsController.investors
       parameters:
         - description: ''
@@ -34172,7 +34198,7 @@ paths:
       description: |
         Returns disclosed management/leadership for a single private-markets company.
         
-        This is a premium endpoint. Contact dev@unusualwhales.com to request access.
+        This is a premium endpoint. Contact oskar@unusualwhales.com, enterprise@unusualwhales.com and nastja.petrovic@unusualwhales.com to request access.
       operationId: PublicApi.PrivateMarketsController.management
       parameters:
         - description: ''
@@ -34239,7 +34265,7 @@ paths:
       description: |
         Returns historical implied per-share pricing for a single private-markets company.
         
-        This is a premium endpoint. Contact dev@unusualwhales.com to request access.
+        This is a premium endpoint. Contact oskar@unusualwhales.com, enterprise@unusualwhales.com and nastja.petrovic@unusualwhales.com to request access.
       operationId: PublicApi.PrivateMarketsController.pricing
       parameters:
         - description: ''
@@ -34321,7 +34347,7 @@ paths:
         Returns the most prolific investors across the private-markets dataset, ordered by distinct
         company count (descending).
         
-        This is a premium endpoint. Contact dev@unusualwhales.com to request access.
+        This is a premium endpoint. Contact oskar@unusualwhales.com, enterprise@unusualwhales.com and nastja.petrovic@unusualwhales.com to request access.
       operationId: PublicApi.PrivateMarketsController.top_investors
       parameters:
         - description: ''
@@ -34382,7 +34408,7 @@ paths:
       description: |
         Returns the portfolio of companies for a specific investor (by name).
         
-        This is a premium endpoint. Contact dev@unusualwhales.com to request access.
+        This is a premium endpoint. Contact oskar@unusualwhales.com, enterprise@unusualwhales.com and nastja.petrovic@unusualwhales.com to request access.
       operationId: PublicApi.PrivateMarketsController.investor_profile
       parameters:
         - description: The investor's name (URL-encoded).
@@ -34443,7 +34469,7 @@ paths:
       description: |
         Substring-search across private-markets companies and investors.
         
-        This is a premium endpoint. Contact dev@unusualwhales.com to request access.
+        This is a premium endpoint. Contact oskar@unusualwhales.com, enterprise@unusualwhales.com and nastja.petrovic@unusualwhales.com to request access.
       operationId: PublicApi.PrivateMarketsController.search
       parameters:
         - description: Search string (case-insensitive substring match).
@@ -39455,12 +39481,18 @@ paths:
         first. The most recent intraday candle is still forming, and its `start_time` is the start of the current
         bucket. Select the latest bar by the maximum `start_time`, not by array position.
         
-        Time fields: intraday candles have `start_time` and `end_time`, the UTC boundaries of the candle. `1d` and `1w` candles have
-        `date` instead, and no `start_time` or `end_time`. For `1w`, `date` is the Monday of the ISO week. `market_time` is the session
-        of the candle (`ov` overnight, `pr` premarket, `r` regular, `po` postmarket). The overnight session runs from 20:00 to 4:00
-        New York time and belongs to the next trading date. The response has no publication, as-of or last-updated timestamp
-        beyond these candle boundaries. A candle that has just closed can still change when late or corrected data arrives, and no
-        field marks a candle as final.
+        Time fields: every candle has `date`, the trading date it belongs to. Intraday candles also have `start_time` and `end_time`,
+        the UTC boundaries of the candle. `1d` and `1w` candles have no `start_time` or `end_time`. For `1w`, `date` is the Monday of
+        the ISO week. `market_time` is the session of the candle (`ov` overnight, `pr` premarket, `r` regular, `po` postmarket). The
+        overnight session runs from 20:00 to 4:00 New York time and belongs to the next trading date, so an intraday candle that starts
+        at or after 20:00 New York time has the next trading date as its `date`. Once that overnight session has started, the `date`
+        and `end_date` parameters accept the next trading date. The response has no publication, as-of or
+        last-updated timestamp beyond these candle boundaries. A candle that has just closed can still change when late or corrected
+        data arrives, and no field marks a candle as final.
+        
+        Session filter: `market_time[]` returns only the candles of the listed sessions, for example
+        `market_time[]=pr&market_time[]=r&market_time[]=po` for every session except the overnight session. It applies to
+        intraday, `1d` and `1w` candles.
         
         Index tickers such as SPX and VIX: candles are built from the index values Cboe calculates, which have no trade volume, so
         `volume` and `total_volume` are 0. `market_time` is always `r`.
@@ -39517,6 +39549,12 @@ paths:
           required: false
           schema:
             $ref: '#/components/schemas/Max 2500 Min 1'
+        - description: ''
+          in: query
+          name: market_time[]
+          required: false
+          schema:
+            $ref: '#/components/schemas/OHLC market times'
       responses:
         '200':
           content:
@@ -40601,7 +40639,7 @@ paths:
       description: |
         Returns the institutions, insider trades and politicians with the most shares.
         
-        This is an enterprise only endpoint. Contact dev@unusualwhales.com for details about accessing this data.
+        This is an enterprise only endpoint. Contact oskar@unusualwhales.com, enterprise@unusualwhales.com and nastja.petrovic@unusualwhales.com for details about accessing this data.
       operationId: PublicApi.TickerController.ownership
       parameters:
         - description: ''
