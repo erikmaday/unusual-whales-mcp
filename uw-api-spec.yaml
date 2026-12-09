@@ -2,10 +2,305 @@
 components:
   responses: {}
   schemas:
+    14 Day Change Customer:
+      description: The change of the volume of customer accounts against the volume 14 rows earlier for this ticker, as a decimal string. 0.25 means 25% higher. Earlier rows are the previous dates with data for the ticker. It is null when fewer than 14 earlier rows exist or the earlier volume is 0.
+      example: '0.1928336101'
+      nullable: true
+      title: 14 Day Change Customer
+      type: string
+    14 Day Change Firm:
+      description: The change of the volume of firm accounts against the volume 14 rows earlier for this ticker, as a decimal string. 0.25 means 25% higher. Earlier rows are the previous dates with data for the ticker. It is null when fewer than 14 earlier rows exist or the earlier volume is 0.
+      example: '0.1928336101'
+      nullable: true
+      title: 14 Day Change Firm
+      type: string
+    14 Day Change MarketMaker:
+      description: The change of the volume of market maker accounts against the volume 14 rows earlier for this ticker, as a decimal string. 0.25 means 25% higher. Earlier rows are the previous dates with data for the ticker. It is null when fewer than 14 earlier rows exist or the earlier volume is 0.
+      example: '0.1928336101'
+      nullable: true
+      title: 14 Day Change MarketMaker
+      type: string
+    14 Day Median Volume Customer:
+      description: The median volume of customer accounts over the 14 previous dates with data for this ticker, excluding this date, as a decimal string. It is null when fewer than 14 earlier rows exist.
+      example: '6404719.0000000000'
+      nullable: true
+      title: 14 Day Median Volume Customer
+      type: string
+    14 Day Median Volume Firm:
+      description: The median volume of firm accounts over the 14 previous dates with data for this ticker, excluding this date, as a decimal string. It is null when fewer than 14 earlier rows exist.
+      example: '6404719.0000000000'
+      nullable: true
+      title: 14 Day Median Volume Firm
+      type: string
+    14 Day Median Volume MarketMaker:
+      description: The median volume of market maker accounts over the 14 previous dates with data for this ticker, excluding this date, as a decimal string. It is null when fewer than 14 earlier rows exist.
+      example: '6404719.0000000000'
+      nullable: true
+      title: 14 Day Median Volume MarketMaker
+      type: string
+    30 Day Change Customer:
+      description: The change of the volume of customer accounts against the volume 30 rows earlier for this ticker, as a decimal string. 0.25 means 25% higher. Earlier rows are the previous dates with data for the ticker. It is null when fewer than 30 earlier rows exist or the earlier volume is 0.
+      example: '0.1928336101'
+      nullable: true
+      title: 30 Day Change Customer
+      type: string
+    30 Day Change Firm:
+      description: The change of the volume of firm accounts against the volume 30 rows earlier for this ticker, as a decimal string. 0.25 means 25% higher. Earlier rows are the previous dates with data for the ticker. It is null when fewer than 30 earlier rows exist or the earlier volume is 0.
+      example: '0.1928336101'
+      nullable: true
+      title: 30 Day Change Firm
+      type: string
+    30 Day Change MarketMaker:
+      description: The change of the volume of market maker accounts against the volume 30 rows earlier for this ticker, as a decimal string. 0.25 means 25% higher. Earlier rows are the previous dates with data for the ticker. It is null when fewer than 30 earlier rows exist or the earlier volume is 0.
+      example: '0.1928336101'
+      nullable: true
+      title: 30 Day Change MarketMaker
+      type: string
+    30 Day Median Volume Customer:
+      description: The median volume of customer accounts over the 30 previous dates with data for this ticker, excluding this date, as a decimal string. It is null when fewer than 30 earlier rows exist.
+      example: '6404719.0000000000'
+      nullable: true
+      title: 30 Day Median Volume Customer
+      type: string
+    30 Day Median Volume Firm:
+      description: The median volume of firm accounts over the 30 previous dates with data for this ticker, excluding this date, as a decimal string. It is null when fewer than 30 earlier rows exist.
+      example: '6404719.0000000000'
+      nullable: true
+      title: 30 Day Median Volume Firm
+      type: string
+    30 Day Median Volume MarketMaker:
+      description: The median volume of market maker accounts over the 30 previous dates with data for this ticker, excluding this date, as a decimal string. It is null when fewer than 30 earlier rows exist.
+      example: '6404719.0000000000'
+      nullable: true
+      title: 30 Day Median Volume MarketMaker
+      type: string
+    7 Day Change Customer:
+      description: The change of the volume of customer accounts against the volume 7 rows earlier for this ticker, as a decimal string. 0.25 means 25% higher. Earlier rows are the previous dates with data for the ticker. It is null when fewer than 7 earlier rows exist or the earlier volume is 0.
+      example: '0.1928336101'
+      nullable: true
+      title: 7 Day Change Customer
+      type: string
+    7 Day Change Firm:
+      description: The change of the volume of firm accounts against the volume 7 rows earlier for this ticker, as a decimal string. 0.25 means 25% higher. Earlier rows are the previous dates with data for the ticker. It is null when fewer than 7 earlier rows exist or the earlier volume is 0.
+      example: '0.1928336101'
+      nullable: true
+      title: 7 Day Change Firm
+      type: string
+    7 Day Change MarketMaker:
+      description: The change of the volume of market maker accounts against the volume 7 rows earlier for this ticker, as a decimal string. 0.25 means 25% higher. Earlier rows are the previous dates with data for the ticker. It is null when fewer than 7 earlier rows exist or the earlier volume is 0.
+      example: '0.1928336101'
+      nullable: true
+      title: 7 Day Change MarketMaker
+      type: string
+    7 Day Median Volume Customer:
+      description: The median volume of customer accounts over the 7 previous dates with data for this ticker, excluding this date, as a decimal string. It is null when fewer than 7 earlier rows exist.
+      example: '6404719.0000000000'
+      nullable: true
+      title: 7 Day Median Volume Customer
+      type: string
+    7 Day Median Volume Firm:
+      description: The median volume of firm accounts over the 7 previous dates with data for this ticker, excluding this date, as a decimal string. It is null when fewer than 7 earlier rows exist.
+      example: '6404719.0000000000'
+      nullable: true
+      title: 7 Day Median Volume Firm
+      type: string
+    7 Day Median Volume MarketMaker:
+      description: The median volume of market maker accounts over the 7 previous dates with data for this ticker, excluding this date, as a decimal string. It is null when fewer than 7 earlier rows exist.
+      example: '6404719.0000000000'
+      nullable: true
+      title: 7 Day Median Volume MarketMaker
+      type: string
     Accession Number:
       description: SEC EDGAR accession number of the filing this row came from.
       example: 0001127602-24-012345
       title: Accession Number
+      type: string
+    Account Option Volume:
+      description: The number of option contracts traded.
+      example: 9380429
+      title: Account Option Volume
+      type: integer
+    Account Option Volume Breakdown:
+      description: Option contracts of one option root traded on one exchange by one account type, in calls or in puts.
+      properties:
+        account_type:
+          $ref: '#/components/schemas/Account Type'
+        date:
+          $ref: '#/components/schemas/Account Option Volume Date'
+        exchange:
+          $ref: '#/components/schemas/Exchange'
+        option_type:
+          $ref: '#/components/schemas/Option Type'
+        symbol:
+          $ref: '#/components/schemas/Option Root'
+        ticker:
+          $ref: '#/components/schemas/Account Option Volume Ticker'
+        volume:
+          $ref: '#/components/schemas/Account Option Volume'
+      title: Account Option Volume Breakdown
+      type: object
+    Account Option Volume Breakdown Response:
+      description: The account option volume rows of one ticker on one date.
+      example:
+        data:
+          - account_type: customer
+            date: 2026-08-19
+            exchange: ARCA
+            option_type: call
+            symbol: AAPL
+            ticker: AAPL
+            volume: 170309
+          - account_type: customer
+            date: 2026-08-19
+            exchange: CBOE
+            option_type: call
+            symbol: AAPL
+            ticker: AAPL
+            volume: 164333
+      properties:
+        data:
+          items:
+            $ref: '#/components/schemas/Account Option Volume Breakdown'
+          type: array
+      title: Account Option Volume Breakdown Response
+      type: object
+    Account Option Volume Date:
+      description: The trading date the volume was reported for, in the format YYYY-MM-DD.
+      example: 2026-08-19
+      title: Account Option Volume Date
+      type: string
+    Account Option Volume Stat:
+      description: Daily option volume of one ticker split by account type, with its change against and median of earlier dates. Change and median values are decimal strings.
+      properties:
+        change_14d_customer:
+          $ref: '#/components/schemas/14 Day Change Customer'
+        change_14d_firm:
+          $ref: '#/components/schemas/14 Day Change Firm'
+        change_14d_market_maker:
+          $ref: '#/components/schemas/14 Day Change MarketMaker'
+        change_30d_customer:
+          $ref: '#/components/schemas/30 Day Change Customer'
+        change_30d_firm:
+          $ref: '#/components/schemas/30 Day Change Firm'
+        change_30d_market_maker:
+          $ref: '#/components/schemas/30 Day Change MarketMaker'
+        change_7d_customer:
+          $ref: '#/components/schemas/7 Day Change Customer'
+        change_7d_firm:
+          $ref: '#/components/schemas/7 Day Change Firm'
+        change_7d_market_maker:
+          $ref: '#/components/schemas/7 Day Change MarketMaker'
+        customer_volume:
+          $ref: '#/components/schemas/Customer Volume'
+        date:
+          $ref: '#/components/schemas/Account Option Volume Date'
+        firm_volume:
+          $ref: '#/components/schemas/Firm Volume'
+        market_maker_volume:
+          $ref: '#/components/schemas/Market Maker Volume'
+        median_vol_14d_customer:
+          $ref: '#/components/schemas/14 Day Median Volume Customer'
+        median_vol_14d_firm:
+          $ref: '#/components/schemas/14 Day Median Volume Firm'
+        median_vol_14d_market_maker:
+          $ref: '#/components/schemas/14 Day Median Volume MarketMaker'
+        median_vol_30d_customer:
+          $ref: '#/components/schemas/30 Day Median Volume Customer'
+        median_vol_30d_firm:
+          $ref: '#/components/schemas/30 Day Median Volume Firm'
+        median_vol_30d_market_maker:
+          $ref: '#/components/schemas/30 Day Median Volume MarketMaker'
+        median_vol_7d_customer:
+          $ref: '#/components/schemas/7 Day Median Volume Customer'
+        median_vol_7d_firm:
+          $ref: '#/components/schemas/7 Day Median Volume Firm'
+        median_vol_7d_market_maker:
+          $ref: '#/components/schemas/7 Day Median Volume MarketMaker'
+        ticker:
+          $ref: '#/components/schemas/Account Option Volume Ticker'
+      title: Account Option Volume Stat
+      type: object
+    Account Option Volume Stats Response:
+      description: Daily option volume rows split by account type.
+      example:
+        data:
+          - change_14d_customer: '-0.1158893016'
+            change_14d_firm: '-0.5347849140'
+            change_14d_market_maker: '-0.1798916368'
+            change_30d_customer: '0.0184412915'
+            change_30d_firm: '-0.2040241497'
+            change_30d_market_maker: '-0.0839593976'
+            change_7d_customer: '0.1928336101'
+            change_7d_firm: '0.1979287771'
+            change_7d_market_maker: '0.2043129441'
+            customer_volume: 7080046
+            date: 2026-08-19
+            firm_volume: 200925
+            market_maker_volume: 7655933
+            median_vol_14d_customer: '6839803.5000000000'
+            median_vol_14d_firm: '283636.0000000000'
+            median_vol_14d_market_maker: '7676145.0000000000'
+            median_vol_30d_customer: '7202869.5000000000'
+            median_vol_30d_firm: '295878.0000000000'
+            median_vol_30d_market_maker: '8133284.5000000000'
+            median_vol_7d_customer: '6404719.0000000000'
+            median_vol_7d_firm: '278612.0000000000'
+            median_vol_7d_market_maker: '6624236.0000000000'
+            ticker: QQQ
+      properties:
+        data:
+          items:
+            $ref: '#/components/schemas/Account Option Volume Stat'
+          type: array
+      title: Account Option Volume Stats Response
+      type: object
+    Account Option Volume Ticker:
+      description: The ticker of the underlying.
+      example: AAPL
+      title: Account Option Volume Ticker
+      type: string
+    Account Option Volumes Date:
+      description: The trading date to return, in the format YYYY-MM-DD. Defaults to the latest date with account option volume data.
+      example: 2026-08-19
+      title: Account Option Volumes Date
+      type: string
+    Account Option Volumes End Date:
+      description: Return rows with a `date` on or before this date, in the format YYYY-MM-DD.
+      example: 2026-08-19
+      title: Account Option Volumes End Date
+      type: string
+    Account Option Volumes Order:
+      default: customer_volume
+      description: The field to sort by. `total_volume` is the sum of `customer_volume`, `firm_volume` and `market_maker_volume`. Rows with the same value are sorted by `ticker`.
+      enum:
+        - ticker
+        - customer_volume
+        - firm_volume
+        - market_maker_volume
+        - total_volume
+      example: total_volume
+      title: Account Option Volumes Order
+      type: string
+    Account Option Volumes Page:
+      default: 0
+      description: The page to return, starting at 0. Each page holds up to `limit` rows.
+      example: 1
+      minimum: 0
+      title: Account Option Volumes Page
+      type: integer
+    Account Option Volumes Start Date:
+      description: Return rows with a `date` on or after this date, in the format YYYY-MM-DD.
+      example: 2026-07-01
+      title: Account Option Volumes Start Date
+      type: string
+    Account Type:
+      description: The account type that traded the volume.
+      enum:
+        - customer
+        - firm
+        - market_maker
+      example: customer
+      title: Account Type
       type: string
     Actual EPS:
       description: ''
@@ -1229,6 +1524,86 @@ components:
             $ref: '#/components/schemas/Balance Sheet'
           type: array
       title: Balance Sheets Response
+      type: object
+    Box Rate:
+      description: The box rate of one index option expiry, implied by the call and put prices of its strikes through put call parity.
+      properties:
+        box_rate:
+          description: Continuously compounded annual rate as a decimal fraction, `-ln(discount_factor) / financing_years`. Once at least 5 fits of the trade date are known, it is the median box rate of the newest 10 fits, refitted every 30 seconds.
+          example: 0.0391
+          type: number
+        box_rate_error:
+          description: Standard error of `box_rate`. For a median, 1.4826 times the median absolute deviation of the fits behind it.
+          example: 0.0004
+          type: number
+        box_rate_samples:
+          description: Number of fits behind `box_rate`, 1 for a single fit.
+          example: 10
+          type: integer
+        discount_factor:
+          description: Present value of 1 paid on `payment_date`, `exp(-box_rate * financing_years)`.
+          example: 0.9989
+          type: number
+        dividend_yield:
+          description: Continuously compounded annual dividend yield implied by `forward`, `spot` and `box_rate`, as a decimal fraction. Once at least 5 values are known, it is the median of the newest 10. `null` when no fit had a spot within 2 minutes of its prices.
+          example: 0.0121
+          nullable: true
+          type: number
+        dividend_yield_as_of:
+          description: UTC time of the newest quote of the fits behind `dividend_yield`. `null` when `dividend_yield` is.
+          example: 2026-12-09T15:30:01.250Z
+          format: date-time
+          nullable: true
+          type: string
+        dividend_yield_samples:
+          description: Number of fits behind `dividend_yield`, 0 without one.
+          example: 10
+          type: integer
+        expiry:
+          description: Expiry of the options.
+          example: 2026-12-18
+          format: date
+          type: string
+        financing_years:
+          description: Days from the settlement of a trade at `prices_as_of` to `payment_date`, divided by 365. A trade settles on the open date after its trade date.
+          example: 0.0301
+          type: number
+        forward:
+          description: Forward price of the index at the expiry implied by the fit. `null` unless your account is whitelisted by Cboe for index prices.
+          nullable: true
+          type: number
+        payment_date:
+          description: Open date after the expiry, when the cash settled payout arrives.
+          example: 2026-12-21
+          format: date
+          type: string
+        prices_as_of:
+          description: UTC time of the newest quote among the fitted strikes.
+          example: 2026-12-09T15:30:01.250Z
+          format: date-time
+          type: string
+        spot:
+          description: Close of the index's newest 1 minute candle. `null` when no candle was available, and unless your account is whitelisted by Cboe for index prices.
+          nullable: true
+          type: number
+        spot_as_of:
+          description: UTC time of the end of the `spot` candle. `null` when `spot` is.
+          format: date-time
+          nullable: true
+          type: string
+        strike_pairs:
+          description: Number of strikes with both a call and a put quote in the fit, across every expiry that pays on `payment_date`, SPXW's included.
+          example: 412
+          type: integer
+        ticker:
+          description: The option root, which is also the index. Always `SPX`.
+          example: SPX
+          type: string
+        years:
+          description: Years from `prices_as_of` to the settlement value being set at 9:30 ET on the expiry.
+          example: 0.0249
+          type: number
+      title: Box Rate
       type: object
     Buy Price:
       description: ''
@@ -3399,6 +3774,11 @@ components:
       example: 23132119
       title: Cumulative Volume
       type: integer
+    Customer Volume:
+      description: Option contracts traded by customer accounts on this date, across all option roots and exchanges.
+      example: 9380429
+      title: Customer Volume
+      type: integer
     DTE:
       description: The number of days until the option expires.
       example: 5
@@ -5319,6 +5699,11 @@ components:
       example: true
       title: Filter Late Reports Only
       type: boolean
+    Firm Volume:
+      description: Option contracts traded by firm accounts on this date, across all option roots and exchanges.
+      example: 162793
+      title: Firm Volume
+      type: integer
     FlexOiChangesOnly:
       default: false
       description: Return only contracts whose open interest differs from the previous trading day.
@@ -9885,6 +10270,11 @@ components:
       example: '0.25'
       title: Market General Volatility
       type: string
+    Market Maker Volume:
+      description: Option contracts traded by market maker accounts on this date, across all option roots and exchanges.
+      example: 10357846
+      title: Market Maker Volume
+      type: integer
     Market Options Volume:
       description: ''
       example:
@@ -11535,6 +11925,11 @@ components:
           $ref: '#/components/schemas/Market General Put Volume'
       title: Option Price Level
       type: object
+    Option Root:
+      description: The option root. It differs from `ticker` for adjusted or non-standard contracts, such as `2AAPL`.
+      example: AAPL
+      title: Option Root
+      type: string
     Option Structure Date:
       description: The trading day whose live quotes and greeks priced the structure.
       example: 2026-11-24
@@ -12211,6 +12606,14 @@ components:
           type: array
       title: Option Trades Response
       type: object
+    Option Type:
+      description: Whether the volume is in calls or puts.
+      enum:
+        - call
+        - put
+      example: call
+      title: Option Type
+      type: string
     Option contract :
       description: ''
       example:
@@ -15458,6 +15861,31 @@ components:
       example: '0.2316546330093438'
       title: Rho
       type: string
+    Risk Free Rates:
+      properties:
+        box_rates:
+          description: The newest box rate of each SPX expiry.
+          items:
+            $ref: '#/components/schemas/Box Rate'
+          type: array
+        sofr:
+          allOf:
+            - $ref: '#/components/schemas/SOFR'
+          description: The newest SOFR of the last 7 days. `null` without one.
+          nullable: true
+        treasury:
+          allOf:
+            - $ref: '#/components/schemas/Treasury Rates'
+          description: The newest Treasury par yield curve of the last 7 days. `null` without one.
+          nullable: true
+      title: Risk Free Rates
+      type: object
+    Risk Free Rates Response:
+      properties:
+        data:
+          $ref: '#/components/schemas/Risk Free Rates'
+      title: Risk Free Rates Response
+      type: object
     Risk Reversal:
       description: The difference between the iv of a put and a call with similar absolute deltas.
       example: '-0.021'
@@ -15587,6 +16015,40 @@ components:
       example: 8-K
       title: SEC Form Type
       type: string
+    SOFR:
+      description: The Secured Overnight Financing Rate published by the Federal Reserve Bank of New York each business day for the previous business day. Rates are annualized decimal fractions on an actual/360 basis.
+      properties:
+        date:
+          description: Business day the rate applies to.
+          example: 2026-12-08
+          format: date
+          type: string
+        percentile_1:
+          description: 1st percentile of the day's transaction rates.
+          nullable: true
+          type: number
+        percentile_25:
+          description: 25th percentile of the day's transaction rates.
+          nullable: true
+          type: number
+        percentile_75:
+          description: 75th percentile of the day's transaction rates.
+          nullable: true
+          type: number
+        percentile_99:
+          description: 99th percentile of the day's transaction rates.
+          nullable: true
+          type: number
+        rate:
+          description: The rate, the volume weighted median of the day's transactions.
+          example: 0.0391
+          type: number
+        volume_billions:
+          description: Transaction volume of the day in billions of US dollars.
+          nullable: true
+          type: number
+      title: SOFR
+      type: object
     SPY Daily Close:
       properties:
         close:
@@ -19055,6 +19517,33 @@ components:
           type: string
       title: Transcript Statement
       type: object
+    Treasury Rates:
+      description: The daily US Treasury par yield curve published by the US Treasury.
+      properties:
+        date:
+          description: Date of the curve.
+          example: 2026-12-08
+          format: date
+          type: string
+        rates:
+          description: The tenors of the curve, shortest first.
+          items:
+            $ref: '#/components/schemas/Treasury Tenor'
+          type: array
+      title: Treasury Rates
+      type: object
+    Treasury Tenor:
+      properties:
+        months:
+          description: 'Tenor in months: 1, 2, 3, 4, 6, 12, 24 or 36.'
+          example: 3
+          type: integer
+        rate:
+          description: Par yield of the tenor as a decimal fraction on a bond equivalent basis.
+          example: 0.0378
+          type: number
+      title: Treasury Tenor
+      type: object
     Underlying Close:
       description: The underlying stock's regular-session close on this trading day. Null when no regular-session close is recorded for the underlying on that date.
       example: '116.94'
@@ -19951,7 +20440,21 @@ info:
     ## Enterprise/Professional Subscribers
     For custom enterprise pricing, redistribution licenses, or bespoke solutions, email [oskar@unusualwhales.com, enterprise@unusualwhales.com and nastja.petrovic@unusualwhales.com](mailto:oskar@unusualwhales.com?cc=enterprise@unusualwhales.com,nastja.petrovic@unusualwhales.com).
     
+    ## Backtesting and Strategy Blueprints
+    For backtesting rules, point-in-time data checks, next-session fills, cost conventions, and a 0 to 100 reliability rubric, read [Backtesting method](https://api.unusualwhales.com/docs/guides/backtesting/method). For 44 strategy templates mapped to Unusual Whales endpoints, read [Strategy blueprints](https://api.unusualwhales.com/docs/guides/strategy-blueprints). Through the Unusual Whales MCP server, call `get_build_recipe` with `goal="backtest"`.
+    
     ## Changelog
+    
+    # 2026.12.09
+    - Added the `account-option-volumes` endpoints with the daily option volume of each underlying split by account type (`customer`, `firm` and `market_maker`):
+      - [`/account-option-volumes/{ticker}`](https://api.unusualwhales.com/docs/operations/PublicApi.AccountOptionVolumesController.ticker) returns a ticker's daily volume per account type, with its change against and median of the 7, 14 and 30 earlier dates.
+      - [`/account-option-volumes`](https://api.unusualwhales.com/docs/operations/PublicApi.AccountOptionVolumesController.market) returns the same rows for every ticker on one date, sorted by a volume field and paged with `page`.
+      - [`/account-option-volumes/{ticker}/breakdown`](https://api.unusualwhales.com/docs/operations/PublicApi.AccountOptionVolumesController.breakdown) returns a ticker's volume on one date split by account type, calls and puts, exchange and option root.
+    - Added [`/market/risk-free-rates`](https://api.unusualwhales.com/docs/operations/PublicApi.RiskFreeRateController.index), which returns the newest box rate of each SPX expiry, the newest US Treasury par yield curve and the newest SOFR in one response. The SPX pricing data of the box rates, `spot`, `spot_as_of` and `forward`, is `null` unless your account is whitelisted by Cboe for index prices.
+    - [`/stock/{ticker}/option-structures/{structure}`](https://api.unusualwhales.com/docs/operations/PublicApi.OptionStructureController.ticker_structure) accepts `delta` and `wing_delta` as percentages. Values above 1 and up to 100 are divided by 100, so `delta=20` is the same as `delta=0.2`. Before, they returned a 400 response.
+    
+    # 2026.12.08
+    - [`/crypto/{pair}/ohlc/{candle_size}`](https://api.unusualwhales.com/docs/operations/PublicApi.CryptoController.ohlc) returns `1d` candles from Coinbase for every USD pair that Coinbase lists. Before, it returned `1d` candles from Binance for BTC, ETH, XRP, BNB, SOL, DOGE and ADA, and none for other pairs. A `1d` candle covers one UTC calendar day. `1d` candles for TRX-USD and all `1w` candles still come from Binance.
     
     # 2026.12.04
     - The MCP tool `get_ticker_close_prices` returns `prev_close` and `extra_data` with `close` only. They no longer include `time`.
@@ -20047,7 +20550,7 @@ info:
       - [`/futures/{contract}/trades`](https://api.unusualwhales.com/docs/operations/PublicApi.FuturesController.trades) adds the same fields and `tick_size`.
     
     # 2026.11.09
-    - Added Trading Journal endpoints that return the Trading Journal accounts of the user that owns the API token. Every active API token can call them. Accounts are linked in the Trading Journal on unusualwhales.com, which needs a Max or professional plan, so a token whose owner has linked no accounts gets empty results. `account` limits a request to one account by `id` or exact `name`.
+    - Added Trading Journal endpoints that return the Trading Journal accounts of the user that owns the API token. That user needs a Basic, Advanced, Max or professional plan on unusualwhales.com, otherwise they return 403. A token whose owner has such a plan but has linked no accounts gets empty results. `account` limits a request to one account by `id` or exact `name`.
       - [`/portfolio/accounts`](https://api.unusualwhales.com/docs/operations/PublicApi.PortfolioController.accounts): accounts with broker, sync status, last date with data and latest total value.
       - [`/portfolio/holdings`](https://api.unusualwhales.com/docs/operations/PublicApi.PortfolioController.holdings): open positions with weights, unrealized P&L, sectors and options risk.
       - [`/portfolio/performance`](https://api.unusualwhales.com/docs/operations/PublicApi.PortfolioController.performance): time-weighted returns, P&L, monthly returns and risk metrics over `range`.
@@ -20482,6 +20985,229 @@ info:
   version: '1.0'
 openapi: 3.0.0
 paths:
+  /api/account-option-volumes:
+    get:
+      callbacks: {}
+      description: |
+        Returns the option volume split by account type of every ticker with option volume on one date.
+        
+        Option contracts are counted per underlying and per account type: `customer`, `firm` or `market_maker`. The data has no opening or closing side and no trade direction. A date's data is usually available the next morning.
+        
+        The rows have the same fields as [`/account-option-volumes/{ticker}`](https://api.unusualwhales.com/docs/operations/PublicApi.AccountOptionVolumesController.ticker). They are sorted by `order` and `order_direction`. Each page holds up to `limit` rows. Increase `page` until a response holds fewer than `limit` rows to get every ticker.
+      operationId: PublicApi.AccountOptionVolumesController.market
+      parameters:
+        - description: ''
+          in: query
+          name: date
+          required: false
+          schema:
+            $ref: '#/components/schemas/Account Option Volumes Date'
+        - description: ''
+          in: query
+          name: order
+          required: false
+          schema:
+            $ref: '#/components/schemas/Account Option Volumes Order'
+        - description: ''
+          in: query
+          name: order_direction
+          required: false
+          schema:
+            $ref: '#/components/schemas/OrderDirection'
+        - description: ''
+          in: query
+          name: limit
+          required: false
+          schema:
+            $ref: '#/components/schemas/Default 500 Max 500 Min 1'
+        - description: ''
+          in: query
+          name: page
+          required: false
+          schema:
+            $ref: '#/components/schemas/Account Option Volumes Page'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Account Option Volume Stats Response'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Authentication Error'
+          description: Unauthorized
+        '402':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payment Required Error'
+          description: Payment Required
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Forbidden Error'
+          description: Forbidden
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error Message'
+          description: Unprocessable Entity
+        '500':
+          content:
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/Error Message on an internal server error.'
+          description: Internal Server Error
+      summary: Account Option Volumes by Date
+      tags:
+        - account-option-volumes
+  /api/account-option-volumes/{ticker}:
+    get:
+      callbacks: {}
+      description: |
+        Returns the daily option volume of a ticker split by account type, newest date first.
+        
+        Option contracts are counted per underlying and per account type: `customer`, `firm` or `market_maker`. The data has no opening or closing side and no trade direction. A date's data is usually available the next morning.
+        
+        Each row also holds the change of each volume against 7, 14 and 30 rows earlier and the median of the 7, 14 and 30 earlier rows. Earlier rows are the previous dates with data for the ticker, so a date without volume for the ticker is skipped.
+        
+        `start_date` and `end_date` are optional and include both ends. Each response holds up to `limit` rows.
+      operationId: PublicApi.AccountOptionVolumesController.ticker
+      parameters:
+        - description: ''
+          in: path
+          name: ticker
+          required: true
+          schema:
+            $ref: '#/components/schemas/SingleTicker'
+        - description: ''
+          in: query
+          name: start_date
+          required: false
+          schema:
+            $ref: '#/components/schemas/Account Option Volumes Start Date'
+        - description: ''
+          in: query
+          name: end_date
+          required: false
+          schema:
+            $ref: '#/components/schemas/Account Option Volumes End Date'
+        - description: ''
+          in: query
+          name: limit
+          required: false
+          schema:
+            $ref: '#/components/schemas/Default 500 Max 500 Min 1'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Account Option Volume Stats Response'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Authentication Error'
+          description: Unauthorized
+        '402':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payment Required Error'
+          description: Payment Required
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Forbidden Error'
+          description: Forbidden
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error Message'
+          description: Unprocessable Entity
+        '500':
+          content:
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/Error Message on an internal server error.'
+          description: Internal Server Error
+      summary: Account Option Volumes by Ticker
+      tags:
+        - account-option-volumes
+  /api/account-option-volumes/{ticker}/breakdown:
+    get:
+      callbacks: {}
+      description: |
+        Returns the account option volume rows of a ticker on one date, split by account type, calls and puts, exchange and option root.
+        
+        Option contracts are counted per underlying and per account type: `customer`, `firm` or `market_maker`. The data has no opening or closing side and no trade direction. A date's data is usually available the next morning.
+        
+        One row holds the contracts of one option root (`symbol`) traded on one exchange by one account type, in calls or in puts. Combinations without volume have no row. Rows are sorted by `symbol`, `account_type` and `option_type`, then by `volume` descending.
+        
+        Summing `volume` over all rows of an account type gives that account type's volume in [`/account-option-volumes/{ticker}`](https://api.unusualwhales.com/docs/operations/PublicApi.AccountOptionVolumesController.ticker) for the same date.
+      operationId: PublicApi.AccountOptionVolumesController.breakdown
+      parameters:
+        - description: ''
+          in: path
+          name: ticker
+          required: true
+          schema:
+            $ref: '#/components/schemas/SingleTicker'
+        - description: ''
+          in: query
+          name: date
+          required: false
+          schema:
+            $ref: '#/components/schemas/Account Option Volumes Date'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Account Option Volume Breakdown Response'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Authentication Error'
+          description: Unauthorized
+        '402':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payment Required Error'
+          description: Payment Required
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Forbidden Error'
+          description: Forbidden
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error Message'
+          description: Unprocessable Entity
+        '500':
+          content:
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/Error Message on an internal server error.'
+          description: Internal Server Error
+      summary: Account Option Volume Breakdown
+      tags:
+        - account-option-volumes
   /api/alerts:
     get:
       callbacks: {}
@@ -28406,6 +29132,61 @@ paths:
       summary: OI Change
       tags:
         - market
+  /api/market/risk-free-rates:
+    get:
+      callbacks: {}
+      description: |
+        Returns the newest risk free rates in one response:
+        
+        - `box_rates`: the box rate of each SPX expiry, implied by the call and put prices of its strikes through put call parity, earliest expiry first. The rates update once a second while the quotes are fresh. After the close they are those of the end of the session. SPXW expiries are left out.
+        - `treasury`: the newest daily US Treasury par yield curve from the last 7 days, `null` without one.
+        - `sofr`: the newest Secured Overnight Financing Rate (SOFR) from the last 7 days, `null` without one.
+        
+        Rates are decimal fractions, so 0.0391 is 3.91%. The endpoint takes no parameters and returns no history.
+        
+        The SPX pricing data of the box rates, `spot`, `spot_as_of` and `forward`, requires an account whitelisted by Cboe for index prices. Without it these fields are `null`. Contact oskar@unusualwhales.com, enterprise@unusualwhales.com and nastja.petrovic@unusualwhales.com to request access.
+      operationId: PublicApi.RiskFreeRateController.index
+      parameters: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Risk Free Rates Response'
+          description: Risk Free Rates
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Authentication Error'
+          description: Unauthorized
+        '402':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payment Required Error'
+          description: Payment Required
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Forbidden Error'
+          description: Forbidden
+        '500':
+          content:
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/Error Message on an internal server error.'
+          description: Internal Server Error
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Retry Later Error Message'
+          description: Service Unavailable
+      summary: Risk Free Rates
+      tags:
+        - market
   /api/market/sector-etfs:
     get:
       callbacks: {}
@@ -28919,6 +29700,8 @@ paths:
         For real time streaming of the same data, subscribe to the `contract_screener` websocket channel, see [https://api.unusualwhales.com/docs/websocket/contract-screener](https://api.unusualwhales.com/docs/websocket/contract-screener).
         
         NOTE: Contracts with a volume of less than 200 are not being returned
+        
+        For backtesting a screen, read [Point-in-time data](https://api.unusualwhales.com/docs/guides/backtesting/data-timing) first. Calling the screener without a historical `date` returns the latest universe only, which introduces survivorship bias into a historical test.
       operationId: PublicApi.ScreenerController.unusual_activity
       parameters:
         - description: ''
@@ -30415,6 +31198,8 @@ paths:
         For real time streaming of flow alerts, subscribe to the `flow-alerts` websocket channel, see [https://api.unusualwhales.com/docs/websocket/flow-alerts](https://api.unusualwhales.com/docs/websocket/flow-alerts).
         
         Without `newer_than`, the endpoint returns alerts from the 7 days before `older_than` (default: now).
+        
+        For backtesting flow alerts, read [Unusual options activity](https://api.unusualwhales.com/docs/guides/strategies/unusual-options-activity) and [Backtesting method](https://api.unusualwhales.com/docs/guides/backtesting/method). Because flow alerts are a rule-triggered subset of the tape rather than the full tape, test signals against the same trade taken at random times rather than against zero.
       operationId: PublicApi.OptionTradeController.flow_alerts
       parameters:
         - description: ''
@@ -32654,7 +33439,7 @@ paths:
       description: |
         Returns the Trading Journal accounts of the user with their broker, sync status, last date with data, latest total value and whether the data comes from the broker or from uploaded files.
         
-        Returns only the Trading Journal accounts of the user that owns the API token. Every active API token can call this endpoint. Accounts are linked in the Trading Journal on unusualwhales.com, which needs a Max or professional plan, so a token whose owner has linked no accounts gets an empty result.
+        Returns only the Trading Journal accounts of the user that owns the API token. That user needs a Basic, Advanced, Max or professional plan on unusualwhales.com, otherwise the endpoint returns 403. Accounts are linked in the Trading Journal on unusualwhales.com, so a token whose owner has such a plan but has linked no accounts gets an empty result.
       operationId: PublicApi.PortfolioController.accounts
       parameters: []
       responses:
@@ -32697,7 +33482,7 @@ paths:
       description: |
         Returns earnings reports and ex-dividend dates in the next 30 days for the holdings of the user, with the shares held and the expected dividend income.
         
-        Returns only the Trading Journal accounts of the user that owns the API token. Every active API token can call this endpoint. Accounts are linked in the Trading Journal on unusualwhales.com, which needs a Max or professional plan, so a token whose owner has linked no accounts gets an empty result.
+        Returns only the Trading Journal accounts of the user that owns the API token. That user needs a Basic, Advanced, Max or professional plan on unusualwhales.com, otherwise the endpoint returns 403. Accounts are linked in the Trading Journal on unusualwhales.com, so a token whose owner has such a plan but has linked no accounts gets an empty result.
       operationId: PublicApi.PortfolioController.catalysts
       parameters:
         - description: Return only this account, by the `id` or the exact `name` from `/portfolio/accounts`. All accounts of the user are used when it is left out.
@@ -32752,7 +33537,7 @@ paths:
       description: |
         Returns closed-trade results of the user overall and broken down by calls, puts and stocks, long and short, ticker, option strategy, holding period, entry conditions and hour opened, with win rate, profit factor and expectancy per group. The range is limited to fifteen years.
         
-        Returns only the Trading Journal accounts of the user that owns the API token. Every active API token can call this endpoint. Accounts are linked in the Trading Journal on unusualwhales.com, which needs a Max or professional plan, so a token whose owner has linked no accounts gets an empty result.
+        Returns only the Trading Journal accounts of the user that owns the API token. That user needs a Basic, Advanced, Max or professional plan on unusualwhales.com, otherwise the endpoint returns 403. Accounts are linked in the Trading Journal on unusualwhales.com, so a token whose owner has such a plan but has linked no accounts gets an empty result.
       operationId: PublicApi.PortfolioController.edge
       parameters:
         - description: Return only this account, by the `id` or the exact `name` from `/portfolio/accounts`. All accounts of the user are used when it is left out.
@@ -32827,7 +33612,7 @@ paths:
       description: |
         Returns the open stock, option, crypto and bond positions of the user, sorted by absolute exposure, with a summary, the largest sectors and underlyings, and options risk totals.
         
-        Returns only the Trading Journal accounts of the user that owns the API token. Every active API token can call this endpoint. Accounts are linked in the Trading Journal on unusualwhales.com, which needs a Max or professional plan, so a token whose owner has linked no accounts gets an empty result.
+        Returns only the Trading Journal accounts of the user that owns the API token. That user needs a Basic, Advanced, Max or professional plan on unusualwhales.com, otherwise the endpoint returns 403. Accounts are linked in the Trading Journal on unusualwhales.com, so a token whose owner has such a plan but has linked no accounts gets an empty result.
       operationId: PublicApi.PortfolioController.holdings
       parameters:
         - description: Return only this account, by the `id` or the exact `name` from `/portfolio/accounts`. All accounts of the user are used when it is left out.
@@ -32891,7 +33676,7 @@ paths:
       description: |
         Returns time-weighted returns, P&L, stock and option P&L, monthly returns and risk metrics such as Sharpe ratio and drawdown. Returns are fractions, so `0.12` is 12%. Amounts are in USD.
         
-        Returns only the Trading Journal accounts of the user that owns the API token. Every active API token can call this endpoint. Accounts are linked in the Trading Journal on unusualwhales.com, which needs a Max or professional plan, so a token whose owner has linked no accounts gets an empty result.
+        Returns only the Trading Journal accounts of the user that owns the API token. That user needs a Basic, Advanced, Max or professional plan on unusualwhales.com, otherwise the endpoint returns 403. Accounts are linked in the Trading Journal on unusualwhales.com, so a token whose owner has such a plan but has linked no accounts gets an empty result.
       operationId: PublicApi.PortfolioController.performance
       parameters:
         - description: Return only this account, by the `id` or the exact `name` from `/portfolio/accounts`. All accounts of the user are used when it is left out.
@@ -32962,7 +33747,7 @@ paths:
       description: |
         Returns how the return and Sharpe ratio of the user rank against other broker-verified traders over 3 months, the year to date and 1 year, with the reason when the user is not ranked.
         
-        Returns only the Trading Journal accounts of the user that owns the API token. Every active API token can call this endpoint. Accounts are linked in the Trading Journal on unusualwhales.com, which needs a Max or professional plan, so a token whose owner has linked no accounts gets an empty result.
+        Returns only the Trading Journal accounts of the user that owns the API token. That user needs a Basic, Advanced, Max or professional plan on unusualwhales.com, otherwise the endpoint returns 403. Accounts are linked in the Trading Journal on unusualwhales.com, so a token whose owner has such a plan but has linked no accounts gets an empty result.
       operationId: PublicApi.PortfolioController.rank
       parameters: []
       responses:
@@ -33005,7 +33790,7 @@ paths:
       description: |
         Returns the open positions, closed-trade results and recent trades of the user in one ticker and its options across all accounts, with the next earnings and dividend dates. The range is limited to three years.
         
-        Returns only the Trading Journal accounts of the user that owns the API token. Every active API token can call this endpoint. Accounts are linked in the Trading Journal on unusualwhales.com, which needs a Max or professional plan, so a token whose owner has linked no accounts gets an empty result.
+        Returns only the Trading Journal accounts of the user that owns the API token. That user needs a Basic, Advanced, Max or professional plan on unusualwhales.com, otherwise the endpoint returns 403. Accounts are linked in the Trading Journal on unusualwhales.com, so a token whose owner has such a plan but has linked no accounts gets an empty result.
       operationId: PublicApi.PortfolioController.ticker
       parameters:
         - description: The ticker, for example `NVDA`.
@@ -33083,7 +33868,7 @@ paths:
       description: |
         Returns the closed stock and option trades of the user between `from` and `to`, with totals such as win rate, profit factor and expectancy over every matching trade. Fills that close the same position on the same day form one trade.
         
-        Returns only the Trading Journal accounts of the user that owns the API token. Every active API token can call this endpoint. Accounts are linked in the Trading Journal on unusualwhales.com, which needs a Max or professional plan, so a token whose owner has linked no accounts gets an empty result.
+        Returns only the Trading Journal accounts of the user that owns the API token. That user needs a Basic, Advanced, Max or professional plan on unusualwhales.com, otherwise the endpoint returns 403. Accounts are linked in the Trading Journal on unusualwhales.com, so a token whose owner has such a plan but has linked no accounts gets an empty result.
       operationId: PublicApi.PortfolioController.trades
       parameters:
         - description: Return only this account, by the `id` or the exact `name` from `/portfolio/accounts`. All accounts of the user are used when it is left out.
@@ -34625,6 +35410,8 @@ paths:
         Price an option structure live, such as a vertical spread or a 1x2 ratio spread, by passing its legs' `option_symbol` values with ratios to [`/option-structures/price`](https://api.unusualwhales.com/docs/operations/PublicApi.OptionStructureController.price), which returns what it costs to open and close at the current bid and ask, its mid price and its net greeks. To get a standard structure without picking the contracts yourself, for example a 30 DTE 20 delta iron condor or a 60/180 DTE call calendar, use [`/stock/{ticker}/option-structures/{structure}`](https://api.unusualwhales.com/docs/operations/PublicApi.OptionStructureController.ticker_structure).
         
         NOTE: Contracts with a volume of less than 200 are not being returned
+        
+        For backtesting a screen, read [Point-in-time data](https://api.unusualwhales.com/docs/guides/backtesting/data-timing) first. Calling the screener without a historical `date` returns the latest universe only, which introduces survivorship bias into a historical test.
       operationId: PublicApi.ScreenerController.contract_screener
       parameters:
         - description: ''
@@ -35624,6 +36411,8 @@ paths:
         - `min_gex_net_change: 0` selects the upward direction. Net gamma rising through zero corresponds to `gex_ratio` crossing downward through 1 into call gamma-dominance.
         
         These thresholds are inclusive. A `gex_perc_change` of exactly -1 means net gamma reached zero, so both screens also include that boundary, where `gex_ratio` is 1 when defined. A strict flip has `gex_perc_change < -1`. Percentage change is null when previous net gamma is zero, and the ratio is null when call gamma is zero.
+        
+        For backtesting a screen, read [Point-in-time data](https://api.unusualwhales.com/docs/guides/backtesting/data-timing) first. Calling the screener without a historical `date` returns the latest universe only, which introduces survivorship bias into a historical test.
       operationId: PublicApi.ScreenerController.stock_screener
       parameters:
         - description: Query language expression combined with the other filters. Use the query language for complex filters with mathematical calculations and comparisons between fields. Get supported fields, operators, and scopes from /api/screener/stocks/dsl.
@@ -38280,6 +39069,8 @@ paths:
         above the flip and hedging tends to dampen volatility. Negative net gamma means price is below the flip
         and hedging tends to amplify volatility. `gamma_flip` is a cumulative zero-crossing that can be `null`
         or far from spot, so do not use it for regime detection.
+        
+        For backtesting with exposure series, read [Point-in-time data](https://api.unusualwhales.com/docs/guides/backtesting/data-timing) for snapshot timing and revision caveats before treating a historical row as point-in-time.
       operationId: PublicApi.TickerController.gex_levels
       parameters:
         - description: ''
@@ -38369,6 +39160,8 @@ paths:
         As such, in the event of large positive gamma, volatility is suppressed as market makers will hedge by buying as the stock price decreases and selling as the stock price increases. And in the event of large negative gamma, volatility is amplified as market makers will hedge by buying as the stock price increases and selling as the stock price decreases.
         
         This data updates once per day at market open.
+        
+        For backtesting with exposure series, read [Point-in-time data](https://api.unusualwhales.com/docs/guides/backtesting/data-timing) for snapshot timing and revision caveats before treating a historical row as point-in-time.
       operationId: PublicApi.TickerController.greek_exposure
       parameters:
         - description: ''
@@ -39499,6 +40292,8 @@ paths:
         
         Note: Suppose you enter end_date value 2024-11-25 which was a Monday. Your response will include 1-2 hours of data from Tuesday 2024-11-26 due to UTC date rollover.
         Rest-assured, the response data covers the full trading day (based on Eastern time) according to your entered end_date.
+        
+        For backtesting with OHLC bars, read [Backtesting method](https://api.unusualwhales.com/docs/guides/backtesting/method) and [Point-in-time data](https://api.unusualwhales.com/docs/guides/backtesting/data-timing) first. Compute signals at the close, fill the next session, include trading costs, and compare against SPY over the same dates. Daily bars are split-adjusted and return one row per session (`ov`, `pr`, `r`, `po`), so keep `market_time == "r"` for a regular-session daily series.
       operationId: PublicApi.TickerController.ohlc
       parameters:
         - description: ''
@@ -40280,23 +41075,23 @@ paths:
             minimum: 0
             type: integer
         - description: |
-            Target absolute delta of the main legs, from 0 to 1. Defaults to 0.5 for `straddle`, `iron_butterfly`, `call_calendar` and `put_calendar`, 0.2 for `iron_condor`, 0.25 for `risk_reversal` and 0.3 for the others.
+            Target absolute delta of the main legs, from 0 to 1. Values above 1 are read as percentages, so `20` is the same as `0.2`. Defaults to 0.5 for `straddle`, `iron_butterfly`, `call_calendar` and `put_calendar`, 0.2 for `iron_condor`, 0.25 for `risk_reversal` and 0.3 for the others.
           example: 0.2
           in: query
           name: delta
           required: false
           schema:
-            maximum: 1
+            maximum: 100
             minimum: 0
             type: number
         - description: |
-            Target absolute delta of the short leg of `call_spread` and `put_spread`, from 0 to 1. Defaults to 0.15. For `iron_condor` and `iron_butterfly`, picks the long legs by delta instead of by `wing_width`, and has no default. Must be less than `delta`, and can't be combined with `wing_width`. The leg is picked among strikes above the main call or below the main put, so it is never the same contract.
+            Target absolute delta of the short leg of `call_spread` and `put_spread`, from 0 to 1. Values above 1 are read as percentages, so `10` is the same as `0.1`. Defaults to 0.15. For `iron_condor` and `iron_butterfly`, picks the long legs by delta instead of by `wing_width`, and has no default. Must be less than `delta`, and can't be combined with `wing_width`. The leg is picked among strikes above the main call or below the main put, so it is never the same contract.
           example: 0.1
           in: query
           name: wing_delta
           required: false
           schema:
-            maximum: 1
+            maximum: 100
             minimum: 0
             type: number
         - description: |
@@ -40788,6 +41583,8 @@ paths:
         Pass the index symbol when the index also has a weekly root. For SPX, pass SPX. This minute series is stored on the SPX ticker id and includes SPXW contracts. Passing SPXW does not return that series. The same applies to NDX and NDXP, RUT and RUTW, and VIX and VIXW: pass the index symbol, not the weekly root.
         
         For real time streaming of the same data, subscribe to the `gex:{TICKER}` websocket channel, see [https://api.unusualwhales.com/docs/websocket/gex](https://api.unusualwhales.com/docs/websocket/gex).
+        
+        For backtesting with exposure series, read [Point-in-time data](https://api.unusualwhales.com/docs/guides/backtesting/data-timing) for snapshot timing and revision caveats before treating a historical row as point-in-time.
       operationId: PublicApi.TickerController.spot_exposures_one_minute
       parameters:
         - description: ''
