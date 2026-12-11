@@ -20445,6 +20445,9 @@ info:
     
     ## Changelog
     
+    # 2026.12.10
+    - From 2026-12-20 (New York time), every websocket connection requires permessage-deflate compression, whichever channels it joins. The server will refuse a client that does not offer compression with a `400` response to the handshake. Connect with `checkCompression=true` in the URL to test your client before that date. See [Compression](https://api.unusualwhales.com/docs/websocket#compression) for the setting in common clients.
+    
     # 2026.12.09
     - Added the `account-option-volumes` endpoints with the daily option volume of each underlying split by account type (`customer`, `firm` and `market_maker`):
       - [`/account-option-volumes/{ticker}`](https://api.unusualwhales.com/docs/operations/PublicApi.AccountOptionVolumesController.ticker) returns a ticker's daily volume per account type, with its change against and median of the 7, 14 and 30 earlier dates.
