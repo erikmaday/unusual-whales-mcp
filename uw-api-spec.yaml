@@ -7845,6 +7845,7 @@ components:
             put_vega: '0.15'
             put_volatility: '0.32'
             strike: '490.0'
+        date: 2024-01-01
       properties:
         call_charm:
           $ref: '#/components/schemas/Charm'
@@ -12755,6 +12756,7 @@ components:
             sweep_volume: 11152
             total_premium: '2261577.00'
             volume: 117819
+        date: 2024-02-01
       properties:
         ask_volume:
           $ref: '#/components/schemas/Option Contract Ask Volume'
@@ -20445,10 +20447,14 @@ info:
     
     ## Changelog
     
+    # 2026.12.11
+    - [`/stock/{ticker}/greeks`](https://api.unusualwhales.com/docs/operations/PublicApi.TickerController.greeks) adds `date` next to `data`, the trading date the greeks are for. Each row already had it. The greeks are plain decimal strings now, for example `"1200"`, `"12"` and `"0.0000001"` where they were `"1.2E+3"`, `"12.0"` and `"1E-7"`. The values are unchanged.
+    
     # 2026.12.10
     - From 2026-12-20 (New York time), every websocket connection requires permessage-deflate compression, whichever channels it joins. The server will refuse a client that does not offer compression with a `400` response to the handshake. Connect with `checkCompression=true` in the URL to test your client before that date. See [Compression](https://api.unusualwhales.com/docs/websocket#compression) for the setting in common clients.
     
     # 2026.12.09
+    - [`/stock/{ticker}/option-contracts`](https://api.unusualwhales.com/docs/operations/PublicApi.OptionContractController.option_contracts) adds `date` next to `data`, the trading date the contracts are for. It is the `date` parameter, or the current or most recent trading date when it is left out.
     - Added the `account-option-volumes` endpoints with the daily option volume of each underlying split by account type (`customer`, `firm` and `market_maker`):
       - [`/account-option-volumes/{ticker}`](https://api.unusualwhales.com/docs/operations/PublicApi.AccountOptionVolumesController.ticker) returns a ticker's daily volume per account type, with its change against and median of the 7, 14 and 30 earlier dates.
       - [`/account-option-volumes`](https://api.unusualwhales.com/docs/operations/PublicApi.AccountOptionVolumesController.market) returns the same rows for every ticker on one date, sorted by a volume field and paged with `page`.
@@ -39520,6 +39526,9 @@ paths:
       description: |
         Returns the greeks for each strike for a single expiry date.
         
+        The response's `date` is the trading date the greeks are for: the `date` parameter, or the current or
+        most recent trading date when it is left out. Each row repeats it.
+        
         `expiry` is required. Without it, the endpoint returns an empty array rather than an error.
         
         Open interest is not included. For open interest and the full contract set, use
@@ -40675,6 +40684,9 @@ paths:
       callbacks: {}
       description: |
         Returns all option contracts for the given ticker with their live NBBO.
+        
+        The response's `date` is the trading date the contracts are for: the `date` parameter, or the current
+        or most recent trading date when it is left out.
         
         Each row includes the NBBO bid and ask, implied volatility and per-contract delta, gamma, theta, vega
         and rho, so quotes and greeks are available in one call. Charm and vanna are not included. Use
