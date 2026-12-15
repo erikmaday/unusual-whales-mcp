@@ -1120,6 +1120,8 @@ components:
         - downgraded
         - upgraded
         - maintained
+        - suspended
+        - terminated
       example: maintained
       title: Analyst Action
       type: string
@@ -1133,6 +1135,8 @@ components:
         - maintained
         - target raised
         - target lowered
+        - suspended
+        - terminated
       example: maintained
       title: Analyst Field Action
       type: string
@@ -20393,8 +20397,9 @@ components:
       title: Watchlist id
       type: string
     Watchlist name:
-      description: The watchlist name. Names are unique per user and watchlist type.
+      description: The watchlist name, at most 100 characters. Names are unique per user and watchlist type.
       example: Semiconductors
+      maxLength: 100
       title: Watchlist name
       type: string
     Watchlist option symbols:
