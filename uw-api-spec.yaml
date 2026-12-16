@@ -838,6 +838,7 @@ components:
                   - marketcap
                   - diff
                   - spread
+                  - spread_perc
                   - bid_perc
                   - ask_perc
                   - bull_perc
@@ -908,11 +909,17 @@ components:
               description: 'Stock price percentage change (decimal: 0.1 = 10%)'
               filter: max_diff
             - accepted_values: decimal
-              description: Bid-ask spread percentage
+              description: Bid-ask spread in dollars (ask minus bid)
               filter: min_spread
             - accepted_values: decimal
-              description: Bid-ask spread percentage
+              description: Bid-ask spread in dollars (ask minus bid)
               filter: max_spread
+            - accepted_values: decimal
+              description: 'Bid-ask spread as a fraction of the midpoint (decimal: 0.04 = 4%)'
+              filter: min_spread_perc
+            - accepted_values: decimal
+              description: 'Bid-ask spread as a fraction of the midpoint (decimal: 0.04 = 4%)'
+              filter: max_spread_perc
             - accepted_values: decimal_abs
               description: Percentage of volume traded at the bid price
               filter: min_bid_perc
@@ -6020,10 +6027,16 @@ components:
       title: Flow Alerts Max Skew
       type: number
     Flow Alerts Max Spread:
-      description: 'The maximum spread. Min: 0.'
+      description: 'The maximum bid-ask spread in dollars, the ask minus the bid. Min: 0.'
       example: 5.0
       minimum: 0
       title: Flow Alerts Max Spread
+      type: number
+    Flow Alerts Max Spread Percentage:
+      description: 'The maximum bid-ask spread as a fraction of the midpoint, (ask - bid) / ((ask + bid) / 2). For example, 0.04 is a spread of 4% of the midpoint. Alerts with a bid above the ask never match. Min: 0.'
+      example: 0.04
+      minimum: 0
+      title: Flow Alerts Max Spread Percentage
       type: number
     Flow Alerts Min Ask Percentage:
       description: 'The minimum ask percentage. Decimal proxy for percentage (0 to 1). Min: 0. Max: 1.'
@@ -6078,10 +6091,16 @@ components:
       title: Flow Alerts Min Skew
       type: number
     Flow Alerts Min Spread:
-      description: 'The minimum spread. Min: 0.'
+      description: 'The minimum bid-ask spread in dollars, the ask minus the bid. Min: 0.'
       example: 0.05
       minimum: 0
       title: Flow Alerts Min Spread
+      type: number
+    Flow Alerts Min Spread Percentage:
+      description: 'The minimum bid-ask spread as a fraction of the midpoint, (ask - bid) / ((ask + bid) / 2). For example, 0.04 is a spread of 4% of the midpoint. Alerts with a bid above the ask never match. Min: 0.'
+      example: 0.01
+      minimum: 0
+      title: Flow Alerts Min Spread Percentage
       type: number
     Flow Alerts Size Greater Than Open Interest:
       description: Only include alerts where the size is greater than the open interest.
@@ -20452,6 +20471,9 @@ info:
     
     ## Changelog
     
+    # 2026.12.14
+    - [`/option-trades`](https://api.unusualwhales.com/docs/operations/PublicApi.OptionTradeController.index) and [`/option-trades/flow-alerts`](https://api.unusualwhales.com/docs/operations/PublicApi.OptionTradeController.flow_alerts) add `min_spread_perc` and `max_spread_perc`, which bound the bid-ask spread as a fraction of the midpoint. For example, `max_spread_perc=0.04` returns only trades whose spread is at most 4% of the midpoint, whatever the option's price. Custom option trade alerts accept the same two filters. `min_spread` and `max_spread` still take the spread in dollars.
+    
     # 2026.12.11
     - [`/stock/{ticker}/greeks`](https://api.unusualwhales.com/docs/operations/PublicApi.TickerController.greeks) adds `date` next to `data`, the trading date the greeks are for. Each row already had it. The greeks are plain decimal strings now, for example `"1200"`, `"12"` and `"0.0000001"` where they were `"1.2E+3"`, `"12.0"` and `"1E-7"`. The values are unchanged.
     
@@ -30830,7 +30852,7 @@ paths:
           name: min_spread
           required: false
           schema:
-            description: Minimum bid-ask spread percentage.
+            description: Minimum bid-ask spread in dollars, the ask minus the bid.
             example: '0.1'
             type: string
         - description: ''
@@ -30838,8 +30860,24 @@ paths:
           name: max_spread
           required: false
           schema:
-            description: Maximum bid-ask spread percentage.
+            description: Maximum bid-ask spread in dollars, the ask minus the bid.
             example: '0.1'
+            type: string
+        - description: ''
+          in: query
+          name: min_spread_perc
+          required: false
+          schema:
+            description: Minimum bid-ask spread as a fraction of the midpoint, (ask - bid) / ((ask + bid) / 2). For example, 0.04 is a spread of 4% of the midpoint. Trades with a bid above the ask never match.
+            example: '0.04'
+            type: string
+        - description: ''
+          in: query
+          name: max_spread_perc
+          required: false
+          schema:
+            description: Maximum bid-ask spread as a fraction of the midpoint, (ask - bid) / ((ask + bid) / 2). For example, 0.04 is a spread of 4% of the midpoint. Trades with a bid above the ask never match.
+            example: '0.04'
             type: string
         - description: ''
           in: query
@@ -31526,6 +31564,18 @@ paths:
           required: false
           schema:
             $ref: '#/components/schemas/Flow Alerts Max Spread'
+        - description: ''
+          in: query
+          name: min_spread_perc
+          required: false
+          schema:
+            $ref: '#/components/schemas/Flow Alerts Min Spread Percentage'
+        - description: ''
+          in: query
+          name: max_spread_perc
+          required: false
+          schema:
+            $ref: '#/components/schemas/Flow Alerts Max Spread Percentage'
         - description: ''
           in: query
           name: min_marketcap
