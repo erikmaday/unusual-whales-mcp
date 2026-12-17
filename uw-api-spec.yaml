@@ -12565,7 +12565,7 @@ components:
               example: historical_data_not_supported
               type: string
             message:
-              example: This endpoint only returns data for the latest trading day. Use /api/option-trades/full-tape/:date to download the full market file for a historical trading day.
+              example: This endpoint does not have trades for the whole requested time range. Use a more recent newer_than, or /api/option-trades/full-tape/:date to download the full market file for a trading day.
               type: string
           type: object
       title: Option Trades Error Response
@@ -20470,6 +20470,11 @@ info:
     For backtesting rules, point-in-time data checks, next-session fills, cost conventions, and a 0 to 100 reliability rubric, read [Backtesting method](https://api.unusualwhales.com/docs/guides/backtesting/method). For 44 strategy templates mapped to Unusual Whales endpoints, read [Strategy blueprints](https://api.unusualwhales.com/docs/guides/strategy-blueprints). Through the Unusual Whales MCP server, call `get_build_recipe` with `goal="backtest"`.
     
     ## Changelog
+    
+    # 2026.12.16
+    - [`/option-trades`](https://api.unusualwhales.com/docs/operations/PublicApi.OptionTradeController.index) returns trades from up to 15 trading days before the latest one. Before, it only returned the latest trading day.
+      - `newer_than` and `older_than` accept times before the latest trading day. With `order`, a `newer_than` before the oldest available day still returns a 400 response.
+      - Without `newer_than`, `order` ranks trades across all available days, and newest first pages continue into earlier days. Set `intraday_only=true` to get only the latest trading day.
     
     # 2026.12.14
     - [`/option-trades`](https://api.unusualwhales.com/docs/operations/PublicApi.OptionTradeController.index) and [`/option-trades/flow-alerts`](https://api.unusualwhales.com/docs/operations/PublicApi.OptionTradeController.flow_alerts) add `min_spread_perc` and `max_spread_perc`, which bound the bid-ask spread as a fraction of the midpoint. For example, `max_spread_perc=0.04` returns only trades whose spread is at most 4% of the midpoint, whatever the option's price. Custom option trade alerts accept the same two filters. `min_spread` and `max_spread` still take the spread in dollars.
@@ -30196,7 +30201,7 @@ paths:
         
         This endpoint returns the same data and supports the same filter params as on the unusualwhales website [https://unusualwhales.com/live-options-flow](https://unusualwhales.com/live-options-flow).
         
-        This endpoint only returns data for the latest trading day. To retrieve historical option trades,
+        This endpoint returns trades from the latest trading day and up to 15 trading days before it. For older trades,
         use the `/api/option-trades/full-tape/:date` endpoint to download the full market file for a trading day.
         
         List parameters may be supplied using repeated bracket notation, for example
@@ -30204,8 +30209,11 @@ paths:
         
         Pagination uses the `older_than` and `newer_than` cursors, which accept Unix seconds, Unix milliseconds
         or ISO 8601 values. `page` and `offset` are not supported. `limit` defaults to 50 and has a maximum of
-        500. A cursor earlier than the latest trading day returns HTTP 400. Use
-        `/api/option-trades/full-tape/{date}` for older history.
+        500. `data` is empty when `older_than` is before the oldest available trade.
+        
+        `order` ranks trades across all available days. Set `newer_than` to rank a shorter period, or
+        `intraday_only=true` to rank the latest trading day. With `order`, a `newer_than` before the oldest
+        available day returns HTTP 400.
         
         The side-volume fields (`ask_vol`, `bid_vol`, `mid_vol` and `no_side_vol`) sum to `volume`.
         `multi_vol` and `stock_multi_vol` are overlapping subsets of `volume`, not separate amounts to subtract.
