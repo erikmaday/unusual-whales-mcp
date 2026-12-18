@@ -20471,6 +20471,11 @@ info:
     
     ## Changelog
     
+    # 2026.12.17
+    - Added MCP tool `get_economic_indicators`, which returns the history of US economic series from FRED, Robert Shiller's S&P 500 data and US Treasury auction results, for example CPI, GDP, the unemployment rate, Treasury yields and the high yield and bid-to-cover ratio of Treasury auctions. Call it without `names` to list each series with its label, unit and frequency.
+    - Added MCP tool `get_ticker_valuation_history`, which returns the multi-year history of a ticker's implied volatility, IV rank, realized volatility, beta, short volume ratio, consensus analyst price target and insider shares bought and sold. Free accounts on the hosted MCP server cannot call it.
+    - Both tools return at most 480 points per call. A longer series is thinned to evenly spaced points, and its `summary` with the latest value, minimum, maximum and mean still covers every point.
+    
     # 2026.12.16
     - [`/option-trades`](https://api.unusualwhales.com/docs/operations/PublicApi.OptionTradeController.index) returns trades from up to 15 trading days before the latest one. Before, it only returned the latest trading day.
       - `newer_than` and `older_than` accept times before the latest trading day. With `order`, a `newer_than` before the oldest available day still returns a 400 response.
