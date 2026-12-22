@@ -20471,6 +20471,12 @@ info:
     
     ## Changelog
     
+    # 2026.12.21
+    - The websocket channel [`trading_halts`](https://api.unusualwhales.com/docs/websocket/trading-halts) no longer filters trading status messages. Before, it sent a message only when the stock had a market cap of at least $500M and a volume above 10,000 shares, and it skipped a status equal to the previous one of that stock.
+      - The JSON fields are unchanged. `state` is `halt`, `pause`, `quote_only_period` or `trading`, and `reason` is text such as `Volatility Trading Pause`.
+      - The channel also sends the status of tickers that are trading normally, for example at the start of the day. A `trading` message can arrive for a ticker that sent no halt while you were joined, and the same status can arrive more than once.
+    - Added the websocket channel `trading_halts:<TICKER>`, which sends the trading status messages of one ticker.
+    
     # 2026.12.17
     - Added MCP tool `get_economic_indicators`, which returns the history of US economic series from FRED, Robert Shiller's S&P 500 data and US Treasury auction results, for example CPI, GDP, the unemployment rate, Treasury yields and the high yield and bid-to-cover ratio of Treasury auctions. Call it without `names` to list each series with its label, unit and frequency.
     - Added MCP tool `get_ticker_valuation_history`, which returns the multi-year history of a ticker's implied volatility, IV rank, realized volatility, beta, short volume ratio, consensus analyst price target and insider shares bought and sold. Free accounts on the hosted MCP server cannot call it.
