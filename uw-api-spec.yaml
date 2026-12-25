@@ -4300,6 +4300,14 @@ components:
       minimum: 1
       title: Default 50 Max 100 Min 1
       type: integer
+    Default 50 Max 50 Min 1:
+      default: 50
+      description: 'How many items to return. Default: 50. Max: 50. Min: 1.'
+      example: 10
+      maximum: 50
+      minimum: 1
+      title: Default 50 Max 50 Min 1
+      type: integer
     Default 50, Max 500 Min 1:
       default: 50
       description: 'How many items to return. Default: 50. Max: 500. Min: 1.'
@@ -7349,7 +7357,7 @@ components:
       title: Gamma
       type: string
     Gamma Flip:
-      description: Price where net dealer gamma crosses zero, nearest to spot — the zero-gamma level.
+      description: 'The zero-gamma level: the price nearest spot where net dealer gamma changes sign between two adjacent strikes, interpolated linearly between them.'
       example: '560'
       nullable: true
       title: Gamma Flip
@@ -10470,12 +10478,6 @@ components:
       description: The minimum days until the next earnings report.
       example: 5
       title: Min Earnings DTE
-      type: integer
-    Min Limit 1:
-      description: 'How many items to return. If no limit is given, returns all matching data. Min: 1.'
-      example: 10
-      minimum: 1
-      title: Min Limit 1
       type: integer
     Min Marketcap:
       description: 'The minimum marketcap. Min: 0.'
@@ -16378,13 +16380,6 @@ components:
           $ref: '#/components/schemas/Seasonality Year Count'
       title: Seasonality Performers
       type: object
-    Seasonality Performers Limit:
-      default: 50
-      description: 'How many items to return. Default: 50. Min: 1.'
-      example: 10
-      minimum: 1
-      title: Seasonality Performers Limit
-      type: integer
     Seasonality Positive Closes Count:
       description: The number of counted years in which the month closed above the previous month's close.
       example: 2
@@ -25364,7 +25359,7 @@ paths:
           name: limit
           required: false
           schema:
-            $ref: '#/components/schemas/Default 50 Max 100 Min 1'
+            $ref: '#/components/schemas/Default 50, Max 500 Min 1'
         - description: ''
           in: query
           name: page
@@ -25431,7 +25426,7 @@ paths:
           name: limit
           required: false
           schema:
-            $ref: '#/components/schemas/Default 50 Max 100 Min 1'
+            $ref: '#/components/schemas/Default 50, Max 500 Min 1'
         - description: ''
           in: query
           name: page
@@ -27576,7 +27571,7 @@ paths:
           name: limit
           required: false
           schema:
-            $ref: '#/components/schemas/Default 500 Max 500 Min 1'
+            $ref: '#/components/schemas/Default 50, Max 500 Min 1'
         - description: ''
           in: query
           name: page
@@ -27687,7 +27682,7 @@ paths:
           name: limit
           required: false
           schema:
-            $ref: '#/components/schemas/Default 500 Max 500 Min 1'
+            $ref: '#/components/schemas/Default 50, Max 500 Min 1'
         - description: ''
           in: query
           name: page
@@ -27801,7 +27796,7 @@ paths:
           name: limit
           required: false
           schema:
-            $ref: '#/components/schemas/Default 500 Max 500 Min 1'
+            $ref: '#/components/schemas/Default 50, Max 500 Min 1'
         - description: ''
           in: query
           name: page
@@ -27891,7 +27886,7 @@ paths:
           name: limit
           required: false
           schema:
-            $ref: '#/components/schemas/Default 500 Max 500 Min 1'
+            $ref: '#/components/schemas/Default 50, Max 500 Min 1'
         - description: ''
           in: query
           name: page
@@ -27996,7 +27991,7 @@ paths:
           name: limit
           required: false
           schema:
-            $ref: '#/components/schemas/Default 500 Max 500 Min 1'
+            $ref: '#/components/schemas/Default 50, Max 500 Min 1'
         - description: ''
           in: query
           name: page
@@ -28099,7 +28094,7 @@ paths:
           name: limit
           required: false
           schema:
-            $ref: '#/components/schemas/Default 500 Max 500 Min 1'
+            $ref: '#/components/schemas/Default 50, Max 500 Min 1'
         - description: ''
           in: query
           name: page
@@ -28302,7 +28297,7 @@ paths:
           name: limit
           required: false
           schema:
-            $ref: '#/components/schemas/Default 500 Max 500 Min 1'
+            $ref: '#/components/schemas/Default 50, Max 500 Min 1'
         - description: ''
           in: query
           name: page
@@ -28387,7 +28382,7 @@ paths:
           name: limit
           required: false
           schema:
-            $ref: '#/components/schemas/Default 500 Max 500 Min 1'
+            $ref: '#/components/schemas/Default 50, Max 500 Min 1'
         - description: ''
           in: query
           name: page
@@ -28936,7 +28931,7 @@ paths:
           name: limit
           required: false
           schema:
-            $ref: '#/components/schemas/Min Limit 1'
+            $ref: '#/components/schemas/Default 500 Max 500 Min 1'
       responses:
         '200':
           content:
@@ -29810,13 +29805,12 @@ paths:
           required: false
           schema:
             type: string
-        - description: How many items to return. Defaults to 100. Max 200.
-          example: '100'
+        - description: ''
           in: query
           name: limit
           required: false
           schema:
-            type: integer
+            $ref: '#/components/schemas/Default 50, Max 500 Min 1'
         - description: ''
           in: query
           name: date
@@ -29896,7 +29890,7 @@ paths:
           name: limit
           required: false
           schema:
-            $ref: '#/components/schemas/Min Limit 1'
+            $ref: '#/components/schemas/Default 500 Max 500 Min 1'
         - description: ''
           in: query
           name: date
@@ -29971,7 +29965,7 @@ paths:
           name: limit
           required: false
           schema:
-            $ref: '#/components/schemas/Min Limit 1'
+            $ref: '#/components/schemas/Default 500 Max 500 Min 1'
       responses:
         '200':
           content:
@@ -34635,6 +34629,8 @@ paths:
           required: false
           schema:
             default: 50
+            description: 'How many items to return. Default: 50. Max: 500.'
+            maximum: 500
             type: integer
         - description: ''
           in: query
@@ -34813,10 +34809,7 @@ paths:
           name: limit
           required: false
           schema:
-            default: 100
-            maximum: 500
-            minimum: 1
-            type: integer
+            $ref: '#/components/schemas/Default 50, Max 500 Min 1'
         - description: ''
           in: query
           name: offset
@@ -34947,7 +34940,7 @@ paths:
           name: limit
           required: false
           schema:
-            type: integer
+            $ref: '#/components/schemas/Default 50, Max 500 Min 1'
         - description: ''
           in: query
           name: offset
@@ -35014,7 +35007,7 @@ paths:
           name: limit
           required: false
           schema:
-            type: integer
+            $ref: '#/components/schemas/Default 50, Max 500 Min 1'
         - description: ''
           in: query
           name: offset
@@ -35081,7 +35074,7 @@ paths:
           name: limit
           required: false
           schema:
-            type: integer
+            $ref: '#/components/schemas/Default 50, Max 500 Min 1'
         - description: ''
           in: query
           name: offset
@@ -35162,7 +35155,7 @@ paths:
           name: limit
           required: false
           schema:
-            type: integer
+            $ref: '#/components/schemas/Default 50, Max 500 Min 1'
         - description: ''
           in: query
           name: offset
@@ -35224,7 +35217,7 @@ paths:
           name: limit
           required: false
           schema:
-            type: integer
+            $ref: '#/components/schemas/Default 50, Max 500 Min 1'
         - description: ''
           in: query
           name: offset
@@ -37492,7 +37485,7 @@ paths:
           name: limit
           required: false
           schema:
-            $ref: '#/components/schemas/Seasonality Performers Limit'
+            $ref: '#/components/schemas/Default 50 Max 50 Min 1'
         - description: ''
           in: query
           name: order
@@ -37745,11 +37738,11 @@ paths:
           name: limit
           required: false
           schema:
-            default: 100
-            description: 'The limit of results. Default: 100. Max: 500. Min: 0.'
+            default: 50
+            description: 'The limit of results. Default: 50. Max: 500. Min: 50.'
             example: 125
             maximum: 500
-            minimum: 0
+            minimum: 50
             type: integer
         - description: ''
           in: query
@@ -39126,8 +39119,8 @@ paths:
         - `call_wall`: strike above spot with the largest positive net gamma (resistance)
         - `put_wall`: strike below spot with the largest positive net gamma (support)
         - `gamma_magnet`: strike with the largest-magnitude net gamma (the strongest pin)
-        - `gamma_flip`: interpolated price where net dealer gamma crosses zero (between the two
-          strikes).
+        - `gamma_flip`: the zero-gamma crossing nearest spot. Wherever net gamma changes sign between two
+          adjacent strikes, the crossing price is interpolated linearly between those strikes.
         
         The levels are built from **directionalized volume** by default. This is the exposure dealers took on from
         the day's ask/bid sided flow, updated through the session. Pass `source` to derive them from another
@@ -39149,10 +39142,10 @@ paths:
         If a request returns 503, retry it after the `Retry-After` seconds.
         
         To determine the gamma regime, use the sign of net gamma from
-        `/api/stock/{ticker}/greek-exposure` (`call_gamma + put_gamma`). Positive net gamma means price is
-        above the flip and hedging tends to dampen volatility. Negative net gamma means price is below the flip
-        and hedging tends to amplify volatility. `gamma_flip` is a cumulative zero-crossing that can be `null`
-        or far from spot, so do not use it for regime detection.
+        `/api/stock/{ticker}/greek-exposure` (`call_gamma + put_gamma`). When net gamma is positive, hedging
+        tends to dampen volatility. When it is negative, hedging tends to amplify volatility. `gamma_flip` comes
+        from the per-strike profile at the snapshot spot price, not from gamma recalculated at other spot prices.
+        It can be `null` or far from spot, so do not use it for regime detection.
         
         For backtesting with exposure series, read [Point-in-time data](https://api.unusualwhales.com/docs/guides/backtesting/data-timing) for snapshot timing and revision caveats before treating a historical row as point-in-time.
       operationId: PublicApi.TickerController.gex_levels
@@ -40502,7 +40495,7 @@ paths:
           name: limit
           required: false
           schema:
-            $ref: '#/components/schemas/Min Limit 1'
+            $ref: '#/components/schemas/Default 50, Max 500 Min 1'
         - description: ''
           in: query
           name: page
@@ -40702,7 +40695,7 @@ paths:
           required: false
           schema:
             type: boolean
-        - description: 'How many enriched rows to return when `greeks=true`. Max: 500. Min: 1. Returns up to 500 when omitted.'
+        - description: 'How many enriched rows to return. Applies only when `greeks=true` and is ignored otherwise. Max: 500. Min: 1. Returns up to 500 when omitted.'
           in: query
           name: limit
           required: false
@@ -41769,7 +41762,7 @@ paths:
           name: limit
           required: false
           schema:
-            $ref: '#/components/schemas/Default 500 Max 500 Min 1'
+            $ref: '#/components/schemas/Default 50, Max 500 Min 1'
         - description: ''
           in: query
           name: page
