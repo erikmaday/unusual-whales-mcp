@@ -18364,6 +18364,10 @@ components:
                 description: Opening price of the latest accepted trading session, in the instrument's quoted price units.
                 nullable: true
                 type: string
+              postmarket_close:
+                description: Latest postmarket trade price, in the instrument's quoted price units. Once the row's date has a postmarket trade, this is the date's latest postmarket trade, which is its postmarket close after 20:00 New York time. Before that, as in the overnight, premarket and regular sessions, this is the postmarket close of the prior available screener state. Null when that state has no postmarket trade either, and for rows of past dates. May be null when index-price access rules hide prices.
+                nullable: true
+                type: string
               prev_call_oi:
                 description: Call open interest from the previous trading-date state.
                 format: int64
@@ -18432,6 +18436,10 @@ components:
                 type: integer
               realized_volatility:
                 description: Annualized sample standard deviation of daily log returns from 20 market opens before the row's date through that date. Calculated as stddev(daily_log_returns) * sqrt(252), rounded to six decimal places.
+                nullable: true
+                type: string
+              regular_close:
+                description: Latest regular-session trade price on the row's date, in the instrument's quoted price units. Once the regular session has ended, this is the date's regular close, while close moves with postmarket trades. Null before the date's first regular-session trade, as in the overnight and premarket sessions. May be null when index-price access rules hide prices.
                 nullable: true
                 type: string
               relative_volume:
@@ -20465,6 +20473,12 @@ info:
     For backtesting rules, point-in-time data checks, next-session fills, cost conventions, and a 0 to 100 reliability rubric, read [Backtesting method](https://api.unusualwhales.com/docs/guides/backtesting/method). For 44 strategy templates mapped to Unusual Whales endpoints, read [Strategy blueprints](https://api.unusualwhales.com/docs/guides/strategy-blueprints). Through the Unusual Whales MCP server, call `get_build_recipe` with `goal="backtest"`.
     
     ## Changelog
+    
+    # 2026.12.23
+    - [`/screener/stocks`](https://api.unusualwhales.com/docs/operations/PublicApi.ScreenerController.stock_screener) rows add `regular_close`, the latest regular-session trade of the row's date. Once the regular session has ended, it is that date's regular close, so `close` against `regular_close` is the move in the postmarket. It is `null` before the date's first regular-session trade, as in the overnight and premarket sessions, and for CBOE indices when your account has no index price access. You can sort by it with `order=regular_close`.
+    - [`ScreenerStockState`](https://api.unusualwhales.com/docs/kafka/types/ScreenerStockState) on the Kafka topic [`stock-screener`](https://api.unusualwhales.com/docs/kafka/topics/stock-screener) adds `regular_close`, the latest regular-session trade of the state date. Once the regular session has ended, it is that date's regular close, so `close` against `regular_close` is the move in the postmarket. It is absent before the date's first regular-session trade, as in the overnight and premarket sessions, when `prev_close` is the latest regular close.
+    - [`/screener/stocks`](https://api.unusualwhales.com/docs/operations/PublicApi.ScreenerController.stock_screener) rows add `postmarket_close`, the latest postmarket trade. Once the row's date has a postmarket trade, it is that date's latest one, which is its postmarket close after 20:00 New York time. Before that, as in the overnight, premarket and regular sessions, it is the postmarket close of the previous trading date. It is `null` when that date had no postmarket trade either, for rows of past dates, and for CBOE indices when your account has no index price access. You can sort by it with `order=postmarket_close`.
+    - [`ScreenerStockState`](https://api.unusualwhales.com/docs/kafka/types/ScreenerStockState) on the Kafka topic [`stock-screener`](https://api.unusualwhales.com/docs/kafka/topics/stock-screener) adds `postmarket_close`, the latest postmarket trade. Once the state date has a postmarket trade, it is that date's latest one, which is its postmarket close after 20:00 New York time. Before that, it is the postmarket close of the previous trading date. It is absent when that date had no postmarket trade either.
     
     # 2026.12.21
     - The websocket channel [`trading_halts`](https://api.unusualwhales.com/docs/websocket/trading-halts) no longer filters trading status messages. Before, it sent a message only when the stock had a market cap of at least $500M and a volume above 10,000 shares, and it skipped a status equal to the previous one of that stock.
