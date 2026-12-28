@@ -3139,6 +3139,571 @@ components:
       example: 24h
       title: Crypto Activity Window
       type: string
+    Crypto Arbitrage:
+      description: One transaction that swapped in 2 or more pools and ended with more of a token without spending any other.
+      properties:
+        block_time:
+          description: Time of the block.
+          example: 2026-12-23T14:04:51.400Z
+          format: date-time
+          type: string
+        profit:
+          description: Amount of `profit_token` the swaps gained, before transaction fees and tips.
+          example: 0.031
+          type: number
+        profit_symbol:
+          description: Symbol of `profit_token`. Null when it is not known.
+          example: SOL
+          nullable: true
+          type: string
+        profit_token:
+          description: Address of the token the profit is in.
+          example: So11111111111111111111111111111111111111112
+          type: string
+        profit_usd:
+          description: '`profit` in USD.'
+          example: 4.35
+          type: number
+        program_id:
+          description: Program the transaction called to run the route.
+          example: JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4
+          type: string
+        slot:
+          description: Slot of the block.
+          example: 485081016
+          type: integer
+        swaps:
+          description: Swaps in the order they ran.
+          items:
+            $ref: '#/components/schemas/Crypto Arbitrage Swap'
+          type: array
+        tx_hash:
+          description: Transaction of the arbitrage.
+          example: 3d2jcrxGhasQMNfUq3NEcq2CpT32yLWXsUTc21zdFKfSWD1qa2mCQmHpx3m9bw7EgQCJEiTG9fxvbhGEmdsoaJQh
+          type: string
+        volume_usd:
+          description: USD volume of all the swaps.
+          example: 8400.2
+          type: number
+        wallet:
+          description: First signer of the transaction, which paid its fee.
+          example: 5sENFdd4BUfxKF3MLYCzVNxK83n7DTwogVJxzkzuL53F
+          type: string
+      title: Crypto Arbitrage
+      type: object
+    Crypto Arbitrage Order:
+      default: profit
+      description: 'Order of the rankings: by profit in USD or by number of arbitrages. Highest first.'
+      enum:
+        - profit
+        - arbitrages
+      example: profit
+      title: Crypto Arbitrage Order
+      type: string
+    Crypto Arbitrage Rankings:
+      properties:
+        from:
+          description: Start of the window.
+          example: 2026-12-22T14:05:12.000Z
+          format: date-time
+          type: string
+        most_arbitraged_dexes:
+          description: Combinations of DEXes, at most 50.
+          items:
+            $ref: '#/components/schemas/Crypto Arbitraged DEXes'
+          type: array
+        most_arbitraged_pools:
+          description: Pools, at most 50.
+          items:
+            $ref: '#/components/schemas/Crypto Arbitraged Pool'
+          type: array
+        most_arbitraged_tokens:
+          description: Tokens, at most 50.
+          items:
+            $ref: '#/components/schemas/Crypto Arbitraged Token'
+          type: array
+        top_arbitrageurs:
+          description: Wallets, at most 50.
+          items:
+            $ref: '#/components/schemas/Crypto Arbitrageur'
+          type: array
+        totals:
+          $ref: '#/components/schemas/Crypto Arbitrage Totals'
+      title: Crypto Arbitrage Rankings
+      type: object
+    Crypto Arbitrage Rankings Response:
+      properties:
+        data:
+          $ref: '#/components/schemas/Crypto Arbitrage Rankings'
+      title: Crypto Arbitrage Rankings Response
+      type: object
+    Crypto Arbitrage Swap:
+      properties:
+        dex:
+          description: DEX of the pool.
+          example: raydium_clamm
+          type: string
+        from_symbol:
+          description: Symbol of `from_token`. Null when it is not known.
+          example: SOL
+          nullable: true
+          type: string
+        from_token:
+          description: Address of the token paid.
+          example: So11111111111111111111111111111111111111112
+          type: string
+        pool_id:
+          description: Liquidity pool of the swap.
+          example: 5nDXsFEYKTunuujq5Tmjs25PTyhuzJzxU6ZubvJpdvvd
+          type: string
+        to_symbol:
+          description: Symbol of `to_token`. Null when it is not known.
+          example: Bonk
+          nullable: true
+          type: string
+        to_token:
+          description: Address of the token received.
+          example: DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263
+          type: string
+      title: Crypto Arbitrage Swap
+      type: object
+    Crypto Arbitrage Totals:
+      properties:
+        arbitrages:
+          description: Arbitrage transactions.
+          example: 48210
+          type: integer
+        median_profit_usd:
+          description: Median gain of an arbitrage in USD. Null when there are none.
+          example: 0.004
+          nullable: true
+          type: number
+        profit_usd:
+          description: What they gained in USD, before transaction fees and tips.
+          example: 18250.4
+          type: number
+        volume_usd:
+          description: USD volume of their swaps.
+          example: 9.25e6
+          type: number
+        wallets:
+          description: Wallets that signed them.
+          example: 812
+          type: integer
+      title: Crypto Arbitrage Totals
+      type: object
+    Crypto Arbitraged DEXes:
+      properties:
+        arbitrages:
+          description: Arbitrage transactions.
+          example: 5400
+          type: integer
+        dexes:
+          description: DEXes of a route in alphabetical order. It has one entry when all the pools are on the same DEX.
+          example:
+            - orca
+            - raydium_clamm
+          items:
+            type: string
+          type: array
+        profit_usd:
+          description: What they gained in USD.
+          example: 2210.3
+          type: number
+        wallets:
+          description: Wallets that signed them.
+          example: 96
+          type: integer
+      title: Crypto Arbitraged DEXes
+      type: object
+    Crypto Arbitraged Pool:
+      properties:
+        arbitrages:
+          description: Arbitrage transactions.
+          example: 980
+          type: integer
+        dex:
+          description: DEX of the pool.
+          example: raydium_clamm
+          type: string
+        pool_id:
+          description: Id of the liquidity pool.
+          example: 5nDXsFEYKTunuujq5Tmjs25PTyhuzJzxU6ZubvJpdvvd
+          type: string
+        profit_usd:
+          description: What the whole routes gained in USD. A route counts in full for each of its pools.
+          example: 640.7
+          type: number
+        wallets:
+          description: Wallets that signed them.
+          example: 96
+          type: integer
+      title: Crypto Arbitraged Pool
+      type: object
+    Crypto Arbitraged Token:
+      properties:
+        arbitrages:
+          description: Arbitrage transactions.
+          example: 1320
+          type: integer
+        profit_usd:
+          description: What the whole routes gained in USD. A route counts in full for each of its tokens.
+          example: 860.1
+          type: number
+        symbol:
+          description: Symbol of the token. Null when it is not known.
+          example: Bonk
+          nullable: true
+          type: string
+        token:
+          description: Address of a token the routes swapped through, other than the one their profit is in.
+          example: DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263
+          type: string
+        wallets:
+          description: Wallets that signed them.
+          example: 96
+          type: integer
+      title: Crypto Arbitraged Token
+      type: object
+    Crypto Arbitrages Response:
+      properties:
+        cursor:
+          $ref: '#/components/schemas/Pagination Cursor'
+        data:
+          items:
+            $ref: '#/components/schemas/Crypto Arbitrage'
+          type: array
+      title: Crypto Arbitrages Response
+      type: object
+    Crypto Arbitrageur:
+      properties:
+        arbitrages:
+          description: Arbitrage transactions.
+          example: 2140
+          type: integer
+        biggest_profit_usd:
+          description: Gain of its most profitable arbitrage in USD.
+          example: 410.2
+          type: number
+        biggest_tx:
+          description: Transaction of its most profitable arbitrage.
+          example: 3d2jcrxGhasQMNfUq3NEcq2CpT32yLWXsUTc21zdFKfSWD1qa2mCQmHpx3m9bw7EgQCJEiTG9fxvbhGEmdsoaJQh
+          type: string
+        last_arbitrage:
+          description: Time of its latest arbitrage in the window.
+          example: 2026-12-23T14:04:51.400Z
+          format: date-time
+          type: string
+        profit_usd:
+          description: What they gained in USD, before transaction fees and tips.
+          example: 3120.8
+          type: number
+        volume_usd:
+          description: USD volume of the swaps.
+          example: 7.2e5
+          type: number
+        wallet:
+          description: Wallet that signed the arbitrages first and paid their fees.
+          example: 5sENFdd4BUfxKF3MLYCzVNxK83n7DTwogVJxzkzuL53F
+          type: string
+      title: Crypto Arbitrageur
+      type: object
+    Crypto Block Order Coverage:
+      description: How many of the slots that may hold a sandwich or launch buy were checked. Sandwiches and launch buys are only found in checked slots, so the counts are lower bounds. Slots younger than 30 minutes are not counted.
+      properties:
+        checked_launch_percent:
+          description: '`checked_launch_slots` as a percentage of `launch_slots`. Null when `launch_slots` is 0.'
+          example: 99.8
+          nullable: true
+          type: number
+        checked_launch_slots:
+          description: Those whose transaction order was checked.
+          example: 9080
+          type: integer
+        checked_sandwich_percent:
+          description: '`checked_sandwich_slots` as a percentage of `sandwich_slots`. Null when `sandwich_slots` is 0.'
+          example: 80.0
+          nullable: true
+          type: number
+        checked_sandwich_slots:
+          description: Those whose transaction order was checked.
+          example: 41600
+          type: integer
+        launch_slots:
+          description: Slots in which a token was created and bought.
+          example: 9100
+          type: integer
+        sandwich_slots:
+          description: Slots that may hold a sandwich.
+          example: 52000
+          type: integer
+      title: Crypto Block Order Coverage
+      type: object
+    Crypto Bot Stats:
+      properties:
+        block_order:
+          $ref: '#/components/schemas/Crypto Block Order Coverage'
+        from:
+          description: Start of the window.
+          example: 2026-12-22T14:05:12.000Z
+          format: date-time
+          type: string
+        launch_outcomes:
+          $ref: '#/components/schemas/Crypto Launch Outcomes'
+        launches:
+          $ref: '#/components/schemas/Crypto Launch Totals'
+        most_sandwiched_dexes:
+          description: All DEXes with at least `min_trades` trades, ranked by `sandwiched_order`.
+          items:
+            $ref: '#/components/schemas/Crypto Sandwiched DEX'
+          type: array
+        most_sandwiched_pools:
+          description: Pools ranked by `sandwiched_order`, at most 50.
+          items:
+            $ref: '#/components/schemas/Crypto Sandwiched Pool'
+          type: array
+        most_sandwiched_tokens:
+          description: Tokens ranked by `sandwiched_order`, at most 50.
+          items:
+            $ref: '#/components/schemas/Crypto Sandwiched Token'
+          type: array
+        sandwiched_from:
+          description: 'Start of the `most_sandwiched_*` rankings: the top of the hour that `from` is in.'
+          example: 2026-12-22T14:00:00Z
+          format: date-time
+          type: string
+        sandwiches:
+          $ref: '#/components/schemas/Crypto Sandwich Totals'
+        top_bundlers:
+          description: Wallets that bought the most new tokens in a bundle, at most 50.
+          items:
+            $ref: '#/components/schemas/Crypto Bundler'
+          type: array
+        top_creators:
+          description: Wallets with the most launches, at least 2 each, at most 50.
+          items:
+            $ref: '#/components/schemas/Crypto Creator'
+          type: array
+        top_launches:
+          description: Launches with the most bundled USD volume, at most 50.
+          items:
+            $ref: '#/components/schemas/Crypto Launch'
+          type: array
+        top_sandwichers:
+          description: Wallets with the most sandwiches or the highest profit, at most 50.
+          items:
+            $ref: '#/components/schemas/Crypto Sandwicher'
+          type: array
+        top_snipers:
+          description: Wallets other than the creator that bought the most new tokens in their creation slot outside a bundle, at most 50.
+          items:
+            $ref: '#/components/schemas/Crypto Sniper'
+          type: array
+      title: Crypto Bot Stats
+      type: object
+    Crypto Bot Stats Response:
+      properties:
+        data:
+          $ref: '#/components/schemas/Crypto Bot Stats'
+      title: Crypto Bot Stats Response
+      type: object
+    Crypto Bot Trend:
+      properties:
+        bucket_seconds:
+          description: 'Length of each bucket in seconds: 300 for `1h`, 900 for `6h`, and 3600 for `24h` and `7d`.'
+          example: 3600
+          type: integer
+        buckets:
+          description: Buckets from `from` to now, oldest first, including empty ones.
+          items:
+            $ref: '#/components/schemas/Crypto Bot Trend Bucket'
+          type: array
+        from:
+          description: 'Start of the first bucket: the start of the window, rounded down to a whole bucket.'
+          example: 2026-12-22T14:00:00Z
+          format: date-time
+          type: string
+      title: Crypto Bot Trend
+      type: object
+    Crypto Bot Trend Bucket:
+      properties:
+        attackers:
+          description: Wallets that sandwiched a swap.
+          example: 38
+          type: integer
+        block_order:
+          $ref: '#/components/schemas/Crypto Block Order Coverage'
+        bundled_launch_percent:
+          description: '`bundled_launches` as a percentage of `launches`. Null when `launches` is 0.'
+          example: 63.4
+          nullable: true
+          type: number
+        bundled_launches:
+          description: Those with at least one bundled buy.
+          example: 260
+          type: integer
+        bundled_volume_usd:
+          description: USD volume of the buys bundled with a token's creation.
+          example: 98000.2
+          type: number
+        launches:
+          description: New tokens bought in the slot they were created in.
+          example: 410
+          type: integer
+        sandwiches:
+          description: Sandwiched swaps.
+          example: 640
+          type: integer
+        start:
+          description: Start of the bucket. It ends where the next one starts, and the last one ends at the time of the request.
+          example: 2026-12-23T14:00:00Z
+          format: date-time
+          type: string
+        victim_volume_usd:
+          description: USD volume of the sandwiched swaps.
+          example: 182000.5
+          type: number
+      title: Crypto Bot Trend Bucket
+      type: object
+    Crypto Bot Trend Response:
+      properties:
+        data:
+          $ref: '#/components/schemas/Crypto Bot Trend'
+      title: Crypto Bot Trend Response
+      type: object
+    Crypto Bot Window:
+      default: 24h
+      description: Trailing window, ending at the time of the request.
+      enum:
+        - 1h
+        - 6h
+        - 24h
+        - 7d
+      example: 24h
+      title: Crypto Bot Window
+      type: string
+    Crypto Bundled:
+      description: '`true` returns only buys bundled with the creation, `false` only the others. Without it, both are returned.'
+      example: true
+      title: Crypto Bundled
+      type: boolean
+    Crypto Bundler:
+      properties:
+        buyer:
+          description: Wallet that bought new tokens bundled with their creation.
+          example: 3zS5Dh31CrdE8cBraY1DkCHHe26z7rbxsVLU2PmxuagU
+          type: string
+        buys:
+          description: Its bundled buys.
+          example: 51
+          type: integer
+        dumped_launches:
+          description: Those launches in which it sold at least 80% of its creation slot tokens within 1 hour. Null when no outcome is computed.
+          example: 31
+          nullable: true
+          type: integer
+        jito_tips:
+          description: Lamports its bundled buys paid to Jito tip accounts.
+          example: 420000000
+          type: integer
+        last_buy:
+          description: Time of its latest bundled buy in the window.
+          example: 2026-12-23T14:04:51.400Z
+          format: date-time
+          type: string
+        launches:
+          description: Tokens it bought in a bundle.
+          example: 42
+          type: integer
+        own_launches:
+          description: Those it created itself.
+          example: 12
+          type: integer
+        realized_pnl_usd:
+          description: USD it received for its sells of these tokens, at most 24 hours after each launch, minus the cost of the tokens sold. Null when no outcome is computed.
+          example: 1520.3
+          nullable: true
+          type: number
+        sold_1h_percent:
+          description: Percentage of its creation slot tokens it sold within 1 hour, at most 100, over the launches it bought in a bundle. Null when none of them is 1 hour old yet or has a computed outcome.
+          example: 88.4
+          nullable: true
+          type: number
+        volume_usd:
+          description: USD volume of its bundled buys.
+          example: 3.1e4
+          type: number
+      title: Crypto Bundler
+      type: object
+    Crypto Creator:
+      properties:
+        bundled_launches:
+          description: Those with at least one bundled buy.
+          example: 11
+          type: integer
+        bundled_percent:
+          description: '`bundled_launches` as a percentage of `launches`.'
+          example: 78.6
+          type: number
+        bundled_volume_usd:
+          description: USD volume of those buys that were bundled.
+          example: 4.1e4
+          type: number
+        buyers:
+          description: Wallets other than the creator that bought in those slots.
+          example: 29
+          type: integer
+        buys:
+          description: Buys in the creation slots of its launches.
+          example: 62
+          type: integer
+        creator:
+          description: Wallet that created the tokens.
+          example: 5sENFdd4BUfxKF3MLYCzVNxK83n7DTwogVJxzkzuL53F
+          type: string
+        dumped_launches:
+          description: Those launches in which it sold at least 80% of its creation slot tokens within 1 hour. Null when no outcome is computed.
+          example: 31
+          nullable: true
+          type: integer
+        last_launch:
+          description: Time of its latest launch in the window.
+          example: 2026-12-23T14:04:51.400Z
+          format: date-time
+          type: string
+        launches:
+          description: Its tokens that were bought in their creation slot, at least 2.
+          example: 14
+          type: integer
+        realized_pnl_usd:
+          description: USD it received for its sells of these tokens, at most 24 hours after each launch, minus the cost of the tokens sold. Null when no outcome is computed.
+          example: 1520.3
+          nullable: true
+          type: number
+        repeat_buyers:
+          description: Wallets other than the creator that bought at least 2 of its launches in the creation slot.
+          example: 6
+          type: integer
+        self_bought_launches:
+          description: Launches the creator bought itself in the creation slot.
+          example: 10
+          type: integer
+        sold_1h_percent:
+          description: Percentage of its creation slot tokens it sold within 1 hour, at most 100, over its launches it bought itself in the creation slot. Null when none of them is 1 hour old yet or has a computed outcome.
+          example: 88.4
+          nullable: true
+          type: number
+        top_repeat_buyers:
+          description: The repeat buyers that bought the most of its launches, at most 5.
+          items:
+            $ref: '#/components/schemas/Crypto Repeat Buyer'
+          type: array
+        volume_usd:
+          description: USD volume of the buys in those slots.
+          example: 5.4e4
+          type: number
+      title: Crypto Creator
+      type: object
     Crypto Holding:
       description: A cryptocurrency holding in a portfolio
       properties:
@@ -3166,6 +3731,351 @@ components:
           example: crypto
           type: string
       title: Crypto Holding
+      type: object
+    Crypto Jito Tip Bucket:
+      properties:
+        buys:
+          description: Bundled buys whose own transaction tipped this much.
+          example: 310
+          type: integer
+        max_sol:
+          description: Tips in the bucket are below this many SOL. Null for the last bucket, which has no upper bound.
+          example: 0.002
+          nullable: true
+          type: number
+        min_sol:
+          description: Smallest tip in the bucket, in SOL.
+          example: 0.001
+          type: number
+      title: Crypto Jito Tip Bucket
+      type: object
+    Crypto Launch:
+      properties:
+        bundled_buys:
+          description: Those bundled with the creation.
+          example: 4
+          type: integer
+        bundled_volume_usd:
+          description: USD volume of the bundled buys.
+          example: 1.24e4
+          type: number
+        bundlers_sold_1h_percent:
+          description: Percentage of their creation slot tokens the bundled buyers sold within 1 hour. Null until the hour has passed, and without bundled buyers.
+          example: 92.1
+          nullable: true
+          type: number
+        buyers:
+          description: Wallets that bought in the creation slot.
+          example: 7
+          type: integer
+        buys:
+          description: Buys in the creation slot.
+          example: 9
+          type: integer
+        creator:
+          description: Wallet that created the token.
+          example: 5sENFdd4BUfxKF3MLYCzVNxK83n7DTwogVJxzkzuL53F
+          type: string
+        creator_bought:
+          description: Whether the creator bought its own token in the creation slot.
+          example: true
+          type: boolean
+        creator_sold_1h_percent:
+          description: Percentage of its creation slot tokens the creator sold within 1 hour, at most 100. Null until the hour has passed, and when the creator did not buy.
+          example: 100.0
+          nullable: true
+          type: number
+        dumped:
+          description: Whether `insiders_sold_1h_percent` is at least 80. Null when `insiders_sold_1h_percent` is null.
+          example: true
+          nullable: true
+          type: boolean
+        insiders_realized_pnl_usd:
+          description: USD the creator and the bundled buyers received for their sells, at most 24 hours after the launch, minus the cost of the tokens sold. Null when none of them bought or before it is computed.
+          example: 6400.2
+          nullable: true
+          type: number
+        insiders_sold_1h_percent:
+          description: The same within 1 hour. Null until the hour has passed.
+          example: 95.3
+          nullable: true
+          type: number
+        insiders_sold_24h_percent:
+          description: The same within 24 hours. Null until the 24 hours have passed.
+          example: 100.0
+          nullable: true
+          type: number
+        insiders_sold_5m_percent:
+          description: Percentage of their creation slot tokens the creator and the bundled buyers sold within 5 minutes. Null until about 7 minutes after the launch, and when none of them bought.
+          example: 55.0
+          nullable: true
+          type: number
+        jito_tips:
+          description: Lamports the buys paid to Jito tip accounts.
+          example: 5000000
+          type: integer
+        launched_at:
+          description: Time of the creation slot's block.
+          example: 2026-12-23T14:04:51.400Z
+          format: date-time
+          type: string
+        price_change_1h_percent:
+          description: Change of the price from the creation slot buys to 1 hour later, in percent. Null until the hour has passed, and without swaps.
+          example: -71.2
+          nullable: true
+          type: number
+        price_change_24h_percent:
+          description: The same after 24 hours. Null until the 24 hours have passed, and without swaps.
+          example: -94.8
+          nullable: true
+          type: number
+        symbol:
+          description: Symbol of the token. Null when it is not known.
+          example: Bonk
+          nullable: true
+          type: string
+        token:
+          description: Address of the new token.
+          example: DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263
+          type: string
+        volume_usd:
+          description: USD volume of the buys in the creation slot.
+          example: 1.82e4
+          type: number
+      title: Crypto Launch
+      type: object
+    Crypto Launch Buy:
+      description: One buy of a new token in the slot it was created in.
+      properties:
+        block_time:
+          description: Time of the block.
+          example: 2026-12-23T14:04:51.400Z
+          format: date-time
+          type: string
+        bundled:
+          description: True when the buy ran at most 4 transactions after the creation, and the creation or one of the next 4 transactions tipped Jito. The transactions then most likely ran as one Jito bundle.
+          example: true
+          type: boolean
+        buyer:
+          description: Wallet that bought the token.
+          example: 3zS5Dh31CrdE8cBraY1DkCHHe26z7rbxsVLU2PmxuagU
+          type: string
+        creation_index:
+          description: Position of the creation in the block.
+          example: 120
+          type: integer
+        creation_slot:
+          description: Slot the token was created and bought in.
+          example: 485081016
+          type: integer
+        creation_tx_hash:
+          description: Transaction that created the token.
+          example: 3d2jcrxGhasQMNfUq3NEcq2CpT32yLWXsUTc21zdFKfSWD1qa2mCQmHpx3m9bw7EgQCJEiTG9fxvbhGEmdsoaJQh
+          type: string
+        creator:
+          description: Wallet that created the token.
+          example: 5sENFdd4BUfxKF3MLYCzVNxK83n7DTwogVJxzkzuL53F
+          type: string
+        jito_tip:
+          description: Lamports the buy paid to Jito tip accounts. 1 SOL is 1,000,000,000 lamports.
+          example: 1000000
+          type: integer
+        outcome:
+          $ref: '#/components/schemas/Crypto Launch Buyer Outcome'
+        symbol:
+          description: Symbol of the token. Null when it is not known.
+          example: Bonk
+          nullable: true
+          type: string
+        token:
+          description: Address of the new token.
+          example: DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263
+          type: string
+        tx_hash:
+          description: Transaction of the buy.
+          example: 3d2jcrxGhasQMNfUq3NEcq2CpT32yLWXsUTc21zdFKfSWD1qa2mCQmHpx3m9bw7EgQCJEiTG9fxvbhGEmdsoaJQh
+          type: string
+        tx_index:
+          description: Position of the buy in the block.
+          example: 121
+          type: integer
+        volume_usd:
+          description: USD volume of the buy.
+          example: 420.5
+          type: number
+      title: Crypto Launch Buy
+      type: object
+    Crypto Launch Buy Histograms:
+      properties:
+        from:
+          description: Start of the window.
+          example: 2026-12-22T14:05:12.000Z
+          format: date-time
+          type: string
+        jito_tips:
+          description: Bundled buys by Jito tip. Every bucket is listed in order, including empty ones. The first holds the buys that tipped nothing, for example because another transaction of the bundle paid the tip.
+          items:
+            $ref: '#/components/schemas/Crypto Jito Tip Bucket'
+          type: array
+        positions:
+          description: Buys by position after the creation. Every bucket is listed in order, including empty ones.
+          items:
+            $ref: '#/components/schemas/Crypto Launch Buy Position Bucket'
+          type: array
+      title: Crypto Launch Buy Histograms
+      type: object
+    Crypto Launch Buy Histograms Response:
+      properties:
+        data:
+          $ref: '#/components/schemas/Crypto Launch Buy Histograms'
+      title: Crypto Launch Buy Histograms Response
+      type: object
+    Crypto Launch Buy Position Bucket:
+      properties:
+        bundled_buys:
+          description: Buys at these positions that were bundled with the creation.
+          example: 820
+          type: integer
+        max_position:
+          description: Largest position in the bucket. Null for the last bucket, which has no upper bound.
+          example: 1
+          nullable: true
+          type: integer
+        min_position:
+          description: 'Smallest position in the bucket: how many transactions after the creation the buy ran. 0 is a buy in the creation transaction.'
+          example: 1
+          type: integer
+        unbundled_buys:
+          description: Buys at these positions that were not bundled with the creation.
+          example: 140
+          type: integer
+      title: Crypto Launch Buy Position Bucket
+      type: object
+    Crypto Launch Buyer Outcome:
+      description: What the buyer did with the token after the launch. Null until about 7 minutes after the launch, and when the buy's swap is missing.
+      properties:
+        observed_until:
+          description: 'Time up to which its swaps were counted: 5 minutes, 1 hour or 24 hours after the launch.'
+          example: 2026-12-23T14:04:51.400Z
+          format: date-time
+          type: string
+        realized_pnl_usd:
+          description: USD received for its sells up to `observed_until`, minus the cost of the tokens sold at its average buy price.
+          example: 212.7
+          type: number
+        seconds_to_first_sell:
+          description: Seconds from the launch to its first sell. Null when it has not sold by `observed_until`.
+          example: 38.4
+          nullable: true
+          type: number
+        slot_tokens:
+          description: Tokens the wallet bought in the creation slot.
+          example: 3.5e7
+          type: number
+        sold_1h_percent:
+          description: Percentage of `slot_tokens` it sold within 1 hour of the launch, at most 100. Null until the hour has passed.
+          example: 100.0
+          nullable: true
+          type: number
+        sold_24h_percent:
+          description: Percentage of `slot_tokens` it sold within 24 hours of the launch, at most 100. Null until the 24 hours have passed.
+          example: 100.0
+          nullable: true
+          type: number
+        sold_5m_percent:
+          description: Percentage of `slot_tokens` it sold within 5 minutes of the launch, at most 100.
+          example: 40.0
+          type: number
+      title: Crypto Launch Buyer Outcome
+      type: object
+    Crypto Launch Buys Response:
+      properties:
+        cursor:
+          $ref: '#/components/schemas/Pagination Cursor'
+        data:
+          items:
+            $ref: '#/components/schemas/Crypto Launch Buy'
+          type: array
+      title: Crypto Launch Buys Response
+      type: object
+    Crypto Launch Outcome Group:
+      properties:
+        dumped_launches:
+          description: Those in which the creator and bundled buyers sold at least 80% of their creation slot tokens within 1 hour.
+          example: 3600
+          type: integer
+        insider_launches_1h:
+          description: Launches at least 1 hour old in which the creator or a bundled buyer bought in the creation slot.
+          example: 4900
+          type: integer
+        launches:
+          description: Launches with a computed outcome, which takes about 7 minutes after the launch.
+          example: 5700
+          type: integer
+        launches_1h:
+          description: Those with a price 1 hour after the launch.
+          example: 5200
+          type: integer
+        launches_24h:
+          description: Launches with a price 24 hours after the launch.
+          example: 4100
+          type: integer
+        median_price_change_1h_percent:
+          description: Median change of their price from the launch to 1 hour later, in percent. Null when there are none.
+          example: -62.5
+          nullable: true
+          type: number
+        median_price_change_24h_percent:
+          description: Median change of their price from the launch to 24 hours later, in percent. Null when there are none.
+          example: -91.0
+          nullable: true
+          type: number
+      title: Crypto Launch Outcome Group
+      type: object
+    Crypto Launch Outcome Order:
+      description: Order `top_launches`, `top_bundlers`, `top_snipers` and `top_creators` by the share of creation slot tokens sold within 1 hour or by realized PnL, highest first. `top_launches` uses the values of the creator and the bundled buyers together. Without it, `top_launches` is ordered by bundled USD volume and the others by number of launches.
+      enum:
+        - sold_1h_percent
+        - realized_pnl_usd
+      example: sold_1h_percent
+      title: Crypto Launch Outcome Order
+      type: string
+    Crypto Launch Outcomes:
+      description: Launches with a bundled buy compared with the others.
+      properties:
+        bundled:
+          $ref: '#/components/schemas/Crypto Launch Outcome Group'
+        unbundled:
+          $ref: '#/components/schemas/Crypto Launch Outcome Group'
+      title: Crypto Launch Outcomes
+      type: object
+    Crypto Launch Totals:
+      properties:
+        bundled_buys:
+          description: Those bundled with the creation.
+          example: 13500
+          type: integer
+        bundled_launches:
+          description: Those with at least one bundled buy.
+          example: 5800
+          type: integer
+        bundled_volume_usd:
+          description: USD volume of the bundled buys.
+          example: 2.1e6
+          type: number
+        buys:
+          description: Buys in a token's creation slot.
+          example: 24000
+          type: integer
+        jito_tips:
+          description: Lamports the buys paid to Jito tip accounts.
+          example: 820000000000
+          type: integer
+        launches:
+          description: New tokens bought in the slot they were created in.
+          example: 9100
+          type: integer
+      title: Crypto Launch Totals
       type: object
     Crypto OHLC Candle:
       description: A single OHLC candle for a crypto pair. Prices and volume are numeric strings.
@@ -3559,6 +4469,411 @@ components:
           type: array
       title: Crypto Recent Whales Response
       type: object
+    Crypto Repeat Buyer:
+      properties:
+        bundled_buys:
+          description: Those buys that were bundled with the creation.
+          example: 7
+          type: integer
+        buyer:
+          description: Wallet that bought several of the creator's tokens in their creation slot.
+          example: 3zS5Dh31CrdE8cBraY1DkCHHe26z7rbxsVLU2PmxuagU
+          type: string
+        launches:
+          description: Tokens of the creator it bought that way.
+          example: 8
+          type: integer
+      title: Crypto Repeat Buyer
+      type: object
+    Crypto Sandwich:
+      description: One swap that another wallet sandwiched.
+      properties:
+        attacker:
+          description: Wallet that swapped right before and right after the victim.
+          example: 5sENFdd4BUfxKF3MLYCzVNxK83n7DTwogVJxzkzuL53F
+          type: string
+        attacker_profit:
+          description: Amount of `profit_token` the attacker earned, before transaction fees and Jito tips. Several victims between the same two attacker swaps share the profit equally. It is 0 when `profit_token` is null.
+          example: 0.042
+          type: number
+        attacker_profit_usd:
+          description: '`attacker_profit` in USD. It is 0 when `profit_token` is null.'
+          example: 5.9
+          type: number
+        back_index:
+          description: Position of `back_tx` in the block.
+          example: 414
+          type: integer
+        back_tx:
+          description: Transaction of the attacker's swap after the victim's, in the opposite direction.
+          example: 3d2jcrxGhasQMNfUq3NEcq2CpT32yLWXsUTc21zdFKfSWD1qa2mCQmHpx3m9bw7EgQCJEiTG9fxvbhGEmdsoaJQh
+          type: string
+        block_time:
+          description: Time of the block.
+          example: 2026-12-23T14:04:51.400Z
+          format: date-time
+          type: string
+        front_index:
+          description: Position of `front_tx` in the block.
+          example: 412
+          type: integer
+        front_tx:
+          description: Transaction of the attacker's swap before the victim's, in the same direction.
+          example: 3d2jcrxGhasQMNfUq3NEcq2CpT32yLWXsUTc21zdFKfSWD1qa2mCQmHpx3m9bw7EgQCJEiTG9fxvbhGEmdsoaJQh
+          type: string
+        pool_id:
+          description: Liquidity pool the three swaps went through.
+          example: 5nDXsFEYKTunuujq5Tmjs25PTyhuzJzxU6ZubvJpdvvd
+          type: string
+        profit_token:
+          description: Address of the token `attacker_profit` is in. Null when the profit is unknown.
+          example: So11111111111111111111111111111111111111112
+          nullable: true
+          type: string
+        slot:
+          description: Slot of the block that holds the three swaps.
+          example: 485081016
+          type: integer
+        symbol:
+          description: Symbol of `token`. Null when it is not known.
+          example: Bonk
+          nullable: true
+          type: string
+        token:
+          description: Address of the token the attacker's first swap and the victim bought.
+          example: DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263
+          type: string
+        victim:
+          description: Wallet whose swap was sandwiched.
+          example: 3zS5Dh31CrdE8cBraY1DkCHHe26z7rbxsVLU2PmxuagU
+          type: string
+        victim_index:
+          description: Position of `victim_tx` in the block.
+          example: 413
+          type: integer
+        victim_tx:
+          description: Transaction of the victim's swap.
+          example: 3d2jcrxGhasQMNfUq3NEcq2CpT32yLWXsUTc21zdFKfSWD1qa2mCQmHpx3m9bw7EgQCJEiTG9fxvbhGEmdsoaJQh
+          type: string
+        victim_volume_usd:
+          description: USD volume of the victim's swap.
+          example: 1520.4
+          type: number
+      title: Crypto Sandwich
+      type: object
+    Crypto Sandwich Totals:
+      properties:
+        attacker_profit_usd:
+          description: What the attackers earned on the sandwiches in USD, before transaction fees and Jito tips. Sandwiches with an unknown profit count as 0.
+          example: 38000.5
+          type: number
+        attackers:
+          description: Wallets that sandwiched a swap.
+          example: 140
+          type: integer
+        pools:
+          description: Pools with a sandwich.
+          example: 2100
+          type: integer
+        sandwiches:
+          description: Sandwiched swaps.
+          example: 15200
+          type: integer
+        sandwiches_with_profit:
+          description: Sandwiches whose attacker profit is known.
+          example: 14900
+          type: integer
+        victim_volume_usd:
+          description: USD volume of the sandwiched swaps.
+          example: 4.1e6
+          type: number
+        victims:
+          description: Wallets whose swap was sandwiched.
+          example: 9800
+          type: integer
+      title: Crypto Sandwich Totals
+      type: object
+    Crypto Sandwiched DEX:
+      properties:
+        attacker_profit_usd:
+          description: What the attackers earned on the sandwiches in USD, before transaction fees and Jito tips.
+          example: 3100.6
+          type: number
+        attackers:
+          description: Wallets that sandwiched them.
+          example: 12
+          type: integer
+        dex:
+          description: Name of the DEX. Null for the pools whose DEX is not known.
+          example: raydium
+          nullable: true
+          type: string
+        pools:
+          description: Pools they went through.
+          example: 210
+          type: integer
+        sandwiched_percent:
+          description: Sandwiches as a percentage of `trades`. This is a lower bound, because some sandwiches are missed. Null when `trades` is 0.
+          example: 6.7
+          nullable: true
+          type: number
+        sandwiched_volume_percent:
+          description: '`victim_volume_usd` as a percentage of `volume_usd`. This is a lower bound, because some sandwiches are missed. It is approximate for pools without SOL, USDC or USDT, where the USD volume of a swap can be missing or capped. Null when `volume_usd` is 0.'
+          example: 9.4
+          nullable: true
+          type: number
+        sandwiches:
+          description: Sandwiched swaps on the DEX.
+          example: 1220
+          type: integer
+        trades:
+          description: Transactions with a swap on the DEX since `sandwiched_from`, counted once per pool, without the attackers' own swaps around the sandwiches. 0 when `dex` is null.
+          example: 18200
+          type: integer
+        victim_volume_usd:
+          description: USD volume of the sandwiched swaps.
+          example: 4.9e5
+          type: number
+        victims:
+          description: Wallets whose swaps were sandwiched.
+          example: 840
+          type: integer
+        volume_usd:
+          description: USD volume of the DEX's swaps since `sandwiched_from`, including the attackers'. 0 when `dex` is null.
+          example: 5.2e6
+          type: number
+      title: Crypto Sandwiched DEX
+      type: object
+    Crypto Sandwiched Order:
+      default: sandwiches
+      description: 'Order of the pool, token and DEX rankings: by number of sandwiches, or by the share of trades or of USD volume that was sandwiched. Highest first.'
+      enum:
+        - sandwiches
+        - sandwiched_percent
+        - sandwiched_volume_percent
+      example: sandwiched_percent
+      title: Crypto Sandwiched Order
+      type: string
+    Crypto Sandwiched Pool:
+      properties:
+        attacker_profit_usd:
+          description: What the attackers earned on the sandwiches in USD, before transaction fees and Jito tips.
+          example: 3100.6
+          type: number
+        attackers:
+          description: Wallets that sandwiched them.
+          example: 12
+          type: integer
+        dex:
+          description: DEX of the pool. Null when it is not known.
+          example: raydium
+          nullable: true
+          type: string
+        last_sandwich:
+          description: Time of the latest sandwich in the window.
+          example: 2026-12-23T14:04:51.400Z
+          format: date-time
+          type: string
+        pool_id:
+          description: Id of the liquidity pool.
+          example: 5nDXsFEYKTunuujq5Tmjs25PTyhuzJzxU6ZubvJpdvvd
+          type: string
+        sandwiched_percent:
+          description: Sandwiches as a percentage of `trades`. This is a lower bound, because some sandwiches are missed. Null when `trades` is 0.
+          example: 6.7
+          nullable: true
+          type: number
+        sandwiched_volume_percent:
+          description: '`victim_volume_usd` as a percentage of `volume_usd`. This is a lower bound, because some sandwiches are missed. It is approximate for pools without SOL, USDC or USDT, where the USD volume of a swap can be missing or capped. Null when `volume_usd` is 0.'
+          example: 9.4
+          nullable: true
+          type: number
+        sandwiches:
+          description: Sandwiched swaps in the pool.
+          example: 1220
+          type: integer
+        trades:
+          description: Transactions with a swap in the pool since `sandwiched_from`, without the attackers' own swaps around the sandwiches.
+          example: 18200
+          type: integer
+        victim_volume_usd:
+          description: USD volume of the sandwiched swaps.
+          example: 4.9e5
+          type: number
+        victims:
+          description: Wallets whose swaps were sandwiched.
+          example: 840
+          type: integer
+        volume_usd:
+          description: USD volume of the pool's swaps since `sandwiched_from`, including the attackers'.
+          example: 5.2e6
+          type: number
+      title: Crypto Sandwiched Pool
+      type: object
+    Crypto Sandwiched Token:
+      properties:
+        attacker_profit_usd:
+          description: What the attackers earned on the sandwiches in USD, before transaction fees and Jito tips.
+          example: 3100.6
+          type: number
+        attackers:
+          description: Wallets that sandwiched them.
+          example: 12
+          type: integer
+        last_sandwich:
+          description: Time of the latest sandwich in the window.
+          example: 2026-12-23T14:04:51.400Z
+          format: date-time
+          type: string
+        pools:
+          description: Pools they went through.
+          example: 4
+          type: integer
+        sandwiched_percent:
+          description: Sandwiches as a percentage of `trades`. This is a lower bound, because some sandwiches are missed. Null when `trades` is 0.
+          example: 6.7
+          nullable: true
+          type: number
+        sandwiched_volume_percent:
+          description: '`victim_volume_usd` as a percentage of `volume_usd`. This is a lower bound, because some sandwiches are missed. It is approximate for pools without SOL, USDC or USDT, where the USD volume of a swap can be missing or capped. Null when `volume_usd` is 0.'
+          example: 9.4
+          nullable: true
+          type: number
+        sandwiches:
+          description: Sandwiched swaps that bought the token.
+          example: 1220
+          type: integer
+        symbol:
+          description: Symbol of the token. Null when it is not known.
+          example: Bonk
+          nullable: true
+          type: string
+        token:
+          description: Address of the token the victims bought.
+          example: DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263
+          type: string
+        trades:
+          description: Transactions that bought or sold the token since `sandwiched_from`, counted once per pool, without the attackers' own swaps around the sandwiches.
+          example: 18200
+          type: integer
+        victim_volume_usd:
+          description: USD volume of the sandwiched swaps.
+          example: 4.9e5
+          type: number
+        victims:
+          description: Wallets whose swaps were sandwiched.
+          example: 840
+          type: integer
+        volume_usd:
+          description: USD volume of the token's buys and sells since `sandwiched_from`, including the attackers'.
+          example: 5.2e6
+          type: number
+      title: Crypto Sandwiched Token
+      type: object
+    Crypto Sandwicher:
+      properties:
+        attacker:
+          description: Wallet that swapped right before and right after the victims.
+          example: 5sENFdd4BUfxKF3MLYCzVNxK83n7DTwogVJxzkzuL53F
+          type: string
+        attacker_profit_usd:
+          description: What it earned on them in USD, before transaction fees and Jito tips.
+          example: 8200.4
+          type: number
+        last_sandwich:
+          description: Time of its latest sandwich in the window.
+          example: 2026-12-23T14:04:51.400Z
+          format: date-time
+          type: string
+        pools:
+          description: Pools it sandwiched in.
+          example: 310
+          type: integer
+        sandwiches:
+          description: Swaps it sandwiched.
+          example: 3200
+          type: integer
+        victim_volume_usd:
+          description: USD volume of the sandwiched swaps.
+          example: 9.1e5
+          type: number
+        victims:
+          description: Wallets it sandwiched.
+          example: 2400
+          type: integer
+      title: Crypto Sandwicher
+      type: object
+    Crypto Sandwicher Order:
+      default: sandwiches
+      description: 'Order of `top_sandwichers`: by number of sandwiches or by profit in USD. Highest first.'
+      enum:
+        - sandwiches
+        - profit
+      example: profit
+      title: Crypto Sandwicher Order
+      type: string
+    Crypto Sandwiches Response:
+      properties:
+        cursor:
+          $ref: '#/components/schemas/Pagination Cursor'
+        data:
+          items:
+            $ref: '#/components/schemas/Crypto Sandwich'
+          type: array
+      title: Crypto Sandwiches Response
+      type: object
+    Crypto Sniper:
+      properties:
+        avg_position:
+          description: How many transactions after the creation its buys ran, on average.
+          example: 14.2
+          type: number
+        buyer:
+          description: Wallet that bought new tokens in their creation slot, outside a bundle with the creation.
+          example: 3zS5Dh31CrdE8cBraY1DkCHHe26z7rbxsVLU2PmxuagU
+          type: string
+        buys:
+          description: Its buys in creation slots outside a bundle.
+          example: 131
+          type: integer
+        creators:
+          description: Creators of those tokens.
+          example: 96
+          type: integer
+        dumped_launches:
+          description: Those launches in which it sold at least 80% of its creation slot tokens within 1 hour. Null when no outcome is computed.
+          example: 31
+          nullable: true
+          type: integer
+        jito_tips:
+          description: Lamports those buys paid to Jito tip accounts.
+          example: 310000000
+          type: integer
+        last_buy:
+          description: Time of its latest such buy in the window.
+          example: 2026-12-23T14:04:51.400Z
+          format: date-time
+          type: string
+        launches:
+          description: Tokens it bought that way.
+          example: 120
+          type: integer
+        realized_pnl_usd:
+          description: USD it received for its sells of these tokens, at most 24 hours after each launch, minus the cost of the tokens sold. Null when no outcome is computed.
+          example: 1520.3
+          nullable: true
+          type: number
+        sold_1h_percent:
+          description: Percentage of its creation slot tokens it sold within 1 hour, at most 100, over the launches it bought outside a bundle. Null when none of them is 1 hour old yet or has a computed outcome.
+          example: 88.4
+          nullable: true
+          type: number
+        volume_usd:
+          description: USD volume of those buys.
+          example: 2.2e4
+          type: number
+      title: Crypto Sniper
+      type: object
     Crypto Token Trade Stats Response:
       properties:
         data:
@@ -3642,6 +4957,115 @@ components:
             $ref: '#/components/schemas/Crypto Volatility Indexes'
           type: array
       title: Crypto Volatility Indexes Response
+      type: object
+    Crypto Wallet Arbitrages:
+      properties:
+        arbitrages:
+          description: Arbitrages the wallet signed first and paid the fees of.
+          example: 210
+          type: integer
+        biggest_profit_usd:
+          description: Gain of the most profitable one in USD.
+          example: 41.2
+          type: number
+        profit_usd:
+          description: What they gained in USD, before transaction fees and tips.
+          example: 312.8
+          type: number
+        volume_usd:
+          description: USD volume of their swaps.
+          example: 7.2e4
+          type: number
+      title: Crypto Wallet Arbitrages
+      type: object
+    Crypto Wallet Bot Activity:
+      properties:
+        arbitrages:
+          $ref: '#/components/schemas/Crypto Wallet Arbitrages'
+        from:
+          description: Start of the window.
+          example: 2026-12-22T14:05:12.000Z
+          format: date-time
+          type: string
+        launches:
+          $ref: '#/components/schemas/Crypto Wallet Launches'
+        sandwiches:
+          $ref: '#/components/schemas/Crypto Wallet Sandwiches'
+        wallet:
+          description: Address of the wallet.
+          example: 5sENFdd4BUfxKF3MLYCzVNxK83n7DTwogVJxzkzuL53F
+          type: string
+      title: Crypto Wallet Bot Activity
+      type: object
+    Crypto Wallet Bot Activity Response:
+      properties:
+        data:
+          $ref: '#/components/schemas/Crypto Wallet Bot Activity'
+      title: Crypto Wallet Bot Activity Response
+      type: object
+    Crypto Wallet Launches:
+      properties:
+        bundled_buys:
+          description: Those bundled with the creation.
+          example: 9
+          type: integer
+        bundled_launches:
+          description: Tokens it bought in a bundle.
+          example: 8
+          type: integer
+        bundled_volume_usd:
+          description: USD volume of its bundled buys.
+          example: 5.2e3
+          type: number
+        created:
+          description: Tokens it created that were bought in their creation slot.
+          example: 3
+          type: integer
+        created_bundled_buys:
+          description: Bundled buys of the tokens it created, including its own.
+          example: 7
+          type: integer
+        jito_tips:
+          description: Lamports its buys paid to Jito tip accounts.
+          example: 42000000
+          type: integer
+        launch_buys:
+          description: Its buys of new tokens in their creation slot.
+          example: 14
+          type: integer
+      title: Crypto Wallet Launches
+      type: object
+    Crypto Wallet Sandwiches:
+      properties:
+        attacker_profit_usd:
+          description: What it earned on them in USD, before transaction fees and Jito tips.
+          example: 820.4
+          type: number
+        attackers:
+          description: Wallets that sandwiched it.
+          example: 1
+          type: integer
+        sandwiched:
+          description: Swaps of the wallet that another wallet sandwiched.
+          example: 2
+          type: integer
+        sandwiched_volume_usd:
+          description: USD volume of its sandwiched swaps.
+          example: 640.0
+          type: number
+        sandwiches:
+          description: Swaps the wallet sandwiched.
+          example: 320
+          type: integer
+        victim_volume_usd:
+          description: USD volume of the swaps it sandwiched.
+          example: 9.1e4
+          type: number
+        victims:
+          description: Wallets it sandwiched.
+          example: 280
+          type: integer
+      title: Crypto Wallet Sandwiches
       type: object
     Crypto Wallet Stats Response:
       properties:
@@ -6364,7 +7788,7 @@ components:
         token_url: https://unusualwhales.com/dashboard/api
       properties:
         code:
-          description: Which entitlement is missing. `missing_access` means the token is restricted to a set of routes that excludes the requested one. `historic_data_access_missing` means a date in the request predates the earliest date the token may query. `advanced_tier_required`, `futures_access_required`, `politics_scope_required` and `volatility_scope_required` each mean the endpoint needs a subscription tier or data add-on the account does not have. `admin_required` means the endpoint is internal to Unusual Whales.
+          description: Which entitlement is missing. `missing_access` means the token is restricted to a set of routes that excludes the requested one. `historic_data_access_missing` means a date in the request predates the earliest date the token may query. `advanced_tier_required`, `futures_access_required`, `politics_scope_required` and `volatility_scope_required` each mean the endpoint needs a subscription tier or data add-on the account does not have. `api_feature_access_required` means the account's plan does not include GEX or prediction market data. The stock screener returns it when a parameter names a `gex_*` field. `admin_required` means the endpoint is internal to Unusual Whales.
           enum:
             - missing_access
             - historic_data_access_missing
@@ -6372,6 +7796,7 @@ components:
             - futures_access_required
             - politics_scope_required
             - volatility_scope_required
+            - api_feature_access_required
             - admin_required
           type: string
         documentation_url:
@@ -6398,6 +7823,9 @@ components:
           type: string
         token_url:
           description: Where to create and manage API tokens.
+          type: string
+        upgrade_url:
+          description: Present only when `code` is `api_feature_access_required`. Where to upgrade the API plan.
           type: string
       required:
         - code
@@ -10821,8 +12249,9 @@ components:
       title: Multi-Leg Trades Response
       type: object
     NBBO Ask:
-      description: The National Best Bid and Offer (NBBO) ask price at the time of the trade.
+      description: The National Best Bid and Offer (NBBO) ask price at the time of the trade. `null` when the contract had no ask quote yet when the trade executed. The WebSocket `option_trades` channel sends an empty string instead.
       example: '21.60'
+      nullable: true
       title: NBBO Ask
       type: string
     NBBO Ask Size:
@@ -10840,8 +12269,9 @@ components:
       title: NBBO Ask Time
       type: string
     NBBO Bid:
-      description: The National Best Bid and Offer (NBBO) bid price at the time of the trade.
+      description: The National Best Bid and Offer (NBBO) bid price at the time of the trade. `null` when the contract had no bid quote yet when the trade executed. The WebSocket `option_trades` channel sends an empty string instead.
       example: '21.45'
+      nullable: true
       title: NBBO Bid
       type: string
     NBBO Bid Size:
@@ -20475,6 +21905,14 @@ info:
     ## Changelog
     
     # 2026.12.23
+    - Added crypto endpoints for bot activity on Solana. Each covers a trailing `window` of `1h`, `6h`, `24h` or `7d`:
+      - [`/crypto/bots/stats`](https://api.unusualwhales.com/docs/operations/PublicApi.CryptoBotsController.stats) returns totals of sandwiches and token launches, the wallets with the most sandwiches, the most sandwiched pools, tokens and DEXes, and the wallets that create, bundle and snipe the most launches.
+      - [`/crypto/bots/trend`](https://api.unusualwhales.com/docs/operations/PublicApi.CryptoBotsController.trend) returns sandwiches and launches per bucket of 5 minutes to 1 hour.
+      - [`/crypto/bots/histograms`](https://api.unusualwhales.com/docs/operations/PublicApi.CryptoBotsController.histograms) returns launch buys by their position after the token's creation and by Jito tip.
+      - [`/crypto/bots/arbitrages`](https://api.unusualwhales.com/docs/operations/PublicApi.CryptoBotsController.arbitrage_rankings) ranks wallets, tokens, pools and DEXes by atomic arbitrage profit or count.
+      - [`/crypto/sandwiches`](https://api.unusualwhales.com/docs/operations/PublicApi.CryptoBotsController.sandwiches), [`/crypto/launch-buys`](https://api.unusualwhales.com/docs/operations/PublicApi.CryptoBotsController.launch_buys) and [`/crypto/arbitrages`](https://api.unusualwhales.com/docs/operations/PublicApi.CryptoBotsController.arbitrages) return the single sandwiches, buys in a token's creation slot and arbitrages, newest first. They page with `cursor`.
+      - [`/crypto/wallet/{wallet}/bots`](https://api.unusualwhales.com/docs/operations/PublicApi.CryptoBotsController.wallet) returns the sandwiches, launch buys and arbitrages of one wallet.
+      - Arbitrages are available from 2026-12-23, so a `7d` window of them is complete from 2026-12-30.
     - [`/screener/stocks`](https://api.unusualwhales.com/docs/operations/PublicApi.ScreenerController.stock_screener) rows add `regular_close`, the latest regular-session trade of the row's date. Once the regular session has ended, it is that date's regular close, so `close` against `regular_close` is the move in the postmarket. It is `null` before the date's first regular-session trade, as in the overnight and premarket sessions, and for CBOE indices when your account has no index price access. You can sort by it with `order=regular_close`.
     - [`ScreenerStockState`](https://api.unusualwhales.com/docs/kafka/types/ScreenerStockState) on the Kafka topic [`stock-screener`](https://api.unusualwhales.com/docs/kafka/topics/stock-screener) adds `regular_close`, the latest regular-session trade of the state date. Once the regular session has ended, it is that date's regular close, so `close` against `regular_close` is the move in the postmarket. It is absent before the date's first regular-session trade, as in the overnight and premarket sessions, when `prev_close` is the latest regular close.
     - [`/screener/stocks`](https://api.unusualwhales.com/docs/operations/PublicApi.ScreenerController.stock_screener) rows add `postmarket_close`, the latest postmarket trade. Once the row's date has a postmarket trade, it is that date's latest one, which is its postmarket close after 20:00 New York time. Before that, as in the overnight, premarket and regular sessions, it is the postmarket close of the previous trading date. It is `null` when that date had no postmarket trade either, for rows of past dates, and for CBOE indices when your account has no index price access. You can sort by it with `order=postmarket_close`.
@@ -22918,6 +24356,360 @@ paths:
       summary: Unusual Trades Aggregate Stats
       tags:
         - unusual_trades
+  /api/crypto/arbitrages:
+    get:
+      callbacks: {}
+      description: |
+        Returns Solana atomic arbitrages, newest first: transactions that swapped in 2 or more pools and ended with more of at least one token without spending any other. Pass `cursor.next` of a response as `cursor` to get the next page.
+        Profits are before transaction fees and tips, which can take most of them. Arbitrages with a swap missing from the data are left out.
+      operationId: PublicApi.CryptoBotsController.arbitrages
+      parameters:
+        - description: ''
+          in: query
+          name: window
+          required: false
+          schema:
+            $ref: '#/components/schemas/Crypto Bot Window'
+        - description: Return only arbitrages of this wallet.
+          in: query
+          name: wallet
+          required: false
+          schema:
+            type: string
+        - description: Return only arbitrages with a swap in this liquidity pool.
+          in: query
+          name: pool
+          required: false
+          schema:
+            type: string
+        - description: Return only arbitrages with a swap of this token address.
+          in: query
+          name: token
+          required: false
+          schema:
+            type: string
+        - description: Return only arbitrages with at least this profit in USD.
+          in: query
+          name: min_profit_usd
+          required: false
+          schema:
+            example: 1
+            type: number
+        - description: ''
+          in: query
+          name: limit
+          required: false
+          schema:
+            $ref: '#/components/schemas/Default 100 Max 500 Min 1'
+        - description: The `cursor.next` value of the previous response. Leave it out for the first page.
+          in: query
+          name: cursor
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Crypto Arbitrages Response'
+          description: Crypto Arbitrages
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Authentication Error'
+          description: Unauthorized
+        '402':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payment Required Error'
+          description: Payment Required
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Forbidden Error'
+          description: Forbidden
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error Message'
+          description: Unprocessable Entity
+        '500':
+          content:
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/Error Message on an internal server error.'
+          description: Internal Server Error
+      summary: Crypto Arbitrages
+      tags:
+        - crypto
+  /api/crypto/bots/arbitrages:
+    get:
+      callbacks: {}
+      description: |
+        Returns the totals of Solana atomic arbitrages over a trailing window, and rankings of the wallets that made them and the tokens, pools and DEXes they went through.
+        Profits are before transaction fees and tips, which can take most of them. Arbitrages with a swap missing from the data are left out.
+        Requests with the same parameters can get the same response for up to 60 seconds.
+      operationId: PublicApi.CryptoBotsController.arbitrage_rankings
+      parameters:
+        - description: ''
+          in: query
+          name: window
+          required: false
+          schema:
+            $ref: '#/components/schemas/Crypto Bot Window'
+        - description: ''
+          in: query
+          name: order
+          required: false
+          schema:
+            $ref: '#/components/schemas/Crypto Arbitrage Order'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Crypto Arbitrage Rankings Response'
+          description: Crypto Arbitrage Rankings
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Authentication Error'
+          description: Unauthorized
+        '402':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payment Required Error'
+          description: Payment Required
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Forbidden Error'
+          description: Forbidden
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error Message'
+          description: Unprocessable Entity
+        '500':
+          content:
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/Error Message on an internal server error.'
+          description: Internal Server Error
+      summary: Crypto Arbitrage Rankings
+      tags:
+        - crypto
+  /api/crypto/bots/histograms:
+    get:
+      callbacks: {}
+      description: |
+        Returns histograms of the buys of new Solana tokens in the slot they were created in, by position after the creation and, for bundled buys, by Jito tip.
+        Requests with the same parameters can get the same response for up to 60 seconds.
+      operationId: PublicApi.CryptoBotsController.histograms
+      parameters:
+        - description: ''
+          in: query
+          name: window
+          required: false
+          schema:
+            $ref: '#/components/schemas/Crypto Bot Window'
+        - description: Count only buys of this token address.
+          in: query
+          name: token
+          required: false
+          schema:
+            type: string
+        - description: Count only buys by this wallet.
+          in: query
+          name: buyer
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Crypto Launch Buy Histograms Response'
+          description: Crypto Launch Buy Histograms
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Authentication Error'
+          description: Unauthorized
+        '402':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payment Required Error'
+          description: Payment Required
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Forbidden Error'
+          description: Forbidden
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error Message'
+          description: Unprocessable Entity
+        '500':
+          content:
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/Error Message on an internal server error.'
+          description: Internal Server Error
+      summary: Crypto Launch Buy Histograms
+      tags:
+        - crypto
+  /api/crypto/bots/stats:
+    get:
+      callbacks: {}
+      description: |
+        Returns Solana sandwich and token launch activity over a trailing window: totals, the wallets with the most sandwiches, the most sandwiched pools, tokens and DEXes, the launches with the most bundled volume, and the wallets that create, bundle and snipe the most launches.
+        Only blocks whose transaction order was checked are covered, so some sandwiches are missing and the counts are lower bounds. `block_order` has the share of blocks that was checked.
+        Requests with the same parameters can get the same response for up to 60 seconds.
+      operationId: PublicApi.CryptoBotsController.stats
+      parameters:
+        - description: ''
+          in: query
+          name: window
+          required: false
+          schema:
+            $ref: '#/components/schemas/Crypto Bot Window'
+        - description: ''
+          in: query
+          name: sandwiched_order
+          required: false
+          schema:
+            $ref: '#/components/schemas/Crypto Sandwiched Order'
+        - description: ''
+          in: query
+          name: sandwicher_order
+          required: false
+          schema:
+            $ref: '#/components/schemas/Crypto Sandwicher Order'
+        - description: Leave pools, tokens and DEXes with fewer trades out of the `most_sandwiched_*` rankings. When `sandwiched_order` is a share, the default is 1000 for `7d` and 100 for shorter windows. Otherwise it is 0.
+          in: query
+          name: min_trades
+          required: false
+          schema:
+            example: 100
+            minimum: 0
+            type: integer
+        - description: ''
+          in: query
+          name: outcome_order
+          required: false
+          schema:
+            $ref: '#/components/schemas/Crypto Launch Outcome Order'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Crypto Bot Stats Response'
+          description: Crypto Bot Stats
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Authentication Error'
+          description: Unauthorized
+        '402':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payment Required Error'
+          description: Payment Required
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Forbidden Error'
+          description: Forbidden
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error Message'
+          description: Unprocessable Entity
+        '500':
+          content:
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/Error Message on an internal server error.'
+          description: Internal Server Error
+      summary: Crypto Bot Stats
+      tags:
+        - crypto
+  /api/crypto/bots/trend:
+    get:
+      callbacks: {}
+      description: |
+        Returns Solana sandwiches and token launches over a trailing window, per bucket of 5 minutes to 1 hour.
+        Only blocks whose transaction order was checked are covered, so some sandwiches are missing and the counts are lower bounds. A drop in the last 30 minutes can come from blocks that were not checked yet.
+        Requests with the same parameters can get the same response for up to 60 seconds.
+      operationId: PublicApi.CryptoBotsController.trend
+      parameters:
+        - description: ''
+          in: query
+          name: window
+          required: false
+          schema:
+            $ref: '#/components/schemas/Crypto Bot Window'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Crypto Bot Trend Response'
+          description: Crypto Bot Trend
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Authentication Error'
+          description: Unauthorized
+        '402':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payment Required Error'
+          description: Payment Required
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Forbidden Error'
+          description: Forbidden
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error Message'
+          description: Unprocessable Entity
+        '500':
+          content:
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/Error Message on an internal server error.'
+          description: Internal Server Error
+      summary: Crypto Bot Trend
+      tags:
+        - crypto
   /api/crypto/candles/{interval}:
     get:
       callbacks: {}
@@ -23011,6 +24803,89 @@ paths:
                 $ref: '#/components/schemas/Error Message on an internal server error.'
           description: Internal Server Error
       summary: Crypto Token Candles
+      tags:
+        - crypto
+  /api/crypto/launch-buys:
+    get:
+      callbacks: {}
+      description: |
+        Returns buys of new Solana tokens in the slot they were created in, newest first, with whether each was bundled with the creation and what the buyer did afterwards. Pass `cursor.next` of a response as `cursor` to get the next page.
+      operationId: PublicApi.CryptoBotsController.launch_buys
+      parameters:
+        - description: ''
+          in: query
+          name: window
+          required: false
+          schema:
+            $ref: '#/components/schemas/Crypto Bot Window'
+        - description: Return only buys with this wallet as the buyer or the token's creator.
+          in: query
+          name: wallet
+          required: false
+          schema:
+            type: string
+        - description: Return only buys of this token address.
+          in: query
+          name: token
+          required: false
+          schema:
+            type: string
+        - description: ''
+          in: query
+          name: bundled
+          required: false
+          schema:
+            $ref: '#/components/schemas/Crypto Bundled'
+        - description: ''
+          in: query
+          name: limit
+          required: false
+          schema:
+            $ref: '#/components/schemas/Default 100 Max 500 Min 1'
+        - description: The `cursor.next` value of the previous response. Leave it out for the first page.
+          in: query
+          name: cursor
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Crypto Launch Buys Response'
+          description: Crypto Launch Buys
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Authentication Error'
+          description: Unauthorized
+        '402':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payment Required Error'
+          description: Payment Required
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Forbidden Error'
+          description: Forbidden
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error Message'
+          description: Unprocessable Entity
+        '500':
+          content:
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/Error Message on an internal server error.'
+          description: Internal Server Error
+      summary: Crypto Launch Buys
       tags:
         - crypto
   /api/crypto/list_tokens:
@@ -23985,6 +25860,90 @@ paths:
       summary: Crypto Active Pools
       tags:
         - crypto
+  /api/crypto/sandwiches:
+    get:
+      callbacks: {}
+      description: |
+        Returns Solana swaps that another wallet sandwiched, newest first. Pass `cursor.next` of a response as `cursor` to get the next page.
+        Only blocks whose transaction order was checked are covered, so some sandwiches are missing and the counts are lower bounds.
+      operationId: PublicApi.CryptoBotsController.sandwiches
+      parameters:
+        - description: ''
+          in: query
+          name: window
+          required: false
+          schema:
+            $ref: '#/components/schemas/Crypto Bot Window'
+        - description: Return only sandwiches with this wallet as the attacker or the victim.
+          in: query
+          name: wallet
+          required: false
+          schema:
+            type: string
+        - description: Return only sandwiches in this liquidity pool.
+          in: query
+          name: pool
+          required: false
+          schema:
+            type: string
+        - description: Return only sandwiches in which the victim bought this token address.
+          in: query
+          name: token
+          required: false
+          schema:
+            type: string
+        - description: ''
+          in: query
+          name: limit
+          required: false
+          schema:
+            $ref: '#/components/schemas/Default 100 Max 500 Min 1'
+        - description: The `cursor.next` value of the previous response. Leave it out for the first page.
+          in: query
+          name: cursor
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Crypto Sandwiches Response'
+          description: Crypto Sandwiches
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Authentication Error'
+          description: Unauthorized
+        '402':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payment Required Error'
+          description: Payment Required
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Forbidden Error'
+          description: Forbidden
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error Message'
+          description: Unprocessable Entity
+        '500':
+          content:
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/Error Message on an internal server error.'
+          description: Internal Server Error
+      summary: Crypto Sandwiches
+      tags:
+        - crypto
   /api/crypto/token/{token}:
     get:
       callbacks: {}
@@ -24405,6 +26364,67 @@ paths:
                 $ref: '#/components/schemas/Error Message on an internal server error.'
           description: Internal Server Error
       summary: Crypto Large Swaps
+      tags:
+        - crypto
+  /api/crypto/wallet/{wallet}/bots:
+    get:
+      callbacks: {}
+      description: |
+        Returns how often a Solana wallet sandwiched swaps, was sandwiched, bought or created new tokens that were bought in their creation slot, and made atomic arbitrages over a trailing window.
+        The rows behind the counts are in `/api/crypto/sandwiches`, `/api/crypto/launch-buys` and `/api/crypto/arbitrages` with the `wallet` parameter.
+      operationId: PublicApi.CryptoBotsController.wallet
+      parameters:
+        - description: Address of the wallet.
+          in: path
+          name: wallet
+          required: true
+          schema:
+            example: 5sENFdd4BUfxKF3MLYCzVNxK83n7DTwogVJxzkzuL53F
+            type: string
+        - description: ''
+          in: query
+          name: window
+          required: false
+          schema:
+            $ref: '#/components/schemas/Crypto Bot Window'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Crypto Wallet Bot Activity Response'
+          description: Crypto Wallet Bot Activity
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Authentication Error'
+          description: Unauthorized
+        '402':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payment Required Error'
+          description: Payment Required
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Forbidden Error'
+          description: Forbidden
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error Message'
+          description: Unprocessable Entity
+        '500':
+          content:
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/Error Message on an internal server error.'
+          description: Internal Server Error
+      summary: Crypto Wallet Bot Activity
       tags:
         - crypto
   /api/crypto/wallet/{wallet}/stats:
