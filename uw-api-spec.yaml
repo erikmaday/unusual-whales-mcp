@@ -21904,6 +21904,9 @@ info:
     
     ## Changelog
     
+    # 2026.12.28
+    - [`/crypto/trades/large`](https://api.unusualwhales.com/docs/operations/PublicApi.CryptoController.list_large_swaps) returns the latest swaps when `next_token`, `before`, `before_tx`, `from` and `to` are all left out. Before, it returned a 400 response.
+    
     # 2026.12.23
     - Added crypto endpoints for bot activity on Solana. Each covers a trailing `window` of `1h`, `6h`, `24h` or `7d`:
       - [`/crypto/bots/stats`](https://api.unusualwhales.com/docs/operations/PublicApi.CryptoBotsController.stats) returns totals of sandwiches and token launches, the wallets with the most sandwiches, the most sandwiched pools, tokens and DEXes, and the wallets that create, bundle and snipe the most launches.
@@ -22050,7 +22053,7 @@ info:
       - [`/futures/{contract}/trades`](https://api.unusualwhales.com/docs/operations/PublicApi.FuturesController.trades) adds the same fields and `tick_size`.
     
     # 2026.11.09
-    - Added Trading Journal endpoints that return the Trading Journal accounts of the user that owns the API token. That user needs a Basic, Advanced, Max or professional plan on unusualwhales.com, otherwise they return 403. A token whose owner has such a plan but has linked no accounts gets empty results. `account` limits a request to one account by `id` or exact `name`.
+    - Added Trading Journal endpoints that return the Trading Journal accounts of the user that owns the API token. A token whose owner has no Trading Journal accounts gets empty results. `account` limits a request to one account by `id` or exact `name`.
       - [`/portfolio/accounts`](https://api.unusualwhales.com/docs/operations/PublicApi.PortfolioController.accounts): accounts with broker, sync status, last date with data and latest total value.
       - [`/portfolio/holdings`](https://api.unusualwhales.com/docs/operations/PublicApi.PortfolioController.holdings): open positions with weights, unrealized P&L, sectors and options risk.
       - [`/portfolio/performance`](https://api.unusualwhales.com/docs/operations/PublicApi.PortfolioController.performance): time-weighted returns, P&L, monthly returns and risk metrics over `range`.
@@ -26263,6 +26266,7 @@ paths:
       callbacks: {}
       description: |
         Returns Solana swaps worth at least `min_usd` across all tokens.
+        Without `next_token`, `before`, `before_tx`, `from` and `to`, it returns the latest swaps, newest first.
         Pass either `next_token`, or `before` with an optional `before_tx`, or both `from` and `to`. Each response has a `next_token` while more trades are available. A page holds every trade of the transaction it ends on, so it can hold more than `limit` trades.
       operationId: PublicApi.CryptoController.list_large_swaps
       parameters:
@@ -35551,7 +35555,7 @@ paths:
       description: |
         Returns the Trading Journal accounts of the user with their broker, sync status, last date with data, latest total value and whether the data comes from the broker or from uploaded files.
         
-        Returns only the Trading Journal accounts of the user that owns the API token. That user needs a Basic, Advanced, Max or professional plan on unusualwhales.com, otherwise the endpoint returns 403. Accounts are linked in the Trading Journal on unusualwhales.com, so a token whose owner has such a plan but has linked no accounts gets an empty result.
+        Returns only the Trading Journal accounts of the user that owns the API token. Accounts are added in the Trading Journal on unusualwhales.com, so a token whose owner has no accounts there gets an empty result.
       operationId: PublicApi.PortfolioController.accounts
       parameters: []
       responses:
@@ -35594,7 +35598,7 @@ paths:
       description: |
         Returns earnings reports and ex-dividend dates in the next 30 days for the holdings of the user, with the shares held and the expected dividend income.
         
-        Returns only the Trading Journal accounts of the user that owns the API token. That user needs a Basic, Advanced, Max or professional plan on unusualwhales.com, otherwise the endpoint returns 403. Accounts are linked in the Trading Journal on unusualwhales.com, so a token whose owner has such a plan but has linked no accounts gets an empty result.
+        Returns only the Trading Journal accounts of the user that owns the API token. Accounts are added in the Trading Journal on unusualwhales.com, so a token whose owner has no accounts there gets an empty result.
       operationId: PublicApi.PortfolioController.catalysts
       parameters:
         - description: Return only this account, by the `id` or the exact `name` from `/portfolio/accounts`. All accounts of the user are used when it is left out.
@@ -35649,7 +35653,7 @@ paths:
       description: |
         Returns closed-trade results of the user overall and broken down by calls, puts and stocks, long and short, ticker, option strategy, holding period, entry conditions and hour opened, with win rate, profit factor and expectancy per group. The range is limited to fifteen years.
         
-        Returns only the Trading Journal accounts of the user that owns the API token. That user needs a Basic, Advanced, Max or professional plan on unusualwhales.com, otherwise the endpoint returns 403. Accounts are linked in the Trading Journal on unusualwhales.com, so a token whose owner has such a plan but has linked no accounts gets an empty result.
+        Returns only the Trading Journal accounts of the user that owns the API token. Accounts are added in the Trading Journal on unusualwhales.com, so a token whose owner has no accounts there gets an empty result.
       operationId: PublicApi.PortfolioController.edge
       parameters:
         - description: Return only this account, by the `id` or the exact `name` from `/portfolio/accounts`. All accounts of the user are used when it is left out.
@@ -35724,7 +35728,7 @@ paths:
       description: |
         Returns the open stock, option, crypto and bond positions of the user, sorted by absolute exposure, with a summary, the largest sectors and underlyings, and options risk totals.
         
-        Returns only the Trading Journal accounts of the user that owns the API token. That user needs a Basic, Advanced, Max or professional plan on unusualwhales.com, otherwise the endpoint returns 403. Accounts are linked in the Trading Journal on unusualwhales.com, so a token whose owner has such a plan but has linked no accounts gets an empty result.
+        Returns only the Trading Journal accounts of the user that owns the API token. Accounts are added in the Trading Journal on unusualwhales.com, so a token whose owner has no accounts there gets an empty result.
       operationId: PublicApi.PortfolioController.holdings
       parameters:
         - description: Return only this account, by the `id` or the exact `name` from `/portfolio/accounts`. All accounts of the user are used when it is left out.
@@ -35788,7 +35792,7 @@ paths:
       description: |
         Returns time-weighted returns, P&L, stock and option P&L, monthly returns and risk metrics such as Sharpe ratio and drawdown. Returns are fractions, so `0.12` is 12%. Amounts are in USD.
         
-        Returns only the Trading Journal accounts of the user that owns the API token. That user needs a Basic, Advanced, Max or professional plan on unusualwhales.com, otherwise the endpoint returns 403. Accounts are linked in the Trading Journal on unusualwhales.com, so a token whose owner has such a plan but has linked no accounts gets an empty result.
+        Returns only the Trading Journal accounts of the user that owns the API token. Accounts are added in the Trading Journal on unusualwhales.com, so a token whose owner has no accounts there gets an empty result.
       operationId: PublicApi.PortfolioController.performance
       parameters:
         - description: Return only this account, by the `id` or the exact `name` from `/portfolio/accounts`. All accounts of the user are used when it is left out.
@@ -35859,7 +35863,7 @@ paths:
       description: |
         Returns how the return and Sharpe ratio of the user rank against other broker-verified traders over 3 months, the year to date and 1 year, with the reason when the user is not ranked.
         
-        Returns only the Trading Journal accounts of the user that owns the API token. That user needs a Basic, Advanced, Max or professional plan on unusualwhales.com, otherwise the endpoint returns 403. Accounts are linked in the Trading Journal on unusualwhales.com, so a token whose owner has such a plan but has linked no accounts gets an empty result.
+        Returns only the Trading Journal accounts of the user that owns the API token. Accounts are added in the Trading Journal on unusualwhales.com, so a token whose owner has no accounts there gets an empty result.
       operationId: PublicApi.PortfolioController.rank
       parameters: []
       responses:
@@ -35902,7 +35906,7 @@ paths:
       description: |
         Returns the open positions, closed-trade results and recent trades of the user in one ticker and its options across all accounts, with the next earnings and dividend dates. The range is limited to three years.
         
-        Returns only the Trading Journal accounts of the user that owns the API token. That user needs a Basic, Advanced, Max or professional plan on unusualwhales.com, otherwise the endpoint returns 403. Accounts are linked in the Trading Journal on unusualwhales.com, so a token whose owner has such a plan but has linked no accounts gets an empty result.
+        Returns only the Trading Journal accounts of the user that owns the API token. Accounts are added in the Trading Journal on unusualwhales.com, so a token whose owner has no accounts there gets an empty result.
       operationId: PublicApi.PortfolioController.ticker
       parameters:
         - description: The ticker, for example `NVDA`.
@@ -35980,7 +35984,7 @@ paths:
       description: |
         Returns the closed stock and option trades of the user between `from` and `to`, with totals such as win rate, profit factor and expectancy over every matching trade. Fills that close the same position on the same day form one trade.
         
-        Returns only the Trading Journal accounts of the user that owns the API token. That user needs a Basic, Advanced, Max or professional plan on unusualwhales.com, otherwise the endpoint returns 403. Accounts are linked in the Trading Journal on unusualwhales.com, so a token whose owner has such a plan but has linked no accounts gets an empty result.
+        Returns only the Trading Journal accounts of the user that owns the API token. Accounts are added in the Trading Journal on unusualwhales.com, so a token whose owner has no accounts there gets an empty result.
       operationId: PublicApi.PortfolioController.trades
       parameters:
         - description: Return only this account, by the `id` or the exact `name` from `/portfolio/accounts`. All accounts of the user are used when it is left out.
