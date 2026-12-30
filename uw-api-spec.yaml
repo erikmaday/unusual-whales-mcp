@@ -8414,6 +8414,13 @@ components:
                 description: '`nbbo_bid` in the format of `price_display`. Regular prints only.'
                 nullable: true
                 type: string
+              open_interest:
+                description: |
+                  Open interest of the contract at the time of the trade, which is the last value CME had published by then. For block trades it is the value when the block was reported.
+                  Null for spreads, for contracts without a published value and for older trades that were stored without it.
+                example: 1923441
+                nullable: true
+                type: integer
               price:
                 nullable: true
                 type: string
@@ -21904,6 +21911,11 @@ info:
     
     ## Changelog
     
+    # 2026.12.29
+    - [`/futures/flow`](https://api.unusualwhales.com/docs/operations/PublicApi.FuturesController.flow) adds `open_interest`, the open interest of the contract at the time of the trade.
+    - Added the websocket channel [`index_price:<TICKER>`](https://api.unusualwhales.com/docs/websocket/index-price), which sends the live value of a Cboe index, for example `index_price:SPX`. Joining it requires Cboe approval for index prices. The [`price`](https://api.unusualwhales.com/docs/websocket/price) channels carry stocks and ETFs only.
+    - [`/crypto/wallet/{wallet}/trades`](https://api.unusualwhales.com/docs/operations/PublicApi.CryptoController.list_wallet_trades) and [`/crypto/pool/{pool}/trades`](https://api.unusualwhales.com/docs/operations/PublicApi.CryptoController.list_pool_trades) return the latest trades when `next_token`, `before`, `before_tx`, `from` and `to` are all left out. Before, they returned a 400 response.
+    
     # 2026.12.28
     - [`/crypto/trades/large`](https://api.unusualwhales.com/docs/operations/PublicApi.CryptoController.list_large_swaps) returns the latest swaps when `next_token`, `before`, `before_tx`, `from` and `to` are all left out. Before, it returned a 400 response.
     
@@ -25686,6 +25698,7 @@ paths:
       callbacks: {}
       description: |
         Returns the trades in a Solana liquidity pool: swaps as well as liquidity adds and removes.
+        Without `next_token`, `before`, `before_tx`, `from` and `to`, it returns the latest trades, newest first.
         Pass either `next_token`, or `before` with an optional `before_tx`, or both `from` and `to`. Each response has a `next_token` while more trades are available. A page holds every trade of the transaction it ends on, so it can hold more than `limit` trades.
       operationId: PublicApi.CryptoController.list_pool_trades
       parameters:
@@ -26505,6 +26518,7 @@ paths:
       callbacks: {}
       description: |
         Returns the trades of a Solana wallet: those it signed or owns the tokens of, swaps as well as liquidity adds and removes.
+        Without `next_token`, `before`, `before_tx`, `from` and `to`, it returns the latest trades, newest first.
         Pass either `next_token`, or `before` with an optional `before_tx`, or both `from` and `to`. Each response has a `next_token` while more trades are available. A page holds every trade of the transaction it ends on, so it can hold more than `limit` trades.
       operationId: PublicApi.CryptoController.list_wallet_trades
       parameters:
